@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Lucky 6 | 로또 추첨</title>
+	<title>Personal Risk Manager | PRM</title>
 	<style>
 		:root {
 			--navy: #14213d;
@@ -14,6 +14,9 @@
 			--white: #fff;
 			--muted: #718096;
 			--line: #e2e8f0;
+			--mint: #d9f3ec;
+			--peach: #ffe1c7;
+			--ink-soft: #40536f;
 			--shadow: 0 22px 55px rgba(20, 33, 61, .12);
 		}
 		[data-theme="dark"] {
@@ -25,6 +28,9 @@
 			--white: #1b2638;
 			--muted: #aab7ce;
 			--line: #334158;
+			--mint: #24483f;
+			--peach: #604331;
+			--ink-soft: #c9d5e9;
 			--shadow: 0 22px 55px rgba(0, 0, 0, .28);
 		}
 
@@ -39,87 +45,82 @@
 		.round { color: #b9c7e4; font-size: .78rem; letter-spacing: .08em; }
 		.theme-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 20px; color: var(--white); background: transparent; box-shadow: none; font-size: .75rem; }
 		.theme-toggle:hover { background: rgba(255, 255, 255, .12); transform: none; }
-		.hero { margin: 88px 0 32px; color: var(--white); }
-		.eyebrow { color: var(--yellow); font-size: .78rem; font-weight: 800; letter-spacing: .15em; }
-		h1 { margin: 14px 0 12px; font-size: clamp(2.5rem, 7vw, 5rem); line-height: .98; letter-spacing: -.055em; }
-		.hero p { margin: 0; color: #bdc9df; font-size: 1rem; }
-		.board { display: grid; grid-template-columns: 1.3fr .7fr; gap: 22px; }
-		.panel { background: var(--white); border: 1px solid rgba(226, 232, 240, .9); box-shadow: var(--shadow); }
-		.draw-panel { padding: clamp(24px, 5vw, 46px); }
-		.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 36px; }
-		.panel-title { margin: 0; font-size: 1rem; }
-		.status { color: var(--muted); font-size: .78rem; }
-		.balls { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(9px, 2vw, 15px); min-height: 76px; }
-		.ball { display: grid; place-items: center; width: clamp(48px, 9vw, 68px); aspect-ratio: 1; border-radius: 50%; color: var(--white); background: #cbd5e1; font-size: clamp(1.1rem, 3vw, 1.55rem); font-weight: 800; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .12); animation: pop .35s both; }
-		.ball.yellow { color: var(--navy); background: #f3b91c; }
-		.ball.blue { background: #3e82e8; }
-		.ball.red { background: #ed625d; }
-		.ball.gray { background: #8795a7; }
-		.ball.green { background: #42ad72; }
-		.plus { display: grid; place-items: center; color: #a0aec0; font-size: 1.7rem; }
-		.draw-action { display: flex; justify-content: center; margin-top: 38px; }
+		.welcome { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 60px; min-height: 590px; padding: 58px 0 50px; }
+		.welcome-copy { position: relative; z-index: 1; }
+		.welcome-kicker { display: inline-flex; align-items: center; gap: 8px; color: var(--blue); font-size: .78rem; font-weight: 800; letter-spacing: .13em; }
+		.welcome-kicker::before { content: ""; width: 24px; height: 3px; border-radius: 3px; background: var(--yellow); }
+		h1 { max-width: 560px; margin: 18px 0 10px; color: var(--navy); font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; font-size: clamp(2.5rem, 7vw, 5rem); line-height: .98; letter-spacing: -.055em; }
+		.creator { display: inline-block; margin-left: 4px; color: var(--blue); font: 700 .9rem "Trebuchet MS", sans-serif; letter-spacing: .02em; vertical-align: middle; }
+		.welcome-text { max-width: 440px; margin: 0; color: var(--ink-soft); font-size: 1rem; line-height: 1.7; }
+		.name-form { max-width: 440px; margin-top: 34px; }
+		.name-form label { display: block; margin-bottom: 10px; color: var(--navy); font-size: 1rem; font-weight: 800; }
+		.name-row { display: flex; gap: 10px; }
+		.name-input { width: 100%; min-width: 0; padding: 15px 17px; border: 2px solid var(--line); border-radius: 5px; outline: none; color: var(--navy); background: var(--white); font: 1rem "Trebuchet MS", sans-serif; }
+		.name-input::placeholder { color: var(--muted); }
+		.name-input:focus { border-color: var(--blue); }
+		.name-form button { white-space: nowrap; }
+		.name-message { min-height: 20px; margin: 9px 0 0; color: #c84d48; font-size: .78rem; }
 		button { border: 0; border-radius: 4px; padding: 15px 28px; color: var(--white); background: var(--blue); cursor: pointer; font: 800 .95rem "Trebuchet MS", sans-serif; transition: transform .2s, background .2s; }
 		button:hover { background: var(--blue-dark); transform: translateY(-2px); }
 		button:active { transform: translateY(0); }
-		.history { padding: 28px; }
-		.history h2 { margin: 0 0 22px; font-size: 1rem; }
-		.history-list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
-		.history-item { display: flex; align-items: center; gap: 7px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-		.history-item:last-child { border-bottom: 0; padding-bottom: 0; }
-		.history-label { width: 42px; color: var(--muted); font-size: .72rem; }
-		.mini-ball { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; color: var(--white); background: var(--blue); font-size: .68rem; font-weight: 800; }
-		.empty { color: var(--muted); font-size: .82rem; line-height: 1.6; }
+		.school-art { position: relative; min-height: 310px; border: 3px solid var(--navy); border-radius: 42% 42% 8px 8px; background: var(--mint); box-shadow: 14px 14px 0 var(--peach); }
+		.school-art::before { content: ""; position: absolute; left: 13%; right: 13%; top: 16%; height: 43%; border: 10px solid var(--white); background: #b9e4f0; box-shadow: inset 0 0 0 3px var(--navy); }
+		.school-art::after { content: "PRM"; position: absolute; left: 27%; top: 28%; color: #f4b84f; font: 800 2.4rem "Trebuchet MS", sans-serif; letter-spacing: .14em; }
+		.art-desk { position: absolute; left: 12%; right: 12%; bottom: 18%; height: 48px; border: 3px solid var(--navy); border-radius: 8px; background: var(--peach); }
+		.art-desk::before, .art-desk::after { content: ""; position: absolute; top: 45px; width: 8px; height: 45px; background: var(--navy); }
+		.art-desk::before { left: 14%; transform: rotate(10deg); }
+		.art-desk::after { right: 14%; transform: rotate(-10deg); }
 		footer { display: flex; justify-content: space-between; margin-top: 30px; color: var(--muted); font-size: .74rem; }
-		@keyframes pop { from { opacity: 0; transform: scale(.55) translateY(12px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-		@media (max-width: 700px) { .wrap { width: min(100% - 24px, 520px); padding-top: 22px; } .hero { margin-top: 72px; } .board { grid-template-columns: 1fr; } .history { padding: 23px 24px; } footer { margin-bottom: 8px; } }
+		@media (max-width: 700px) {
+			.wrap { width: min(100% - 24px, 520px); padding-top: 22px; }
+			.welcome { grid-template-columns: 1fr; gap: 38px; min-height: auto; padding: 70px 0 42px; }
+			.welcome h1 { margin-top: 16px; }
+			.name-row { display: grid; grid-template-columns: 1fr; }
+			.school-art { min-height: 240px; }
+			.header-tools { gap: 8px; }
+			.round { display: none; }
+			footer { margin-bottom: 8px; }
+		}
 	</style>
+
 </head>
 <body>
 	<div class="wrap">
 		<header>
-			<div class="brand"><span class="brand-mark">6</span> LUCKY 6</div>
+			<div class="brand"><span class="brand-mark">P</span> PRM</div>
 			<div class="header-tools">
-				<div class="round">LOTTO NUMBER DRAW</div>
+				<div class="round">SCHOOL RISK MANAGER</div>
 				<button class="theme-toggle" type="button" id="themeToggle" aria-label="다크모드로 전환"><span id="themeIcon">☾</span><span id="themeLabel">다크모드</span></button>
 			</div>
 		</header>
 
-		<section class="hero">
-			<div class="eyebrow">YOUR LUCKY NUMBERS</div>
-			<h1>이번 주 행운을<br>뽑아보세요.</h1>
-			<p>1부터 45까지, 중복 없이 무작위로 6개의 번호를 추첨합니다.</p>
-		</section>
-
-		<main class="board">
-			<section class="panel draw-panel" aria-label="로또 추첨 결과">
-				<div class="panel-head">
-					<h2 class="panel-title">행운 번호</h2>
-					<span class="status" id="status">추첨을 시작해보세요</span>
-				</div>
-				<div class="balls" id="balls" aria-live="polite">
-					<span class="ball">?</span><span class="ball">?</span><span class="ball">?</span><span class="ball">?</span><span class="ball">?</span><span class="ball">?</span>
-				</div>
-				<div class="draw-action"><button type="button" id="drawButton">행운 번호 뽑기</button></div>
+		<main class="welcome">
+			<section class="welcome-copy" aria-labelledby="pageTitle">
+				<div class="welcome-kicker">PERSONAL RISK MANAGER</div>
+				<h1 id="pageTitle">Personal Risk Manager <span class="creator">by Han&amp;Kim</span></h1>
+				<p class="welcome-text">학교에서 마주치는 다양한 상황을 함께 살펴보고, 더 안전하고 편안한 하루를 만들어가요.</p>
+				<form class="name-form" id="nameForm">
+					<label for="nameInput">어떻게 불러드리면 될까요?</label>
+					<div class="name-row">
+						<input class="name-input" id="nameInput" name="name" type="text" placeholder="이름이나 별명을 입력해 주세요" autocomplete="name" maxlength="30">
+						<button type="submit">Let's go →</button>
+					</div>
+					<p class="name-message" id="nameMessage" aria-live="polite"></p>
+				</form>
 			</section>
-
-			<aside class="panel history">
-				<h2>최근 추첨 기록</h2>
-				<ol class="history-list" id="historyList"><li class="empty">아직 추첨 기록이 없습니다.<br>첫 번호를 뽑아보세요.</li></ol>
-			</aside>
+			<div class="school-art" aria-hidden="true"><div class="art-desk"></div></div>
 		</main>
 
-		<footer><span>매 추첨은 완전히 무작위입니다.</span><span>LUCKY 6 / 2026</span></footer>
+		<footer><span>함께 만드는 더 안전한 학교</span><span>PRM / Han&amp;Kim</span></footer>
 	</div>
 
 	<script>
-		const balls = document.querySelector('#balls');
-		const drawButton = document.querySelector('#drawButton');
-		const status = document.querySelector('#status');
-		const historyList = document.querySelector('#historyList');
 		const themeToggle = document.querySelector('#themeToggle');
 		const themeIcon = document.querySelector('#themeIcon');
 		const themeLabel = document.querySelector('#themeLabel');
-		let drawCount = 0;
+		const nameForm = document.querySelector('#nameForm');
+		const nameInput = document.querySelector('#nameInput');
+		const nameMessage = document.querySelector('#nameMessage');
 
 		function setTheme(theme) {
 			document.documentElement.dataset.theme = theme;
@@ -127,45 +128,25 @@
 			themeIcon.textContent = isDark ? '☀' : '☾';
 			themeLabel.textContent = isDark ? '화이트모드' : '다크모드';
 			themeToggle.setAttribute('aria-label', isDark ? '화이트모드로 전환' : '다크모드로 전환');
-			localStorage.setItem('lotto-theme', theme);
+			localStorage.setItem('prm-theme', theme);
 		}
 
-		setTheme(localStorage.getItem('lotto-theme') || 'light');
+		setTheme(localStorage.getItem('prm-theme') || 'light');
 		themeToggle.addEventListener('click', () => {
 			setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
 		});
 
-		function getNumbers() {
-			const numbers = Array.from({ length: 45 }, (_, index) => index + 1);
-			for (let index = numbers.length - 1; index > 0; index -= 1) {
-				const randomIndex = Math.floor(Math.random() * (index + 1));
-				[numbers[index], numbers[randomIndex]] = [numbers[randomIndex], numbers[index]];
+		nameForm.addEventListener('submit', (event) => {
+			event.preventDefault();
+			const name = nameInput.value.trim();
+			if (!name) {
+				nameMessage.textContent = '이름이나 별명을 먼저 알려주세요!';
+				nameInput.focus();
+				return;
 			}
-			return numbers.slice(0, 6).sort((first, second) => first - second);
-		}
-
-		function colorFor(number) {
-			if (number <= 10) return 'yellow';
-			if (number <= 20) return 'blue';
-			if (number <= 30) return 'red';
-			if (number <= 40) return 'gray';
-			return 'green';
-		}
-
-		function draw() {
-			const numbers = getNumbers();
-			drawCount += 1;
-			balls.innerHTML = numbers.map((number, index) => `<span class="ball ${colorFor(number)}" style="animation-delay: ${index * 70}ms">${number}</span>`).join('');
-			status.textContent = `${drawCount}회 추첨 완료`;
-			if (drawCount === 1) historyList.innerHTML = '';
-			const item = document.createElement('li');
-			item.className = 'history-item';
-			item.innerHTML = `<span class="history-label">${String(drawCount).padStart(2, '0')}회</span>${numbers.map(number => `<span class="mini-ball">${number}</span>`).join('')}`;
-			historyList.prepend(item);
-			while (historyList.children.length > 4) historyList.lastElementChild.remove();
-		}
-
-		drawButton.addEventListener('click', draw);
+			localStorage.setItem('prm-user-name', name);
+			nameMessage.textContent = `${name}님, 반가워요! 다음 화면을 준비하고 있어요.`;
+		});
 	</script>
 </body>
 </html>
