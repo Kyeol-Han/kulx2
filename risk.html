@@ -84,17 +84,6 @@
 		document.querySelector('#cancelButton').addEventListener('click', closeModal);
 		modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
 		function fallbackQuestions(riskName) { return { importance: `${riskName}이(가) 발생했을 때 나와 학교생활에 미칠 영향은 어느 정도인가요?`, likelihood: `현재 학교생활에서 ${riskName}이(가) 발생할 가능성은 어느 정도인가요?` }; }
-		async function createQuestions(risk) {
-			risk.questionState = 'loading'; renderCard(risk);
-			try {
-				const response = await fetch('/api/risk-questions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ risk: risk.name }) });
-				if (!response.ok) throw new Error('question request failed');
-				const questions = await response.json();
-				if (!questions.importance || !questions.likelihood) throw new Error('invalid question response');
-				risk.questions = questions;
-			} catch (error) { risk.questions = fallbackQuestions(risk.name); }
-			risk.questionState = 'ready'; renderCard(risk);
-		}
 		function updateScore(risk, card) {
 			const importance = card.querySelector('input[name^="importance-"]:checked')?.value;
 			const likelihood = card.querySelector('input[name^="likelihood-"]:checked')?.value;
@@ -109,15 +98,15 @@
 			card.innerHTML = `<div class="card-top"><div><p class="card-label">Risk</p><h2 class="risk-name"></h2></div><button class="remove-button" type="button">삭제</button></div><div class="questions"><section class="question"><span class="question-title">중요도</span><p class="question-text"></p><div class="scale">${[1,2,3,4,5].map(value => `<label><input type="radio" name="importance-${risk.id}" value="${value}"><span>${value}</span></label>`).join('')}</div></section><section class="question"><span class="question-title">발생가능성</span><p class="question-text"></p><div class="scale">${[1,2,3,4,5].map(value => `<label><input type="radio" name="likelihood-${risk.id}" value="${value}"><span>${value}</span></label>`).join('')}</div></section></div><div class="score"><span class="score-label">위험성 · 중요도 × 발생가능성</span><strong class="score-value pending">평가 필요</strong></div>`;
 			card.querySelector('.risk-name').textContent = risk.name;
 			const questionTexts = card.querySelectorAll('.question-text');
-			questionTexts[0].textContent = risk.questionState === 'loading' ? 'Risk에 맞는 질문을 준비하고 있어요...' : questions.importance;
-			questionTexts[1].textContent = risk.questionState === 'loading' ? 'Risk에 맞는 질문을 준비하고 있어요...' : questions.likelihood;
+			questionTexts[0].textContent = questions.importance;
+			questionTexts[1].textContent = questions.likelihood;
 			card.querySelector('.remove-button').addEventListener('click', () => { risks.splice(risks.indexOf(risk), 1); card.remove(); if (!risks.length) emptyState.hidden = false; });
 			card.querySelectorAll('input').forEach(input => input.addEventListener('change', () => updateScore(risk, card)));
 			if (risk.importance) card.querySelector(`input[name="importance-${risk.id}"][value="${risk.importance}"]`).checked = true;
 			if (risk.likelihood) card.querySelector(`input[name="likelihood-${risk.id}"][value="${risk.likelihood}"]`).checked = true;
 			updateScore(risk, card);
 		}
-		riskForm.addEventListener('submit', event => { event.preventDefault(); const name = riskInput.value.trim(); if (!name) { modalError.textContent = 'Risk 이름을 먼저 입력해 주세요.'; riskInput.focus(); return; } const risk = { id: `${Date.now()}-${Math.random()}`, name, questions: null, importance: null, likelihood: null, questionState: 'loading' }; risks.push(risk); emptyState.hidden = true; closeModal(); renderCard(risk); createQuestions(risk); });
+		riskForm.addEventListener('submit', event => { event.preventDefault(); const name = riskInput.value.trim(); if (!name) { modalError.textContent = 'Risk 이름을 먼저 입력해 주세요.'; riskInput.focus(); return; } const risk = { id: `${Date.now()}-${Math.random()}`, name, questions: fallbackQuestions(name), importance: null, likelihood: null }; risks.push(risk); emptyState.hidden = true; closeModal(); renderCard(risk); });
 	</script>
 </body>
 </html>
