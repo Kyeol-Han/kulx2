@@ -3,74 +3,90 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>소통하기 | PRM</title>
+	<title>학교 소통방 | PRM</title>
 	<style>
 		:root { --ink: #203451; --blue: #3972cf; --blue-dark: #2858aa; --paper: #edf4f5; --white: #fffdf9; --muted: #728198; --line: #d8e2e5; --yellow: #ffd178; --danger: #c95755; --shadow: 0 18px 45px rgba(39, 67, 99, .12); }
 		* { box-sizing: border-box; }
 		body { margin: 0; min-height: 100vh; color: var(--ink); background: linear-gradient(135deg, #f8f5ef, var(--paper) 58%, #e5eff8); font-family: "Trebuchet MS", "Noto Sans KR", sans-serif; }
 		body::before { content: ""; position: fixed; width: 430px; height: 430px; right: -150px; top: -180px; z-index: -1; border-radius: 50%; background: rgba(185, 226, 219, .5); }
-		.wrap { width: min(860px, calc(100% - 36px)); margin: auto; padding: 30px 0 60px; }
-		header { display: flex; align-items: center; justify-content: space-between; }
+		.wrap { width: min(860px, calc(100% - 36px)); margin: auto; padding: 22px 0 60px; }
+		header { display: flex; align-items: start; justify-content: space-between; gap: 18px; }
 		.brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: .08em; }
 		.brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--yellow); }
-		.user { color: var(--muted); font-size: .8rem; }
-		.intro { margin: 74px 0 30px; }
+		.admin { width: 150px; }
+		.admin-label { display: block; margin-bottom: 5px; color: var(--muted); font-size: .65rem; text-align: right; }
+		.admin-row { display: flex; gap: 5px; }
+		.admin-input { width: 100%; min-width: 0; padding: 7px 8px; border: 1px solid var(--line); border-radius: 4px; outline: 0; color: var(--ink); background: rgba(255,253,249,.8); font: .7rem "Trebuchet MS", sans-serif; }
+		.admin-input:focus { border-color: var(--blue); }
+		.admin-button { padding: 7px 9px; border: 0; border-radius: 4px; color: var(--white); background: var(--blue); cursor: pointer; font: 800 .68rem "Trebuchet MS", sans-serif; }
+		.intro { margin: 68px 0 28px; }
 		.eyebrow { color: var(--blue); font-size: .78rem; font-weight: 800; letter-spacing: .14em; }
 		h1 { margin: 12px 0 10px; font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; font-size: clamp(2.5rem, 7vw, 5rem); line-height: .98; letter-spacing: -.055em; }
-		.intro p { max-width: 580px; margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.7; }
-		.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 24px 0 22px; }
+		.intro p { max-width: 590px; margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.7; }
+		.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
 		button { border: 0; border-radius: 5px; padding: 13px 18px; color: var(--white); background: var(--blue); cursor: pointer; font: 800 .88rem "Trebuchet MS", sans-serif; transition: transform .2s, background .2s; }
 		button:hover { background: var(--blue-dark); transform: translateY(-2px); }
 		.back-button { color: var(--ink); background: rgba(255,255,255,.75); }
-		.delete-button { color: var(--danger); background: transparent; border: 1px solid rgba(201,87,85,.35); }
-		.delete-button:hover { color: var(--white); background: var(--danger); }
-		.panel { padding: 25px 28px; border: 1px solid var(--line); border-radius: 9px; background: rgba(255,253,249,.9); box-shadow: var(--shadow); }
-		.panel h2 { margin: 0 0 7px; font-size: 1.2rem; }
-		.panel p { margin: 0 0 18px; color: var(--muted); font-size: .84rem; line-height: 1.55; }
-		textarea { width: 100%; min-height: 100px; padding: 14px; border: 1px solid var(--line); border-radius: 5px; outline: 0; resize: vertical; color: var(--ink); background: var(--white); font: .92rem/1.6 "Trebuchet MS", "Noto Sans KR", sans-serif; }
-		textarea:focus { border-color: var(--blue); }
-		.status { min-height: 18px; margin-top: 8px !important; color: var(--muted); font-size: .76rem !important; }
-		.disqus-panel { margin-top: 22px; padding: 25px 28px; border: 1px solid var(--line); border-radius: 9px; background: rgba(255,253,249,.9); box-shadow: var(--shadow); }
-		.disqus-panel h2 { margin-top: 0; font-size: 1.2rem; }
-		.notice { color: var(--muted); font-size: .76rem; line-height: 1.55; }
+		.notice { margin: 0 0 20px; padding: 13px 16px; border-left: 3px solid var(--yellow); color: var(--muted); background: rgba(255,253,249,.7); font-size: .8rem; line-height: 1.5; }
+		.write-panel, .post { padding: 22px 25px; border: 1px solid var(--line); border-radius: 9px; background: rgba(255,253,249,.92); box-shadow: var(--shadow); }
+		.write-panel { margin-bottom: 23px; }
+		.write-panel h2 { margin: 0 0 13px; font-size: 1.15rem; }
+		.post-input { width: 100%; min-height: 100px; padding: 14px; border: 1px solid var(--line); border-radius: 5px; outline: 0; resize: vertical; color: var(--ink); background: var(--white); font: .92rem/1.6 "Trebuchet MS", "Noto Sans KR", sans-serif; }
+		.post-input:focus { border-color: var(--blue); }
+		.write-actions { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-top: 11px; }
+		.helper, .status { color: var(--muted); font-size: .75rem; }
+		.posts { display: grid; gap: 14px; }
+		.post { position: relative; padding: 20px 23px; animation: rise .3s both; }
+		.post-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 11px; color: var(--muted); font-size: .72rem; }
+		.post-author { color: var(--blue-dark); font-weight: 800; }
+		.post-body { margin: 0; white-space: pre-wrap; color: var(--ink); font-size: .92rem; line-height: 1.65; }
+		.delete-post { display: none; padding: 4px 7px; color: var(--danger); background: transparent; font-size: .7rem; }
+		.admin-mode .delete-post { display: block; }
+		.delete-post:hover { color: var(--white); background: var(--danger); }
+		.empty { padding: 38px 20px; border: 1px dashed #b9cbd1; border-radius: 8px; color: var(--muted); text-align: center; line-height: 1.7; }
 		footer { margin-top: 30px; color: var(--muted); font-size: .74rem; }
-		@media (max-width: 700px) { .wrap { width: min(100% - 24px, 540px); padding-top: 22px; } .intro { margin-top: 60px; } .toolbar { align-items: stretch; flex-direction: column; } .toolbar button { width: 100%; } .panel, .disqus-panel { padding: 21px 18px; } }
+		@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+		@media (max-width: 700px) { .wrap { width: min(100% - 24px, 540px); padding-top: 18px; } .admin { width: 140px; } .intro { margin-top: 58px; } .toolbar, .write-actions { align-items: stretch; flex-direction: column; } .toolbar button, .write-actions button { width: 100%; } .write-panel, .post { padding: 19px 17px; } }
 	</style>
 </head>
 <body>
 	<div class="wrap">
-		<header><div class="brand"><span class="brand-mark">P</span> PRM</div><div class="user" id="userGreeting"></div></header>
-		<section class="intro"><div class="eyebrow">COMMUNITY BOARD</div><h1>함께 이야기해요</h1><p>해결책과 경험을 나누며 서로에게 도움이 되는 방법을 찾아보세요.</p></section>
-		<div class="toolbar"><button class="back-button" id="backButton" type="button">← 해결책 페이지</button><button class="delete-button" id="deleteButton" type="button">내 소통 데이터 전체 삭제</button></div>
-		<section class="panel"><h2>나의 소통 메모</h2><p>공개하지 않고 이 브라우저에만 남겨둘 메모입니다. 작성한 내용은 자동으로 저장됩니다.</p><textarea id="privateNote" placeholder="공유하고 싶은 생각을 먼저 정리해보세요."></textarea><p class="status" id="status" aria-live="polite"></p></section>
-		<section class="disqus-panel"><h2>Disqus 소통 공간</h2><p class="notice">Disqus에 작성한 댓글은 Disqus 계정과 서버에 저장됩니다. 댓글 삭제는 Disqus 댓글 메뉴에서 직접 할 수 있습니다.</p><div id="disqus_thread"></div></section>
-		<footer>PRM / Han&amp;Kim · 사이트에 저장된 나의 메모는 전체 삭제할 수 있습니다.</footer>
+		<header><div class="brand"><span class="brand-mark">P</span> PRM</div><form class="admin" id="adminForm"><label class="admin-label" for="adminCode">관리자 코드</label><div class="admin-row"><input class="admin-input" id="adminCode" type="password" autocomplete="off" placeholder="코드 입력"><button class="admin-button" type="submit">확인</button></div></form></header>
+		<section class="intro"><div class="eyebrow">SCHOOL COMMUNITY</div><h1>학교 소통방</h1><p>학교에 대해 궁금한 점이나 함께 나누고 싶은 이야기를 자유롭게 남겨보세요.</p></section>
+		<div class="toolbar"><button class="back-button" id="backButton" type="button">← 해결책 페이지</button><span class="status" id="adminStatus" aria-live="polite"></span></div>
+		<p class="notice">게시한 글은 일반 사용자가 삭제할 수 없습니다. 관리자 코드로 인증한 경우에만 관리자가 글을 삭제할 수 있습니다.</p>
+		<section class="write-panel"><h2>새 글 남기기</h2><form id="postForm"><textarea class="post-input" id="postInput" maxlength="1000" placeholder="학교에 관해 자유롭게 질문하거나 이야기를 남겨보세요." required></textarea><div class="write-actions"><span class="helper">게시한 글은 사이트를 나가도 남아 있습니다.</span><button type="submit">게시하기</button></div></form></section>
+		<main class="posts" id="posts"></main>
+		<footer>PRM / Han&amp;Kim · 함께 만드는 학교 소통방</footer>
 	</div>
 	<script>
-		const privateNote = document.querySelector('#privateNote');
-		const status = document.querySelector('#status');
-		const storedName = localStorage.getItem('prm-user-name');
-		privateNote.value = localStorage.getItem('prm-communication-note') || '';
-		if (storedName) document.querySelector('#userGreeting').textContent = `${storedName}님, 함께 이야기해요`;
-		privateNote.addEventListener('input', () => { localStorage.setItem('prm-communication-note', privateNote.value); status.textContent = '메모를 저장했어요.'; });
+		const ADMIN_CODE = 'sosagogo';
+		const postsKey = 'prm-community-posts';
+		const posts = JSON.parse(localStorage.getItem(postsKey) || '[]');
+		let adminMode = sessionStorage.getItem('prm-community-admin') === 'true';
+		const storedName = localStorage.getItem('prm-user-name') || '익명 사용자';
+		const postsElement = document.querySelector('#posts');
+		const adminStatus = document.querySelector('#adminStatus');
+		function savePosts() { localStorage.setItem(postsKey, JSON.stringify(posts)); }
+		function renderPosts() {
+			postsElement.innerHTML = '';
+			if (!posts.length) { postsElement.innerHTML = '<div class="empty">아직 올라온 글이 없어요.<br>첫 번째 이야기를 남겨보세요.</div>'; return; }
+			document.body.classList.toggle('admin-mode', adminMode);
+			posts.slice().reverse().forEach(post => {
+				const article = document.createElement('article'); article.className = 'post';
+				const meta = document.createElement('div'); meta.className = 'post-meta';
+				const author = document.createElement('span'); author.className = 'post-author'; author.textContent = post.author;
+				const date = document.createElement('span'); date.textContent = new Date(post.createdAt).toLocaleString('ko-KR');
+				const deleteButton = document.createElement('button'); deleteButton.className = 'delete-post'; deleteButton.type = 'button'; deleteButton.textContent = '삭제'; deleteButton.title = '관리자만 삭제할 수 있습니다';
+				deleteButton.addEventListener('click', () => { if (!adminMode || !window.confirm('이 글을 삭제할까요?')) return; const index = posts.findIndex(item => item.id === post.id); if (index >= 0) { posts.splice(index, 1); savePosts(); renderPosts(); } });
+				meta.append(author, date, deleteButton); article.append(meta);
+				const body = document.createElement('p'); body.className = 'post-body'; body.textContent = post.message; article.append(body); postsElement.append(article);
+			});
+		}
+		document.querySelector('#adminForm').addEventListener('submit', event => { event.preventDefault(); const input = document.querySelector('#adminCode'); if (input.value === ADMIN_CODE) { adminMode = true; sessionStorage.setItem('prm-community-admin', 'true'); adminStatus.textContent = '관리자 인증 완료'; input.value = ''; renderPosts(); } else { adminStatus.textContent = '관리자 코드가 올바르지 않습니다.'; input.select(); } });
+		document.querySelector('#postForm').addEventListener('submit', event => { event.preventDefault(); const input = document.querySelector('#postInput'); const message = input.value.trim(); if (!message) return; posts.push({ id: `${Date.now()}-${Math.random()}`, author: storedName, message, createdAt: new Date().toISOString() }); savePosts(); input.value = ''; renderPosts(); });
 		document.querySelector('#backButton').addEventListener('click', () => { window.location.href = 'solution.html'; });
-		document.querySelector('#deleteButton').addEventListener('click', () => {
-			if (!window.confirm('이 브라우저에 저장된 나의 소통 메모를 모두 삭제할까요?')) return;
-			localStorage.removeItem('prm-communication-note');
-			privateNote.value = '';
-			status.textContent = '나의 소통 메모를 완전히 삭제했어요.';
-		});
-		var disqus_config = function () {
-			this.page.url = window.location.href;
-			this.page.identifier = 'prm-community';
-		};
-		(function() {
-			var d = document, s = d.createElement('script');
-			s.src = 'https://prm-1.disqus.com/embed.js';
-			s.setAttribute('data-timestamp', +new Date());
-			(d.head || d.body).appendChild(s);
-		})();
+		renderPosts();
 	</script>
-	<noscript>Disqus 소통을 사용하려면 JavaScript를 활성화해 주세요.</noscript>
 </body>
 </html>
