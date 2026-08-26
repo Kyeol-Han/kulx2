@@ -51,7 +51,7 @@
 		<header><div class="brand"><span class="brand-mark">P</span> PRM</div><div class="user" id="userGreeting"></div></header>
 		<section class="intro"><div><div class="eyebrow">SOLUTION WHITEBOARD</div><h1>해결책을 그려봐요</h1><p>두 번째 페이지에서 기록한 Risk와 평가를 확인하고, 나만의 해결책을 자유롭게 적어보세요.</p></div><button class="back-button" id="backButton" type="button">← 평가 페이지</button></section>
 		<main class="board" id="board"></main>
-		<div class="actions"><span class="save-status" id="saveStatus" aria-live="polite">해결책은 자동으로 기록됩니다.</span><button id="finishButton" type="button">작성 마치기</button></div>
+		<div class="actions"><span class="save-status" id="saveStatus" aria-live="polite">해결책은 자동으로 기록됩니다.</span><div><button id="communityButton" type="button">소통 페이지로 가기</button> <button id="finishButton" type="button">작성 마치기</button></div></div>
 		<footer>PRM / Han&amp;Kim · 기록한 해결책은 이 브라우저에 저장됩니다.</footer>
 	</div>
 	<script>
@@ -149,6 +149,7 @@
 		if (!storedRisks.length) { const empty = document.createElement('div'); empty.className = 'empty'; empty.innerHTML = '아직 기록된 Risk가 없어요.<br>평가 페이지에서 Risk를 먼저 등록해 주세요.'; board.append(empty); document.querySelector('#finishButton').hidden = true; }
 		else storedRisks.forEach(renderRisk);
 		document.querySelector('#backButton').addEventListener('click', () => { window.location.href = 'risk.html'; });
+		document.querySelector('#communityButton').addEventListener('click', () => { window.location.href = 'community.html'; });
 		document.querySelector('#finishButton').addEventListener('click', () => {
 			if (!window.confirm('기록한 내용을 PDF 파일로 다운로드할까요?')) {
 				document.querySelector('#saveStatus').textContent = 'PDF 다운로드를 건너뛰었어요.';

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>소통하기 | PRM</title>
+	<style>
+		:root { --ink: #203451; --blue: #3972cf; --blue-dark: #2858aa; --paper: #edf4f5; --white: #fffdf9; --muted: #728198; --line: #d8e2e5; --yellow: #ffd178; --danger: #c95755; --shadow: 0 18px 45px rgba(39, 67, 99, .12); }
+		* { box-sizing: border-box; }
+		body { margin: 0; min-height: 100vh; color: var(--ink); background: linear-gradient(135deg, #f8f5ef, var(--paper) 58%, #e5eff8); font-family: "Trebuchet MS", "Noto Sans KR", sans-serif; }
+		body::before { content: ""; position: fixed; width: 430px; height: 430px; right: -150px; top: -180px; z-index: -1; border-radius: 50%; background: rgba(185, 226, 219, .5); }
+		.wrap { width: min(860px, calc(100% - 36px)); margin: auto; padding: 30px 0 60px; }
+		header { display: flex; align-items: center; justify-content: space-between; }
+		.brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: .08em; }
+		.brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--yellow); }
+		.user { color: var(--muted); font-size: .8rem; }
+		.intro { margin: 74px 0 30px; }
+		.eyebrow { color: var(--blue); font-size: .78rem; font-weight: 800; letter-spacing: .14em; }
+		h1 { margin: 12px 0 10px; font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; font-size: clamp(2.5rem, 7vw, 5rem); line-height: .98; letter-spacing: -.055em; }
+		.intro p { max-width: 580px; margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.7; }
+		.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 24px 0 22px; }
+		button { border: 0; border-radius: 5px; padding: 13px 18px; color: var(--white); background: var(--blue); cursor: pointer; font: 800 .88rem "Trebuchet MS", sans-serif; transition: transform .2s, background .2s; }
+		button:hover { background: var(--blue-dark); transform: translateY(-2px); }
+		.back-button { color: var(--ink); background: rgba(255,255,255,.75); }
+		.delete-button { color: var(--danger); background: transparent; border: 1px solid rgba(201,87,85,.35); }
+		.delete-button:hover { color: var(--white); background: var(--danger); }
+		.panel { padding: 25px 28px; border: 1px solid var(--line); border-radius: 9px; background: rgba(255,253,249,.9); box-shadow: var(--shadow); }
+		.panel h2 { margin: 0 0 7px; font-size: 1.2rem; }
+		.panel p { margin: 0 0 18px; color: var(--muted); font-size: .84rem; line-height: 1.55; }
+		textarea { width: 100%; min-height: 100px; padding: 14px; border: 1px solid var(--line); border-radius: 5px; outline: 0; resize: vertical; color: var(--ink); background: var(--white); font: .92rem/1.6 "Trebuchet MS", "Noto Sans KR", sans-serif; }
+		textarea:focus { border-color: var(--blue); }
+		.status { min-height: 18px; margin-top: 8px !important; color: var(--muted); font-size: .76rem !important; }
+		.disqus-panel { margin-top: 22px; padding: 25px 28px; border: 1px solid var(--line); border-radius: 9px; background: rgba(255,253,249,.9); box-shadow: var(--shadow); }
+		.disqus-panel h2 { margin-top: 0; font-size: 1.2rem; }
+		.notice { color: var(--muted); font-size: .76rem; line-height: 1.55; }
+		footer { margin-top: 30px; color: var(--muted); font-size: .74rem; }
+		@media (max-width: 700px) { .wrap { width: min(100% - 24px, 540px); padding-top: 22px; } .intro { margin-top: 60px; } .toolbar { align-items: stretch; flex-direction: column; } .toolbar button { width: 100%; } .panel, .disqus-panel { padding: 21px 18px; } }
+	</style>
+</head>
+<body>
+	<div class="wrap">
+		<header><div class="brand"><span class="brand-mark">P</span> PRM</div><div class="user" id="userGreeting"></div></header>
+		<section class="intro"><div class="eyebrow">COMMUNITY BOARD</div><h1>함께 이야기해요</h1><p>해결책과 경험을 나누며 서로에게 도움이 되는 방법을 찾아보세요.</p></section>
+		<div class="toolbar"><button class="back-button" id="backButton" type="button">← 해결책 페이지</button><button class="delete-button" id="deleteButton" type="button">내 소통 데이터 전체 삭제</button></div>
+		<section class="panel"><h2>나의 소통 메모</h2><p>공개하지 않고 이 브라우저에만 남겨둘 메모입니다. 작성한 내용은 자동으로 저장됩니다.</p><textarea id="privateNote" placeholder="공유하고 싶은 생각을 먼저 정리해보세요."></textarea><p class="status" id="status" aria-live="polite"></p></section>
+		<section class="disqus-panel"><h2>Disqus 소통 공간</h2><p class="notice">Disqus에 작성한 댓글은 Disqus 계정과 서버에 저장됩니다. 댓글 삭제는 Disqus 댓글 메뉴에서 직접 할 수 있습니다.</p><div id="disqus_thread"></div></section>
+		<footer>PRM / Han&amp;Kim · 사이트에 저장된 나의 메모는 전체 삭제할 수 있습니다.</footer>
+	</div>
+	<script>
+		const privateNote = document.querySelector('#privateNote');
+		const status = document.querySelector('#status');
+		const storedName = localStorage.getItem('prm-user-name');
+		privateNote.value = localStorage.getItem('prm-communication-note') || '';
+		if (storedName) document.querySelector('#userGreeting').textContent = `${storedName}님, 함께 이야기해요`;
+		privateNote.addEventListener('input', () => { localStorage.setItem('prm-communication-note', privateNote.value); status.textContent = '메모를 저장했어요.'; });
+		document.querySelector('#backButton').addEventListener('click', () => { window.location.href = 'solution.html'; });
+		document.querySelector('#deleteButton').addEventListener('click', () => {
+			if (!window.confirm('이 브라우저에 저장된 나의 소통 메모를 모두 삭제할까요?')) return;
+			localStorage.removeItem('prm-communication-note');
+			privateNote.value = '';
+			status.textContent = '나의 소통 메모를 완전히 삭제했어요.';
+		});
+		var disqus_config = function () {
+			this.page.url = window.location.href;
+			this.page.identifier = 'prm-community';
+		};
+		(function() {
+			var d = document, s = d.createElement('script');
+			s.src = 'https://prm-1.disqus.com/embed.js';
+			s.setAttribute('data-timestamp', +new Date());
+			(d.head || d.body).appendChild(s);
+		})();
+	</script>
+	<noscript>Disqus 소통을 사용하려면 JavaScript를 활성화해 주세요.</noscript>
+</body>
+</html>
