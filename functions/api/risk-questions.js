@@ -32,14 +32,22 @@ export async function onRequestPost(context) {
 
 	try {
 		const prompt = `학교의 학생과 선생님을 위한 Risk 관리 도우미입니다. 사용자가 입력한 Risk에 맞는 한국어 질문을 정확히 2개 생성하세요. importance에는 피해나 영향의 중요도 질문 1개, likelihood에는 실제 발생 가능성 질문 1개를 넣으세요. 반드시 JSON만 반환하고 형식은 {"importance":"질문","likelihood":"질문"}입니다. Risk: ${risk}`;
-		const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`, {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({
-				contents: [{ parts: [{ text: prompt }] }],
-				generationConfig: { responseMimeType: 'application/json' }
-			})
-		});
+		const controller = new AbortController();
+		const timeout = setTimeout(() => controller.abort(), 15000);
+		let response;
+		try {
+			response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({
+					contents: [{ parts: [{ text: prompt }] }],
+					generationConfig: { responseMimeType: 'application/json' }
+				}),
+				signal: controller.signal
+			});
+		} finally {
+			clearTimeout(timeout);
+		}
 		if (!response.ok) throw new Error(`Gemini request failed: ${response.status}`);
 		const result = await response.json();
 		const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
