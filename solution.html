@@ -64,6 +64,8 @@
 		textarea { border-color: var(--line); border-radius: 7px; background: repeating-linear-gradient(to bottom, var(--white) 0, var(--white) 31px, #e9e9e9 32px); font-family: inherit; }
 		.back-button { color: var(--ink); background: var(--white); border: 1px solid var(--line); }
 		footer { border-top: 1px solid var(--line); padding-top: 18px; }
+		@media (min-width: 701px) { .wrap { width: min(1080px, calc(100% - 64px)); } .intro { margin-top: 74px; } .board { gap: 18px; } .note { padding: 25px 30px; } }
+		@media (max-width: 700px) { .wrap { width: calc(100% - 28px); padding-top: 14px; } header { min-height: 52px; } .intro { margin: 50px 0 24px; padding: 0 2px; } h1 { font-size: clamp(2.55rem, 13vw, 4rem); } .note { padding: 19px 15px; } .note h2 { font-size: 1.2rem; overflow-wrap: anywhere; } .details { gap: 9px; margin-top: 15px; } .detail { padding: 12px; } .solution-label { margin-top: 18px; } textarea { min-height: 150px; font-size: .9rem; } .actions { gap: 10px; } .actions > div { display: grid; gap: 8px; } .actions button { width: 100%; min-height: 48px; margin: 0; } }
 	</style>
 </head>
 <body>

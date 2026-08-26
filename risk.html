@@ -81,6 +81,8 @@
 		.next-message { color: var(--danger); }
 		.modal-box { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 35px rgba(0,0,0,.16); }
 		footer { border-top: 1px solid var(--line); padding-top: 18px; }
+		@media (min-width: 701px) { .wrap { width: min(1080px, calc(100% - 64px)); } .intro { margin-top: 74px; } .risk-list { gap: 16px; } .risk-card { padding: 26px 30px; } .questions { gap: 20px; } .next-area { margin-top: 24px; } }
+		@media (max-width: 700px) { .wrap { width: calc(100% - 28px); padding-top: 14px; } header { min-height: 52px; } .intro { margin: 50px 0 24px; padding: 0 2px; } h1 { font-size: clamp(2.55rem, 13vw, 4rem); } .risk-card { padding: 19px 15px; } .card-top { gap: 10px; } .risk-name { font-size: 1.2rem; overflow-wrap: anywhere; } .questions { gap: 11px; margin-top: 19px; } .question { padding: 15px 12px; } .question-text { font-size: .84rem; } .scale { gap: 4px; } .scale span { min-height: 42px; } .next-area { justify-content: stretch; } .next-area > div { width: 100%; } .next-button { width: 100%; min-height: 48px; } .next-message { text-align: left; } .modal-box { padding: 22px 18px; } }
 	</style>
 </head>
 <body>

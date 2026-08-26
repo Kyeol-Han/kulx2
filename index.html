@@ -92,6 +92,8 @@
 		.art-desk::before, .art-desk::after { background: #8b5e5e; }
 		footer { color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; }
 		@media (max-width: 700px) { .wrap { width: min(100% - 22px, 520px); } .welcome { gap: 42px; padding: 62px 8px 42px; } .school-art { transform: none; } }
+		@media (min-width: 701px) { .wrap { width: min(1020px, calc(100% - 64px)); padding-top: 24px; } .welcome { min-height: 650px; padding-inline: 50px; } .name-form { margin-top: 38px; } }
+		@media (max-width: 700px) { .wrap { width: calc(100% - 28px); padding-top: 14px; } header { min-height: 52px; } .round { display: none; } .welcome { display: flex; flex-direction: column; gap: 30px; min-height: auto; padding: 54px 4px 34px; } h1 { font-size: clamp(3.3rem, 18vw, 5rem); } .welcome-text { font-size: .95rem; } .name-form { margin-top: 28px; } .name-row { gap: 8px; } .name-input, .name-form button { min-height: 48px; } .school-art { width: 88%; min-height: 220px; margin: 0 auto; } footer { gap: 12px; flex-wrap: wrap; line-height: 1.5; } }
 	</style>
 
 </head>
