@@ -1,5 +1,3 @@
-const OPENAI_URL = 'https://api.openai.com/v1/responses';
-
 function json(data, status = 200) {
 	return new Response(JSON.stringify(data), {
 		status,
@@ -27,32 +25,16 @@ export async function onRequestPost(context) {
 		return json({ error: 'Risk는 1자 이상 80자 이하로 입력해 주세요.' }, 400);
 	}
 
-	const apiKey = context.env.OPENAI_API_KEY;
-	if (!apiKey) return json(fallbackQuestions(risk));
-
 	try {
-		const response = await fetch(OPENAI_URL, {
-			method: 'POST',
-			headers: {
-				'Content-Type': 'application/json',
-				Authorization: `Bearer ${apiKey}`
-			},
-			body: JSON.stringify({
-				model: context.env.OPENAI_MODEL || 'gpt-4.1-mini',
-				input: [
-					{
-						role: 'system',
-						content: '너는 학교의 학생과 선생님을 위한 Risk 관리 도우미다. 사용자가 입력한 Risk에 맞는 한국어 질문을 정확히 2개 생성한다. importance에는 피해나 영향의 중요도 질문 1개, likelihood에는 실제 발생 가능성 질문 1개를 넣는다. 설명이나 추가 필드는 절대 넣지 않는다.'
-					},
-					{ role: 'user', content: `Risk: ${risk}` }
-				],
-				text: { format: { type: 'json_object' } }
-			})
+		const prompt = '학교의 학생과 선생님을 위한 Risk 관리 도우미입니다. 사용자가 입력한 Risk에 맞는 한국어 질문을 정확히 2개 생성하세요. importance에는 피해나 영향의 중요도 질문 1개, likelihood에는 실제 발생 가능성 질문 1개를 넣으세요. 반드시 JSON만 반환하고 형식은 {"importance":"질문","likelihood":"질문"}입니다.';
+		const result = await context.env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+			messages: [
+				{ role: 'system', content: prompt },
+				{ role: 'user', content: `Risk: ${risk}` }
+			],
+			response_format: { type: 'json_object' }
 		});
-
-		if (!response.ok) throw new Error(`OpenAI request failed: ${response.status}`);
-		const result = await response.json();
-		const questions = JSON.parse(result.output_text || '{}');
+		const questions = typeof result.response === 'string' ? JSON.parse(result.response) : result.response;
 		if (typeof questions.importance !== 'string' || typeof questions.likelihood !== 'string') throw new Error('Invalid question response');
 		return json({ importance: questions.importance.trim(), likelihood: questions.likelihood.trim() });
 	} catch (error) {
