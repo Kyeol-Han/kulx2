@@ -16,15 +16,29 @@
 			--line: #e2e8f0;
 			--shadow: 0 22px 55px rgba(20, 33, 61, .12);
 		}
+		[data-theme="dark"] {
+			--navy: #edf2ff;
+			--blue: #76a5ff;
+			--blue-dark: #9abaff;
+			--yellow: #ffd166;
+			--paper: #101827;
+			--white: #1b2638;
+			--muted: #aab7ce;
+			--line: #334158;
+			--shadow: 0 22px 55px rgba(0, 0, 0, .28);
+		}
 
 		* { box-sizing: border-box; }
-		body { margin: 0; min-height: 100vh; color: var(--navy); background: var(--paper); font-family: "Trebuchet MS", "Noto Sans KR", sans-serif; }
+		body { margin: 0; min-height: 100vh; color: var(--navy); background: var(--paper); font-family: "Trebuchet MS", "Noto Sans KR", sans-serif; transition: color .25s, background .25s; }
 		body::before { content: ""; position: fixed; inset: 0 0 auto; height: 310px; z-index: -1; background: var(--navy); clip-path: polygon(0 0, 100% 0, 100% 76%, 0 100%); }
 		.wrap { width: min(980px, calc(100% - 36px)); margin: auto; padding: 34px 0 70px; }
 		header { display: flex; justify-content: space-between; align-items: center; color: var(--white); }
 		.brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .08em; }
-		.brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: var(--navy); background: var(--yellow); font-size: 1.1rem; }
+		.brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: #14213d; background: var(--yellow); font-size: 1.1rem; }
+		.header-tools { display: flex; align-items: center; gap: 18px; }
 		.round { color: #b9c7e4; font-size: .78rem; letter-spacing: .08em; }
+		.theme-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 20px; color: var(--white); background: transparent; box-shadow: none; font-size: .75rem; }
+		.theme-toggle:hover { background: rgba(255, 255, 255, .12); transform: none; }
 		.hero { margin: 88px 0 32px; color: var(--white); }
 		.eyebrow { color: var(--yellow); font-size: .78rem; font-weight: 800; letter-spacing: .15em; }
 		h1 { margin: 14px 0 12px; font-size: clamp(2.5rem, 7vw, 5rem); line-height: .98; letter-spacing: -.055em; }
@@ -64,7 +78,10 @@
 	<div class="wrap">
 		<header>
 			<div class="brand"><span class="brand-mark">6</span> LUCKY 6</div>
-			<div class="round">LOTTO NUMBER DRAW</div>
+			<div class="header-tools">
+				<div class="round">LOTTO NUMBER DRAW</div>
+				<button class="theme-toggle" type="button" id="themeToggle" aria-label="다크모드로 전환"><span id="themeIcon">☾</span><span id="themeLabel">다크모드</span></button>
+			</div>
 		</header>
 
 		<section class="hero">
@@ -99,7 +116,24 @@
 		const drawButton = document.querySelector('#drawButton');
 		const status = document.querySelector('#status');
 		const historyList = document.querySelector('#historyList');
+		const themeToggle = document.querySelector('#themeToggle');
+		const themeIcon = document.querySelector('#themeIcon');
+		const themeLabel = document.querySelector('#themeLabel');
 		let drawCount = 0;
+
+		function setTheme(theme) {
+			document.documentElement.dataset.theme = theme;
+			const isDark = theme === 'dark';
+			themeIcon.textContent = isDark ? '☀' : '☾';
+			themeLabel.textContent = isDark ? '화이트모드' : '다크모드';
+			themeToggle.setAttribute('aria-label', isDark ? '화이트모드로 전환' : '다크모드로 전환');
+			localStorage.setItem('lotto-theme', theme);
+		}
+
+		setTheme(localStorage.getItem('lotto-theme') || 'light');
+		themeToggle.addEventListener('click', () => {
+			setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+		});
 
 		function getNumbers() {
 			const numbers = Array.from({ length: 45 }, (_, index) => index + 1);
