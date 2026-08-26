@@ -80,8 +80,12 @@
 		const riskInput = document.querySelector('#riskInput');
 		const modalError = document.querySelector('#modalError');
 		const storedName = localStorage.getItem('prm-user-name');
-		const risks = [];
+		const risks = JSON.parse(localStorage.getItem('prm-risk-data') || '[]');
 		if (storedName) document.querySelector('#userGreeting').textContent = `${storedName}님, 오늘의 Risk를 살펴봐요`;
+		if (risks.length) {
+			emptyState.hidden = true;
+			risks.forEach(renderCard);
+		}
 		function openModal() { modal.hidden = false; riskInput.focus(); }
 		function closeModal() { modal.hidden = true; riskInput.value = ''; modalError.textContent = ''; }
 		document.querySelector('#addRiskButton').addEventListener('click', openModal);
