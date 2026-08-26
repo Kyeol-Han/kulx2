@@ -82,10 +82,74 @@
 			textarea.addEventListener('input', () => { savedSolutions[risk.id] = textarea.value; sessionStorage.setItem('prm-solutions', JSON.stringify(savedSolutions)); document.querySelector('#saveStatus').textContent = '방금 작성한 내용까지 기록했어요.'; });
 			board.append(note);
 		}
+		function wrapText(context, text, maxWidth) {
+			const words = String(text || '').split(/\s+/);
+			const lines = [];
+			let line = '';
+			for (const word of words) {
+				const candidate = line ? `${line} ${word}` : word;
+				if (context.measureText(candidate).width > maxWidth && line) {
+					lines.push(line);
+					line = word;
+				} else line = candidate;
+			}
+			if (line) lines.push(line);
+			return lines.length ? lines : [''];
+		}
+		function createPdf(pages) {
+			const encoder = new TextEncoder();
+			const chunks = [];
+			const offsets = [0];
+			let length = 0;
+			function addChunk(chunk) { const value = typeof chunk === 'string' ? encoder.encode(chunk) : chunk; chunks.push(value); length += value.length; }
+			function addObject(value) { offsets.push(length); addChunk(`${offsets.length - 1} 0 obj\n`); addChunk(value); addChunk('\nendobj\n'); }
+			function addImageObject(id, dictionary, bytes) { offsets.push(length); addChunk(`${id} 0 obj\n${dictionary}\nstream\n`); addChunk(bytes); addChunk('\nendstream\nendobj\n'); }
+			addChunk('%PDF-1.4\n%\xff\xff\xff\xff\n');
+			const pageIds = [];
+			pages.forEach((page, index) => {
+				const imageBytes = Uint8Array.from(atob(page.image.split(',')[1]), character => character.charCodeAt(0));
+				const imageId = 1 + index * 3;
+				const contentId = imageId + 1;
+				const pageId = imageId + 2;
+				pageIds.push(pageId);
+				addImageObject(imageId, `<< /Type /XObject /Subtype /Image /Width ${page.width} /Height ${page.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imageBytes.length} >>`, imageBytes);
+				const content = `q\n595 0 0 842 0 0 cm\n/Im${index} Do\nQ\n`;
+				addObject(`<< /Length ${content.length} >>\nstream\n${content}endstream\n`);
+				addObject(`<< /Type /Page /Parent ${1 + pages.length * 3} 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im${index} ${imageId} 0 R >> >> /Contents ${contentId} 0 R >>\n`);
+			});
+			const kids = pageIds.map(id => `${id} 0 R`).join(' ');
+			const pagesId = 1 + pages.length * 3;
+			addObject(`<< /Type /Pages /Kids [${kids}] /Count ${pageIds.length} >>\n`);
+			addObject(`<< /Type /Catalog /Pages ${pagesId} 0 R >>\n`);
+			const xref = length;
+			addChunk(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
+			for (let index = 1; index < offsets.length; index++) addChunk(`${String(offsets[index]).padStart(10, '0')} 00000 n \n`);
+			addChunk(`trailer\n<< /Size ${offsets.length} /Root ${offsets.length - 1} 0 R >>\nstartxref\n${xref}\n%%EOF`);
+			return new Blob(chunks, { type: 'application/pdf' });
+		}
+		function downloadPdf() {
+			if (!storedRisks.length) return;
+			const pages = storedRisks.map(risk => {
+				const canvas = document.createElement('canvas'); canvas.width = 1190; canvas.height = 1684;
+				const context = canvas.getContext('2d'); context.fillStyle = '#f8f5ef'; context.fillRect(0, 0, canvas.width, canvas.height);
+				context.fillStyle = '#203451'; context.font = 'bold 58px Trebuchet MS, Noto Sans KR, sans-serif'; context.fillText('PRM 해결책 기록', 90, 125);
+				context.strokeStyle = '#3972cf'; context.lineWidth = 5; context.beginPath(); context.moveTo(90, 165); context.lineTo(1100, 165); context.stroke();
+				context.font = 'bold 40px Trebuchet MS, Noto Sans KR, sans-serif'; context.fillText(risk.name, 90, 250);
+				context.font = 'bold 27px Trebuchet MS, Noto Sans KR, sans-serif'; context.fillText(`중요도 평가: ${risk.importance || '미평가'}`, 90, 325); context.fillText(`발생가능성 평가: ${risk.likelihood || '미평가'}`, 90, 375);
+				context.fillStyle = '#3972cf'; context.font = 'bold 32px Trebuchet MS, Noto Sans KR, sans-serif'; context.fillText(`위험성: ${risk.importance && risk.likelihood ? `${risk.importance * risk.likelihood} / 25` : '평가 전'}`, 90, 445);
+				context.fillStyle = '#203451'; context.font = 'bold 28px Trebuchet MS, Noto Sans KR, sans-serif'; context.fillText('해결책', 90, 535);
+				context.font = '25px Trebuchet MS, Noto Sans KR, sans-serif';
+				const solution = savedSolutions[risk.id] || '작성된 해결책이 없습니다.';
+				let y = 590; wrapText(context, solution, 1000).slice(0, 28).forEach(line => { context.fillText(line, 90, y); y += 42; });
+				return { image: canvas.toDataURL('image/jpeg', .92), width: canvas.width, height: canvas.height };
+			});
+			const link = document.createElement('a'); link.href = URL.createObjectURL(createPdf(pages)); link.download = 'PRM-해결책-기록.pdf'; link.click(); URL.revokeObjectURL(link.href);
+			document.querySelector('#saveStatus').textContent = 'PDF 파일을 다운로드했어요.';
+		}
 		if (!storedRisks.length) { const empty = document.createElement('div'); empty.className = 'empty'; empty.innerHTML = '아직 기록된 Risk가 없어요.<br>평가 페이지에서 Risk를 먼저 등록해 주세요.'; board.append(empty); document.querySelector('#finishButton').hidden = true; }
 		else storedRisks.forEach(renderRisk);
 		document.querySelector('#backButton').addEventListener('click', () => { window.location.href = 'risk.html'; });
-		document.querySelector('#finishButton').addEventListener('click', () => { document.querySelector('#saveStatus').textContent = '해결책이 기록되었습니다.'; window.scrollTo({ top: 0, behavior: 'smooth' }); });
+		document.querySelector('#finishButton').addEventListener('click', downloadPdf);
 	</script>
 </body>
 </html>
