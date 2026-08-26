@@ -3,81 +3,71 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	</head>
-	<body>
-		<div class="wrap">
-			<header><div class="brand"><span class="brand-mark">P</span> PRM</div><div class="user" id="userGreeting"></div></header>
-			<section class="intro">
-				<div><div class="eyebrow">RISK MANAGEMENT</div><h1>무엇이 걱정되나요?</h1><p>학교생활에서 살펴보고 싶은 Risk를 하나씩 추가하고, 나에게 맞는 기준으로 평가해보세요.</p></div>
-				<button class="add-button" id="addRiskButton" type="button"><span class="add-icon">+</span> Risk 추가하기</button>
-			</section>
-			<main class="risk-list" id="riskList"><div class="empty" id="emptyState">아직 등록한 Risk가 없어요.<br>작은 걱정부터 하나씩 적어볼까요?</div></main>
-			<footer>PRM / Han&amp;Kim · 평가는 사용자가 직접 결정하며, 위험성은 중요도 × 발생가능성으로 계산됩니다.</footer>
-		</div>
-		<div class="modal" id="riskModal" hidden>
-			<form class="modal-box" id="riskForm">
-				<h2>새 Risk를 추가해볼까요?</h2><p>예: 교통사고, 시험 스트레스, 물건 분실</p>
-				<label for="riskInput">Risk 이름</label><input class="modal-input" id="riskInput" type="text" maxlength="80" placeholder="관리하고 싶은 Risk를 입력해 주세요" autocomplete="off">
-				<p class="modal-error" id="modalError" aria-live="polite"></p>
-				<div class="modal-actions"><button class="cancel-button" id="cancelButton" type="button">취소</button><button type="submit">추가하기</button></div>
-			</form>
-		</div>
-		<script>
-			const riskList = document.querySelector('#riskList');
-			const emptyState = document.querySelector('#emptyState');
-			const modal = document.querySelector('#riskModal');
-			const riskForm = document.querySelector('#riskForm');
-			const riskInput = document.querySelector('#riskInput');
-			const modalError = document.querySelector('#modalError');
-			const storedName = localStorage.getItem('prm-user-name');
-			const risks = [];
-			if (storedName) document.querySelector('#userGreeting').textContent = `${storedName}님, 오늘의 Risk를 살펴봐요`;
-
-			function openModal() { modal.hidden = false; riskInput.focus(); }
-			function closeModal() { modal.hidden = true; riskInput.value = ''; modalError.textContent = ''; }
-			document.querySelector('#addRiskButton').addEventListener('click', openModal);
-			document.querySelector('#cancelButton').addEventListener('click', closeModal);
-			modal.addEventListener('click', (event) => { if (event.target === modal) closeModal(); });
-
-			function fallbackQuestions(riskName) { return { importance: `${riskName}이(가) 발생했을 때 나와 학교생활에 미칠 영향은 어느 정도인가요?`, likelihood: `현재 학교생활에서 ${riskName}이(가) 발생할 가능성은 어느 정도인가요?` }; }
-			async function createQuestions(risk) {
-				risk.questionState = 'loading'; renderCard(risk);
-				try {
-					const response = await fetch('/api/risk-questions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ risk: risk.name }) });
-					if (!response.ok) throw new Error('question request failed');
-					const questions = await response.json();
-					if (!questions.importance || !questions.likelihood) throw new Error('invalid question response');
-					risk.questions = questions;
-				} catch (error) { risk.questions = fallbackQuestions(risk.name); }
-				risk.questionState = 'ready'; renderCard(risk);
-			}
-
-			function updateScore(risk, card) {
-				const importance = card.querySelector('input[name^="importance-"]:checked')?.value;
-				const likelihood = card.querySelector('input[name^="likelihood-"]:checked')?.value;
-				risk.importance = importance ? Number(importance) : null; risk.likelihood = likelihood ? Number(likelihood) : null;
-				const value = card.querySelector('.score-value');
-				if (risk.importance && risk.likelihood) { value.textContent = `${risk.importance * risk.likelihood} / 25`; value.classList.remove('pending'); }
-				else { value.textContent = '평가 필요'; value.classList.add('pending'); }
-			}
-
-			function renderCard(risk) {
-				let card = document.querySelector(`[data-risk-id="${risk.id}"]`);
-				if (!card) { card = document.createElement('article'); card.className = 'risk-card'; card.dataset.riskId = risk.id; riskList.append(card); }
-				const questions = risk.questions || fallbackQuestions(risk.name);
-				card.innerHTML = `<div class="card-top"><div><p class="card-label">Risk</p><h2 class="risk-name"></h2></div><button class="remove-button" type="button">삭제</button></div><div class="questions"><section class="question"><span class="question-title">중요도</span><p class="question-text">${risk.questionState === 'loading' ? 'Risk에 맞는 질문을 준비하고 있어요...' : questions.importance}</p><div class="scale">${[1,2,3,4,5].map(value => `<label><input type="radio" name="importance-${risk.id}" value="${value}"><span>${value}</span></label>`).join('')}</div></section><section class="question"><span class="question-title">발생가능성</span><p class="question-text">${risk.questionState === 'loading' ? 'Risk에 맞는 질문을 준비하고 있어요...' : questions.likelihood}</p><div class="scale">${[1,2,3,4,5].map(value => `<label><input type="radio" name="likelihood-${risk.id}" value="${value}"><span>${value}</span></label>`).join('')}</div></section></div><div class="score"><span class="score-label">위험성 · 중요도 × 발생가능성</span><strong class="score-value pending">평가 필요</strong></div>`;
-				card.querySelector('.risk-name').textContent = risk.name;
-				card.querySelector('.remove-button').addEventListener('click', () => { risks.splice(risks.indexOf(risk), 1); card.remove(); if (!risks.length) emptyState.hidden = false; });
-				card.querySelectorAll('input').forEach(input => input.addEventListener('change', () => updateScore(risk, card)));
-				if (risk.importance) card.querySelector(`input[name="importance-${risk.id}"][value="${risk.importance}"]`).checked = true;
-				if (risk.likelihood) card.querySelector(`input[name="likelihood-${risk.id}"][value="${risk.likelihood}"]`).checked = true;
-				updateScore(risk, card);
-			}
-
-			riskForm.addEventListener('submit', (event) => { event.preventDefault(); const name = riskInput.value.trim(); if (!name) { modalError.textContent = 'Risk 이름을 먼저 입력해 주세요.'; riskInput.focus(); return; } const risk = { id: `${Date.now()}-${Math.random()}`, name, questions: null, importance: null, likelihood: null, questionState: 'loading' }; risks.push(risk); emptyState.hidden = true; closeModal(); renderCard(risk); createQuestions(risk); });
-		</script>
-	</body>
-	</html>
+	<title>Risk 관리 | PRM</title>
+	<style>
+		:root { --ink: #203451; --blue: #3972cf; --blue-dark: #2858aa; --paper: #edf4f5; --white: #fffdf9; --mint: #d8eee9; --peach: #f8dcc4; --muted: #728198; --line: #d8e2e5; --danger: #c95755; --shadow: 0 18px 45px rgba(39, 67, 99, .12); }
+		* { box-sizing: border-box; }
+		body { margin: 0; min-height: 100vh; color: var(--ink); background: linear-gradient(135deg, #f8f5ef, var(--paper) 58%, #e5eff8); font-family: "Trebuchet MS", "Noto Sans KR", sans-serif; }
+		body::before { content: ""; position: fixed; width: 430px; height: 430px; right: -150px; top: -180px; z-index: -1; border-radius: 50%; background: rgba(185, 226, 219, .5); }
+		.wrap { width: min(1060px, calc(100% - 36px)); margin: auto; padding: 30px 0 60px; }
+		header { display: flex; align-items: center; justify-content: space-between; }
+		.brand { display: flex; align-items: center; gap: 11px; color: var(--ink); font-weight: 800; letter-spacing: .08em; }
+		.brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #ffd178; }
+		.user { color: var(--muted); font-size: .8rem; }
+		.intro { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin: 82px 0 38px; }
+		.eyebrow { color: var(--blue); font-size: .78rem; font-weight: 800; letter-spacing: .14em; }
+		h1 { margin: 12px 0 10px; font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; font-size: clamp(2.5rem, 7vw, 5rem); line-height: .98; letter-spacing: -.055em; }
+		.intro p { max-width: 500px; margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.7; }
+		.add-button, button { border: 0; border-radius: 5px; padding: 14px 19px; color: var(--white); background: var(--blue); cursor: pointer; font: 800 .9rem "Trebuchet MS", sans-serif; transition: transform .2s, background .2s; }
+		button:hover { background: var(--blue-dark); transform: translateY(-2px); }
+		button:active { transform: translateY(0); }
+		.add-button { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+		.add-icon { font-size: 1.3rem; line-height: .7; }
+		.risk-list { display: grid; gap: 20px; }
+		.empty { padding: 45px 20px; border: 1px dashed #b9cbd1; border-radius: 10px; color: var(--muted); background: rgba(255,255,255,.4); text-align: center; line-height: 1.7; }
+		.risk-card { padding: 27px 30px 25px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,253,249,.88); box-shadow: var(--shadow); animation: rise .35s both; }
+		.card-top, .score { display: flex; justify-content: space-between; align-items: start; gap: 20px; }
+		.card-label { margin: 0 0 8px; color: var(--blue); font-size: .74rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+		.risk-name { margin: 0; font-size: 1.45rem; }
+		.remove-button { padding: 4px 0; color: var(--muted); background: transparent; font-size: .76rem; font-weight: 400; box-shadow: none; }
+		.remove-button:hover { color: var(--danger); background: transparent; transform: none; }
+		.questions { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 25px; }
+		.question { padding: 19px; border: 1px solid var(--line); border-radius: 7px; background: var(--white); }
+		.question-title { display: block; margin-bottom: 12px; font-size: .8rem; font-weight: 800; }
+		.question-text { min-height: 49px; margin: 0 0 16px; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+		.scale { display: flex; gap: 7px; }
+		.scale label { flex: 1; }
+		.scale input { position: absolute; opacity: 0; pointer-events: none; }
+		.scale span { display: grid; place-items: center; min-height: 34px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); background: var(--paper); cursor: pointer; font-size: .8rem; font-weight: 800; }
+		.scale input:checked + span { border-color: var(--blue); color: var(--white); background: var(--blue); }
+		.score { align-items: center; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+		.score-label { color: var(--muted); font-size: .82rem; }
+		.score-value { color: var(--blue-dark); font-size: 1.25rem; font-weight: 800; }
+		.score-value.pending { color: var(--muted); font-size: .88rem; font-weight: 400; }
+		.modal { position: fixed; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(32,52,81,.25); }
+		.modal[hidden] { display: none; }
+		.modal-box { width: min(440px, 100%); padding: 28px; border-radius: 9px; background: var(--white); box-shadow: var(--shadow); }
+		.modal-box h2 { margin: 0 0 8px; font-size: 1.25rem; }
+		.modal-box p { margin: 0 0 20px; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+		.modal-input { width: 100%; padding: 14px; border: 2px solid var(--line); border-radius: 5px; outline: 0; color: var(--ink); background: var(--white); font: 1rem "Trebuchet MS", sans-serif; }
+		.modal-input:focus { border-color: var(--blue); }
+		.modal-error { min-height: 19px; margin: 8px 0 0 !important; color: var(--danger) !important; font-size: .76rem !important; }
+		.modal-actions { display: flex; justify-content: end; gap: 10px; margin-top: 17px; }
+		.cancel-button { color: var(--ink); background: var(--paper); }
+		.cancel-button:hover { color: var(--ink); background: var(--line); }
+		footer { margin-top: 34px; color: var(--muted); font-size: .74rem; }
+		@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+		@media (max-width: 700px) { .wrap { width: min(100% - 24px, 540px); padding-top: 22px; } .intro { display: block; margin-top: 60px; } .intro p { margin-top: 17px; } .add-button { margin-top: 24px; } .questions { grid-template-columns: 1fr; } .risk-card { padding: 22px 18px; } .question-text { min-height: 0; } .user { max-width: 120px; text-align: right; } }
+	</style>
+</head>
+<body>
+	<div class="wrap">
+		<header><div class="brand"><span class="brand-mark">P</span> PRM</div><div class="user" id="userGreeting"></div></header>
+		<section class="intro"><div><div class="eyebrow">RISK MANAGEMENT</div><h1>무엇이 걱정되나요?</h1><p>학교생활에서 살펴보고 싶은 Risk를 하나씩 추가하고, 나에게 맞는 기준으로 평가해보세요.</p></div><button class="add-button" id="addRiskButton" type="button"><span class="add-icon">+</span> Risk 추가하기</button></section>
+		<main class="risk-list" id="riskList"><div class="empty" id="emptyState">아직 등록한 Risk가 없어요.<br>작은 걱정부터 하나씩 적어볼까요?</div></main>
+		<footer>PRM / Han&amp;Kim · 평가는 사용자가 직접 결정하며, 위험성은 중요도 × 발생가능성으로 계산됩니다.</footer>
+	</div>
+	<div class="modal" id="riskModal" hidden><form class="modal-box" id="riskForm"><h2>새 Risk를 추가해볼까요?</h2><p>예: 교통사고, 시험 스트레스, 물건 분실</p><label for="riskInput">Risk 이름</label><input class="modal-input" id="riskInput" type="text" maxlength="80" placeholder="관리하고 싶은 Risk를 입력해 주세요" autocomplete="off"><p class="modal-error" id="modalError" aria-live="polite"></p><div class="modal-actions"><button class="cancel-button" id="cancelButton" type="button">취소</button><button type="submit">추가하기</button></div></form></div>
 	<script>
 		const riskList = document.querySelector('#riskList');
 		const emptyState = document.querySelector('#emptyState');
@@ -88,13 +78,11 @@
 		const storedName = localStorage.getItem('prm-user-name');
 		const risks = [];
 		if (storedName) document.querySelector('#userGreeting').textContent = `${storedName}님, 오늘의 Risk를 살펴봐요`;
-
 		function openModal() { modal.hidden = false; riskInput.focus(); }
 		function closeModal() { modal.hidden = true; riskInput.value = ''; modalError.textContent = ''; }
 		document.querySelector('#addRiskButton').addEventListener('click', openModal);
 		document.querySelector('#cancelButton').addEventListener('click', closeModal);
-		modal.addEventListener('click', (event) => { if (event.target === modal) closeModal(); });
-
+		modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
 		function fallbackQuestions(riskName) { return { importance: `${riskName}이(가) 발생했을 때 나와 학교생활에 미칠 영향은 어느 정도인가요?`, likelihood: `현재 학교생활에서 ${riskName}이(가) 발생할 가능성은 어느 정도인가요?` }; }
 		async function createQuestions(risk) {
 			risk.questionState = 'loading'; renderCard(risk);
@@ -107,30 +95,29 @@
 			} catch (error) { risk.questions = fallbackQuestions(risk.name); }
 			risk.questionState = 'ready'; renderCard(risk);
 		}
-
 		function updateScore(risk, card) {
 			const importance = card.querySelector('input[name^="importance-"]:checked')?.value;
 			const likelihood = card.querySelector('input[name^="likelihood-"]:checked')?.value;
 			risk.importance = importance ? Number(importance) : null; risk.likelihood = likelihood ? Number(likelihood) : null;
 			const value = card.querySelector('.score-value');
-			if (risk.importance && risk.likelihood) { value.textContent = `${risk.importance * risk.likelihood} / 25`; value.classList.remove('pending'); }
-			else { value.textContent = '평가 필요'; value.classList.add('pending'); }
+			if (risk.importance && risk.likelihood) { value.textContent = `${risk.importance * risk.likelihood} / 25`; value.classList.remove('pending'); } else { value.textContent = '평가 필요'; value.classList.add('pending'); }
 		}
-
 		function renderCard(risk) {
 			let card = document.querySelector(`[data-risk-id="${risk.id}"]`);
 			if (!card) { card = document.createElement('article'); card.className = 'risk-card'; card.dataset.riskId = risk.id; riskList.append(card); }
 			const questions = risk.questions || fallbackQuestions(risk.name);
-			card.innerHTML = `<div class="card-top"><div><p class="card-label">Risk</p><h2 class="risk-name"></h2></div><button class="remove-button" type="button">삭제</button></div><div class="questions"><section class="question"><span class="question-title">중요도</span><p class="question-text">${risk.questionState === 'loading' ? 'Risk에 맞는 질문을 준비하고 있어요...' : questions.importance}</p><div class="scale">${[1,2,3,4,5].map(value => `<label><input type="radio" name="importance-${risk.id}" value="${value}"><span>${value}</span></label>`).join('')}</div></section><section class="question"><span class="question-title">발생가능성</span><p class="question-text">${risk.questionState === 'loading' ? 'Risk에 맞는 질문을 준비하고 있어요...' : questions.likelihood}</p><div class="scale">${[1,2,3,4,5].map(value => `<label><input type="radio" name="likelihood-${risk.id}" value="${value}"><span>${value}</span></label>`).join('')}</div></section></div><div class="score"><span class="score-label">위험성 · 중요도 × 발생가능성</span><strong class="score-value pending">평가 필요</strong></div>`;
+			card.innerHTML = `<div class="card-top"><div><p class="card-label">Risk</p><h2 class="risk-name"></h2></div><button class="remove-button" type="button">삭제</button></div><div class="questions"><section class="question"><span class="question-title">중요도</span><p class="question-text"></p><div class="scale">${[1,2,3,4,5].map(value => `<label><input type="radio" name="importance-${risk.id}" value="${value}"><span>${value}</span></label>`).join('')}</div></section><section class="question"><span class="question-title">발생가능성</span><p class="question-text"></p><div class="scale">${[1,2,3,4,5].map(value => `<label><input type="radio" name="likelihood-${risk.id}" value="${value}"><span>${value}</span></label>`).join('')}</div></section></div><div class="score"><span class="score-label">위험성 · 중요도 × 발생가능성</span><strong class="score-value pending">평가 필요</strong></div>`;
 			card.querySelector('.risk-name').textContent = risk.name;
+			const questionTexts = card.querySelectorAll('.question-text');
+			questionTexts[0].textContent = risk.questionState === 'loading' ? 'Risk에 맞는 질문을 준비하고 있어요...' : questions.importance;
+			questionTexts[1].textContent = risk.questionState === 'loading' ? 'Risk에 맞는 질문을 준비하고 있어요...' : questions.likelihood;
 			card.querySelector('.remove-button').addEventListener('click', () => { risks.splice(risks.indexOf(risk), 1); card.remove(); if (!risks.length) emptyState.hidden = false; });
 			card.querySelectorAll('input').forEach(input => input.addEventListener('change', () => updateScore(risk, card)));
 			if (risk.importance) card.querySelector(`input[name="importance-${risk.id}"][value="${risk.importance}"]`).checked = true;
 			if (risk.likelihood) card.querySelector(`input[name="likelihood-${risk.id}"][value="${risk.likelihood}"]`).checked = true;
 			updateScore(risk, card);
 		}
-
-		riskForm.addEventListener('submit', (event) => { event.preventDefault(); const name = riskInput.value.trim(); if (!name) { modalError.textContent = 'Risk 이름을 먼저 입력해 주세요.'; riskInput.focus(); return; } const risk = { id: `${Date.now()}-${Math.random()}`, name, questions: null, importance: null, likelihood: null, questionState: 'loading' }; risks.push(risk); emptyState.hidden = true; closeModal(); renderCard(risk); createQuestions(risk); });
+		riskForm.addEventListener('submit', event => { event.preventDefault(); const name = riskInput.value.trim(); if (!name) { modalError.textContent = 'Risk 이름을 먼저 입력해 주세요.'; riskInput.focus(); return; } const risk = { id: `${Date.now()}-${Math.random()}`, name, questions: null, importance: null, likelihood: null, questionState: 'loading' }; risks.push(risk); emptyState.hidden = true; closeModal(); renderCard(risk); createQuestions(risk); });
 	</script>
 </body>
 </html>
