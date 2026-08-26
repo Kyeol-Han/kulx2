@@ -61,6 +61,26 @@
 		footer { margin-top: 34px; color: var(--muted); font-size: .74rem; }
 		@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 		@media (max-width: 700px) { .wrap { width: min(100% - 24px, 540px); padding-top: 22px; } .intro { display: block; margin-top: 60px; } .intro p { margin-top: 17px; } .add-button { margin-top: 24px; } .questions { grid-template-columns: 1fr; } .risk-card { padding: 22px 18px; } .question-text { min-height: 0; } .user { max-width: 120px; text-align: right; } }
+		:root { --ink: #262626; --blue: #0095f6; --blue-dark: #1877c9; --paper: #fafafa; --white: #fff; --mint: #fff; --peach: #fdf0f6; --muted: #737373; --line: #dbdbdb; --danger: #ed4956; --shadow: 0 4px 14px rgba(0,0,0,.05); }
+		body { color: var(--ink); background: #fafafa; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif; }
+		body::before { width: 250px; height: 250px; right: -120px; top: 100px; background: linear-gradient(135deg, #feda75, #d62976, #4f5bd5); opacity: .1; filter: blur(5px); }
+		.wrap { width: min(935px, calc(100% - 32px)); padding: 18px 0 54px; }
+		header { padding: 0 4px 12px; border-bottom: 1px solid var(--line); }
+		.brand { color: var(--ink); letter-spacing: 0; }
+		.brand-mark { width: 34px; height: 34px; background: linear-gradient(135deg, #feda75, #d62976 52%, #4f5bd5); }
+		.user { color: var(--muted); }
+		.intro { margin: 62px 0 30px; padding: 0 8px; }
+		h1 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif; font-size: clamp(2.5rem, 7vw, 4rem); font-weight: 800; letter-spacing: -.06em; }
+		.eyebrow, .card-label { color: #d62976; letter-spacing: .08em; }
+		.add-button, button { border-radius: 8px; background: var(--blue); font-family: inherit; }
+		button:hover { background: var(--blue-dark); }
+		.risk-card { padding: 24px 26px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); box-shadow: var(--shadow); }
+		.question { border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+		.scale span { border-color: var(--line); border-radius: 5px; background: #fafafa; }
+		.scale input:checked + span { border-color: var(--blue); background: var(--blue); }
+		.next-message { color: var(--danger); }
+		.modal-box { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 35px rgba(0,0,0,.16); }
+		footer { border-top: 1px solid var(--line); padding-top: 18px; }
 	</style>
 </head>
 <body>

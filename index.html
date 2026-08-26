@@ -64,6 +64,34 @@
 			.round { display: none; }
 			footer { margin-bottom: 8px; }
 		}
+		/* Shared social-feed visual language */
+		:root { --navy: #262626; --blue: #0095f6; --blue-dark: #1877c9; --yellow: #ffdc80; --paper: #fafafa; --white: #fff; --muted: #737373; --line: #dbdbdb; --mint: #fdf0f6; --peach: #ffeadf; --ink-soft: #525252; --shadow: 0 8px 24px rgba(0,0,0,.06); }
+		body { color: var(--navy); background: #fafafa; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif; }
+		body::before { width: 280px; height: 280px; right: -110px; top: 70px; background: linear-gradient(135deg, #feda75, #d62976 48%, #4f5bd5); opacity: .13; filter: blur(4px); }
+		body::after { width: 180px; height: 180px; left: -90px; bottom: 60px; background: #0095f6; opacity: .08; }
+		.wrap { width: min(935px, calc(100% - 32px)); padding: 18px 0 54px; }
+		header { min-height: 60px; padding: 0 4px 12px; color: var(--navy); border-bottom: 1px solid var(--line); }
+		.brand { color: var(--navy); font-size: 1.05rem; letter-spacing: 0; }
+		.brand-mark { width: 34px; height: 34px; color: var(--white); background: linear-gradient(135deg, #feda75, #d62976 52%, #4f5bd5); font-size: 1rem; }
+		.round { color: var(--muted); font-size: .68rem; letter-spacing: .08em; }
+		.welcome { grid-template-columns: .95fr 1.05fr; gap: 74px; min-height: 590px; padding: 74px 30px 50px; }
+		.welcome-kicker { color: var(--blue); letter-spacing: .08em; }
+		.welcome-kicker::before { background: linear-gradient(90deg, #feda75, #d62976); }
+		h1 { color: var(--navy); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif; font-size: clamp(3.4rem, 8vw, 5.6rem); font-weight: 800; letter-spacing: -.07em; }
+		.creator { color: #d62976; font-family: inherit; }
+		.welcome-text { color: var(--ink-soft); }
+		.name-form label { color: var(--navy); }
+		.name-input { border: 1px solid var(--line); border-radius: 8px; font-family: inherit; }
+		.name-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,149,246,.12); }
+		button { border-radius: 8px; padding: 13px 22px; background: var(--blue); font-family: inherit; }
+		button:hover { background: var(--blue-dark); }
+		.school-art { min-height: 330px; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(145deg, #fff, #fdf0f6); box-shadow: var(--shadow); transform: rotate(2deg); }
+		.school-art::before { border: 8px solid var(--white); background: #f7d5e4; box-shadow: inset 0 0 0 1px var(--line); }
+		.school-art::after { color: #d62976; }
+		.art-desk { border: 1px solid var(--line); background: #ffe0d1; }
+		.art-desk::before, .art-desk::after { background: #8b5e5e; }
+		footer { color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; }
+		@media (max-width: 700px) { .wrap { width: min(100% - 22px, 520px); } .welcome { gap: 42px; padding: 62px 8px 42px; } .school-art { transform: none; } }
 	</style>
 
 </head>

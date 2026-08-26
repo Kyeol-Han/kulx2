@@ -56,6 +56,27 @@
 		footer { margin-top: 30px; color: var(--muted); font-size: .74rem; }
 		@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 		@media (max-width: 700px) { .wrap { width: min(100% - 24px, 540px); padding-top: 18px; } .admin { width: 140px; } .intro { margin-top: 58px; } .toolbar, .write-actions { align-items: stretch; flex-direction: column; } .toolbar button, .write-actions button { width: 100%; } .write-panel, .post { padding: 19px 17px; } }
+		:root { --ink: #262626; --blue: #0095f6; --blue-dark: #1877c9; --paper: #fafafa; --white: #fff; --muted: #737373; --line: #dbdbdb; --yellow: #ffd66b; --danger: #ed4956; --shadow: 0 4px 14px rgba(0,0,0,.05); }
+		body { color: var(--ink); background: #fafafa; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif; }
+		body::before { width: 230px; height: 230px; right: -100px; top: 90px; background: linear-gradient(135deg, #feda75, #d62976, #4f5bd5); opacity: .1; filter: blur(5px); }
+		.wrap { width: min(935px, calc(100% - 32px)); padding: 18px 0 54px; }
+		header { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+		.brand { letter-spacing: 0; }
+		.brand-mark { width: 34px; height: 34px; background: linear-gradient(135deg, #feda75, #d62976 52%, #4f5bd5); }
+		.admin-label { color: var(--muted); }
+		.admin-input { border-color: var(--line); border-radius: 5px; background: var(--white); font-family: inherit; }
+		.admin-button { background: var(--blue); font-family: inherit; }
+		.intro { margin: 62px 0 28px; padding: 0 8px; }
+		h1 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif; font-size: clamp(2.5rem, 7vw, 4rem); font-weight: 800; letter-spacing: -.06em; }
+		.eyebrow { color: #d62976; letter-spacing: .08em; }
+		button { border-radius: 8px; background: var(--blue); font-family: inherit; }
+		button:hover { background: var(--blue-dark); }
+		.back-button { color: var(--ink); background: var(--white); border: 1px solid var(--line); }
+		.notice { border-left-color: #d62976; background: var(--white); }
+		.write-panel, .post { border: 1px solid var(--line); border-radius: 10px; background: var(--white); box-shadow: var(--shadow); }
+		.post-input, .comment-input { border-color: var(--line); border-radius: 7px; background: var(--white); font-family: inherit; }
+		.comment { background: #fafafa; }
+		footer { border-top: 1px solid var(--line); padding-top: 18px; }
 	</style>
 </head>
 <body>

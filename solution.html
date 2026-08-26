@@ -44,6 +44,26 @@
 		footer { margin-top: 34px; color: var(--muted); font-size: .74rem; }
 		@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 		@media (max-width: 700px) { .wrap { width: min(100% - 24px, 540px); padding-top: 22px; } .intro { display: block; margin-top: 60px; } .intro p { margin-top: 17px; } .intro button { margin-top: 24px; } .details { grid-template-columns: 1fr; } .note { padding: 23px 18px; } .note-header { display: block; } .score { display: block; margin-top: 12px; } .actions { align-items: stretch; flex-direction: column-reverse; } }
+		:root { --ink: #262626; --blue: #0095f6; --blue-dark: #1877c9; --paper: #fafafa; --white: #fff; --muted: #737373; --line: #dbdbdb; --yellow: #ffd66b; --mint: #fdf0f6; --peach: #ffe4dc; --shadow: 0 4px 14px rgba(0,0,0,.05); }
+		body { color: var(--ink); background: #fafafa; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif; }
+		body::before { opacity: .33; background-image: radial-gradient(#d62976 1px, transparent 1px); background-size: 24px 24px; }
+		.wrap { width: min(935px, calc(100% - 32px)); padding: 18px 0 54px; }
+		header { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+		.brand { letter-spacing: 0; }
+		.brand-mark { width: 34px; height: 34px; background: linear-gradient(135deg, #feda75, #d62976 52%, #4f5bd5); }
+		.user { color: var(--muted); }
+		.intro { margin: 62px 0 30px; padding: 0 8px; }
+		h1 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif; font-size: clamp(2.5rem, 7vw, 4rem); font-weight: 800; letter-spacing: -.06em; }
+		.eyebrow, .note-label { color: #d62976; letter-spacing: .08em; }
+		button { border-radius: 8px; background: var(--blue); font-family: inherit; }
+		button:hover { background: var(--blue-dark); }
+		.note { border: 1px solid var(--line); border-radius: 10px; background: var(--white); box-shadow: var(--shadow); }
+		.note::before { background: rgba(255,214,107,.8); }
+		.note:nth-child(2n)::before { background: rgba(214,41,118,.2); }
+		.detail { border-radius: 7px; background: #fafafa; }
+		textarea { border-color: var(--line); border-radius: 7px; background: repeating-linear-gradient(to bottom, var(--white) 0, var(--white) 31px, #e9e9e9 32px); font-family: inherit; }
+		.back-button { color: var(--ink); background: var(--white); border: 1px solid var(--line); }
+		footer { border-top: 1px solid var(--line); padding-top: 18px; }
 	</style>
 </head>
 <body>
