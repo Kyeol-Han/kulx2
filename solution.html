@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>해결책 화이트보드 | PRM</title>
+	<style>
+		:root { --ink: #203451; --blue: #3972cf; --blue-dark: #2858aa; --paper: #f5f1e8; --white: #fffdf9; --muted: #728198; --line: #d8e2e5; --yellow: #ffd178; --mint: #d8eee9; --peach: #f8dcc4; --shadow: 0 18px 45px rgba(39, 67, 99, .12); }
+		* { box-sizing: border-box; }
+		body { margin: 0; min-height: 100vh; color: var(--ink); background: linear-gradient(135deg, #f8f5ef, #e9f3f1 58%, #e5eff8); font-family: "Trebuchet MS", "Noto Sans KR", sans-serif; }
+		body::before { content: ""; position: fixed; inset: 0; z-index: -1; opacity: .42; background-image: radial-gradient(#9db4c0 1px, transparent 1px); background-size: 22px 22px; mask-image: linear-gradient(to bottom, black, transparent 90%); }
+		.wrap { width: min(1060px, calc(100% - 36px)); margin: auto; padding: 30px 0 60px; }
+		header { display: flex; align-items: center; justify-content: space-between; }
+		.brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: .08em; }
+		.brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--yellow); }
+		.user { color: var(--muted); font-size: .8rem; }
+		.intro { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin: 74px 0 34px; }
+		.eyebrow { color: var(--blue); font-size: .78rem; font-weight: 800; letter-spacing: .14em; }
+		h1 { margin: 12px 0 10px; font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; font-size: clamp(2.5rem, 7vw, 5rem); line-height: .98; letter-spacing: -.055em; }
+		.intro p { max-width: 510px; margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.7; }
+		button { border: 0; border-radius: 5px; padding: 14px 19px; color: var(--white); background: var(--blue); cursor: pointer; font: 800 .9rem "Trebuchet MS", sans-serif; transition: transform .2s, background .2s; }
+		button:hover { background: var(--blue-dark); transform: translateY(-2px); }
+		button:active { transform: translateY(0); }
+		.board { display: grid; gap: 22px; }
+		.note { position: relative; padding: 26px 28px 24px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255,253,249,.94); box-shadow: var(--shadow); animation: rise .35s both; }
+		.note::before { content: ""; position: absolute; top: -9px; left: 34px; width: 64px; height: 18px; background: rgba(255,209,120,.72); transform: rotate(-3deg); }
+		.note:nth-child(2n)::before { left: auto; right: 38px; background: rgba(216,238,233,.9); transform: rotate(4deg); }
+		.note-header { display: flex; align-items: start; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); padding-bottom: 17px; }
+		.note-label { margin: 0 0 7px; color: var(--blue); font-size: .74rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+		.note h2 { margin: 0; font-size: 1.4rem; }
+		.score { flex: 0 0 auto; color: var(--blue-dark); font-size: 1.15rem; font-weight: 800; }
+		.score.pending { color: var(--muted); font-size: .82rem; font-weight: 400; }
+		.details { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+		.detail { padding: 14px; border-radius: 6px; background: var(--paper); }
+		.detail strong { display: block; margin-bottom: 7px; font-size: .78rem; }
+		.detail p { min-height: 40px; margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.5; }
+		.solution-label { display: block; margin: 22px 0 9px; font-size: .85rem; font-weight: 800; }
+		textarea { display: block; width: 100%; min-height: 130px; padding: 16px; border: 1px solid #cddbe0; border-radius: 5px; outline: 0; resize: vertical; color: var(--ink); background: repeating-linear-gradient(to bottom, var(--white) 0, var(--white) 31px, #dfe9e9 32px); font: .95rem/32px "Trebuchet MS", "Noto Sans KR", sans-serif; }
+		textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(57,114,207,.12); }
+		.empty { padding: 45px 20px; border: 1px dashed #b9cbd1; border-radius: 8px; color: var(--muted); background: rgba(255,255,255,.5); text-align: center; line-height: 1.7; }
+		.actions { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 28px; }
+		.save-status { color: var(--muted); font-size: .78rem; }
+		.back-button { color: var(--ink); background: rgba(255,255,255,.72); }
+		footer { margin-top: 34px; color: var(--muted); font-size: .74rem; }
+		@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+		@media (max-width: 700px) { .wrap { width: min(100% - 24px, 540px); padding-top: 22px; } .intro { display: block; margin-top: 60px; } .intro p { margin-top: 17px; } .intro button { margin-top: 24px; } .details { grid-template-columns: 1fr; } .note { padding: 23px 18px; } .note-header { display: block; } .score { display: block; margin-top: 12px; } .actions { align-items: stretch; flex-direction: column-reverse; } }
+	</style>
+</head>
+<body>
+	<div class="wrap">
+		<header><div class="brand"><span class="brand-mark">P</span> PRM</div><div class="user" id="userGreeting"></div></header>
+		<section class="intro"><div><div class="eyebrow">SOLUTION WHITEBOARD</div><h1>해결책을 그려봐요</h1><p>두 번째 페이지에서 기록한 Risk와 평가를 확인하고, 나만의 해결책을 자유롭게 적어보세요.</p></div><button class="back-button" id="backButton" type="button">← 평가 페이지</button></section>
+		<main class="board" id="board"></main>
+		<div class="actions"><span class="save-status" id="saveStatus" aria-live="polite">해결책은 자동으로 기록됩니다.</span><button id="finishButton" type="button">작성 마치기</button></div>
+		<footer>PRM / Han&amp;Kim · 기록한 해결책은 이 브라우저에 저장됩니다.</footer>
+	</div>
+	<script>
+		const board = document.querySelector('#board');
+		const storedName = localStorage.getItem('prm-user-name');
+		const storedRisks = JSON.parse(localStorage.getItem('prm-risk-data') || '[]');
+		const savedSolutions = JSON.parse(localStorage.getItem('prm-solutions') || '{}');
+		if (storedName) document.querySelector('#userGreeting').textContent = `${storedName}님, 해결책을 정리해봐요`;
+		function addText(parent, tag, className, text) { const element = document.createElement(tag); element.className = className; element.textContent = text; parent.append(element); return element; }
+		function renderRisk(risk, index) {
+			const note = document.createElement('article'); note.className = 'note'; note.style.animationDelay = `${index * 70}ms`;
+			const header = document.createElement('div'); header.className = 'note-header'; note.append(header);
+			const heading = document.createElement('div'); header.append(heading);
+			addText(heading, 'p', 'note-label', `RISK ${index + 1}`);
+			addText(heading, 'h2', '', risk.name);
+			const score = risk.importance && risk.likelihood ? `${risk.importance * risk.likelihood} / 25` : '평가 전';
+			addText(header, 'strong', risk.importance && risk.likelihood ? 'score' : 'score pending', `위험성 ${score}`);
+			const details = document.createElement('div'); details.className = 'details'; note.append(details);
+			const importance = document.createElement('div'); importance.className = 'detail'; details.append(importance);
+			addText(importance, 'strong', '', `중요도 평가: ${risk.importance || '미평가'}`);
+			addText(importance, 'p', '', risk.questions?.importance || `${risk.name}의 영향은 어느 정도인가요?`);
+			const likelihood = document.createElement('div'); likelihood.className = 'detail'; details.append(likelihood);
+			addText(likelihood, 'strong', '', `발생가능성 평가: ${risk.likelihood || '미평가'}`);
+			addText(likelihood, 'p', '', risk.questions?.likelihood || `${risk.name}의 발생 가능성은 어느 정도인가요?`);
+			const label = addText(note, 'label', 'solution-label', '이 Risk를 줄이기 위한 해결책');
+			const textarea = document.createElement('textarea'); textarea.id = `solution-${index}`; textarea.placeholder = '생각나는 방법, 도움을 받을 사람, 실천 순서를 자유롭게 적어보세요.'; textarea.value = savedSolutions[risk.id] || '';
+			label.htmlFor = textarea.id; note.append(textarea);
+			textarea.addEventListener('input', () => { savedSolutions[risk.id] = textarea.value; localStorage.setItem('prm-solutions', JSON.stringify(savedSolutions)); document.querySelector('#saveStatus').textContent = '방금 작성한 내용까지 기록했어요.'; });
+			board.append(note);
+		}
+		if (!storedRisks.length) { const empty = document.createElement('div'); empty.className = 'empty'; empty.innerHTML = '아직 기록된 Risk가 없어요.<br>평가 페이지에서 Risk를 먼저 등록해 주세요.'; board.append(empty); document.querySelector('#finishButton').hidden = true; }
+		else storedRisks.forEach(renderRisk);
+		document.querySelector('#backButton').addEventListener('click', () => { window.location.href = 'risk.html'; });
+		document.querySelector('#finishButton').addEventListener('click', () => { document.querySelector('#saveStatus').textContent = '해결책이 기록되었습니다.'; window.scrollTo({ top: 0, behavior: 'smooth' }); });
+	</script>
+</body>
+</html>

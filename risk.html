@@ -44,6 +44,8 @@
 		.score-label { color: var(--muted); font-size: .82rem; }
 		.score-value { color: var(--blue-dark); font-size: 1.25rem; font-weight: 800; }
 		.score-value.pending { color: var(--muted); font-size: .88rem; font-weight: 400; }
+		.next-area { display: flex; justify-content: end; margin-top: 28px; }
+		.next-button { padding-inline: 28px; }
 		.modal { position: fixed; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(32,52,81,.25); }
 		.modal[hidden] { display: none; }
 		.modal-box { width: min(440px, 100%); padding: 28px; border-radius: 9px; background: var(--white); box-shadow: var(--shadow); }
@@ -65,6 +67,7 @@
 		<header><div class="brand"><span class="brand-mark">P</span> PRM</div><div class="user" id="userGreeting"></div></header>
 		<section class="intro"><div><div class="eyebrow">RISK MANAGEMENT</div><h1>무엇이 걱정되나요?</h1><p>학교생활에서 살펴보고 싶은 Risk를 하나씩 추가하고, 나에게 맞는 기준으로 평가해보세요.</p></div><button class="add-button" id="addRiskButton" type="button"><span class="add-icon">+</span> Risk 추가하기</button></section>
 		<main class="risk-list" id="riskList"><div class="empty" id="emptyState">아직 등록한 Risk가 없어요.<br>작은 걱정부터 하나씩 적어볼까요?</div></main>
+		<div class="next-area"><button class="next-button" id="nextButton" type="button">다음 단계로 가기 →</button></div>
 		<footer>PRM / Han&amp;Kim · 평가는 사용자가 직접 결정하며, 위험성은 중요도 × 발생가능성으로 계산됩니다.</footer>
 	</div>
 	<div class="modal" id="riskModal" hidden><form class="modal-box" id="riskForm"><h2>새 Risk를 추가해볼까요?</h2><p>예: 교통사고, 시험 스트레스, 물건 분실</p><label for="riskInput">Risk 이름</label><input class="modal-input" id="riskInput" type="text" maxlength="80" placeholder="관리하고 싶은 Risk를 입력해 주세요" autocomplete="off"><p class="modal-error" id="modalError" aria-live="polite"></p><div class="modal-actions"><button class="cancel-button" id="cancelButton" type="button">취소</button><button type="submit">추가하기</button></div></form></div>
@@ -106,6 +109,10 @@
 			if (risk.likelihood) card.querySelector(`input[name="likelihood-${risk.id}"][value="${risk.likelihood}"]`).checked = true;
 			updateScore(risk, card);
 		}
+		document.querySelector('#nextButton').addEventListener('click', () => {
+			localStorage.setItem('prm-risk-data', JSON.stringify(risks));
+			window.location.href = 'solution.html';
+		});
 		riskForm.addEventListener('submit', event => { event.preventDefault(); const name = riskInput.value.trim(); if (!name) { modalError.textContent = 'Risk 이름을 먼저 입력해 주세요.'; riskInput.focus(); return; } const risk = { id: `${Date.now()}-${Math.random()}`, name, questions: fallbackQuestions(name), importance: null, likelihood: null }; risks.push(risk); emptyState.hidden = true; closeModal(); renderCard(risk); });
 	</script>
 </body>
