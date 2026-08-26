@@ -127,7 +127,7 @@
 			addChunk(`trailer\n<< /Size ${offsets.length} /Root ${offsets.length - 1} 0 R >>\nstartxref\n${xref}\n%%EOF`);
 			return new Blob(chunks, { type: 'application/pdf' });
 		}
-		function downloadPdf() {
+		function downloadPdf(filename) {
 			if (!storedRisks.length) return;
 			const pages = storedRisks.map(risk => {
 				const canvas = document.createElement('canvas'); canvas.width = 1190; canvas.height = 1684;
@@ -143,13 +143,25 @@
 				let y = 590; wrapText(context, solution, 1000).slice(0, 28).forEach(line => { context.fillText(line, 90, y); y += 42; });
 				return { image: canvas.toDataURL('image/jpeg', .92), width: canvas.width, height: canvas.height };
 			});
-			const link = document.createElement('a'); link.href = URL.createObjectURL(createPdf(pages)); link.download = 'PRM-해결책-기록.pdf'; link.click(); URL.revokeObjectURL(link.href);
+			const link = document.createElement('a'); link.href = URL.createObjectURL(createPdf(pages)); link.download = `${filename}.pdf`; link.click(); URL.revokeObjectURL(link.href);
 			document.querySelector('#saveStatus').textContent = 'PDF 파일을 다운로드했어요.';
 		}
 		if (!storedRisks.length) { const empty = document.createElement('div'); empty.className = 'empty'; empty.innerHTML = '아직 기록된 Risk가 없어요.<br>평가 페이지에서 Risk를 먼저 등록해 주세요.'; board.append(empty); document.querySelector('#finishButton').hidden = true; }
 		else storedRisks.forEach(renderRisk);
 		document.querySelector('#backButton').addEventListener('click', () => { window.location.href = 'risk.html'; });
-		document.querySelector('#finishButton').addEventListener('click', downloadPdf);
+		document.querySelector('#finishButton').addEventListener('click', () => {
+			if (!window.confirm('기록한 내용을 PDF 파일로 다운로드할까요?')) {
+				document.querySelector('#saveStatus').textContent = 'PDF 다운로드를 건너뛰었어요.';
+				return;
+			}
+			const requestedName = window.prompt('다운로드할 파일 이름을 입력해 주세요.', 'PRM-해결책-기록');
+			const filename = requestedName?.trim().replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]/g, '');
+			if (!filename) {
+				document.querySelector('#saveStatus').textContent = '파일 이름이 없어 PDF를 다운로드하지 않았어요.';
+				return;
+			}
+			downloadPdf(filename);
+		});
 	</script>
 </body>
 </html>
