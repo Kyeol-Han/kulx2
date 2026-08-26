@@ -57,8 +57,8 @@
 	<script>
 		const board = document.querySelector('#board');
 		const storedName = localStorage.getItem('prm-user-name');
-		const storedRisks = JSON.parse(localStorage.getItem('prm-risk-data') || '[]');
-		const savedSolutions = JSON.parse(localStorage.getItem('prm-solutions') || '{}');
+		const storedRisks = JSON.parse(sessionStorage.getItem('prm-risk-data') || '[]');
+		const savedSolutions = JSON.parse(sessionStorage.getItem('prm-solutions') || '{}');
 		if (storedName) document.querySelector('#userGreeting').textContent = `${storedName}님, 해결책을 정리해봐요`;
 		function addText(parent, tag, className, text) { const element = document.createElement(tag); element.className = className; element.textContent = text; parent.append(element); return element; }
 		function renderRisk(risk, index) {
@@ -79,7 +79,7 @@
 			const label = addText(note, 'label', 'solution-label', '이 Risk를 줄이기 위한 해결책');
 			const textarea = document.createElement('textarea'); textarea.id = `solution-${index}`; textarea.placeholder = '생각나는 방법, 도움을 받을 사람, 실천 순서를 자유롭게 적어보세요.'; textarea.value = savedSolutions[risk.id] || '';
 			label.htmlFor = textarea.id; note.append(textarea);
-			textarea.addEventListener('input', () => { savedSolutions[risk.id] = textarea.value; localStorage.setItem('prm-solutions', JSON.stringify(savedSolutions)); document.querySelector('#saveStatus').textContent = '방금 작성한 내용까지 기록했어요.'; });
+			textarea.addEventListener('input', () => { savedSolutions[risk.id] = textarea.value; sessionStorage.setItem('prm-solutions', JSON.stringify(savedSolutions)); document.querySelector('#saveStatus').textContent = '방금 작성한 내용까지 기록했어요.'; });
 			board.append(note);
 		}
 		if (!storedRisks.length) { const empty = document.createElement('div'); empty.className = 'empty'; empty.innerHTML = '아직 기록된 Risk가 없어요.<br>평가 페이지에서 Risk를 먼저 등록해 주세요.'; board.append(empty); document.querySelector('#finishButton').hidden = true; }

@@ -80,7 +80,7 @@
 		const riskInput = document.querySelector('#riskInput');
 		const modalError = document.querySelector('#modalError');
 		const storedName = localStorage.getItem('prm-user-name');
-		const risks = JSON.parse(localStorage.getItem('prm-risk-data') || '[]');
+		const risks = JSON.parse(sessionStorage.getItem('prm-risk-data') || '[]');
 		if (storedName) document.querySelector('#userGreeting').textContent = `${storedName}님, 오늘의 Risk를 살펴봐요`;
 		if (risks.length) {
 			emptyState.hidden = true;
@@ -126,7 +126,7 @@
 				return;
 			}
 			nextMessage.textContent = '';
-			localStorage.setItem('prm-risk-data', JSON.stringify(risks));
+			sessionStorage.setItem('prm-risk-data', JSON.stringify(risks));
 			window.location.href = 'solution.html';
 		});
 		riskForm.addEventListener('submit', event => { event.preventDefault(); const name = riskInput.value.trim(); if (!name) { modalError.textContent = 'Risk 이름을 먼저 입력해 주세요.'; riskInput.focus(); return; } const risk = { id: `${Date.now()}-${Math.random()}`, name, questions: fallbackQuestions(name), importance: null, likelihood: null }; risks.push(risk); emptyState.hidden = true; closeModal(); renderCard(risk); });

@@ -108,6 +108,8 @@
 				nameInput.focus();
 				return;
 			}
+			sessionStorage.removeItem('prm-risk-data');
+			sessionStorage.removeItem('prm-solutions');
 			localStorage.setItem('prm-user-name', name);
 			window.location.href = 'risk.html';
 		});
