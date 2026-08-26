@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Lucky 6 | 로또 추첨</title>
+	<style>
+		:root {
+			--navy: #14213d;
+			--blue: #2864d7;
+			--blue-dark: #1b46a0;
+			--yellow: #ffc857;
+			--paper: #f4f7fb;
+			--white: #fff;
+			--muted: #718096;
+			--line: #e2e8f0;
+			--shadow: 0 22px 55px rgba(20, 33, 61, .12);
+		}
+
+		* { box-sizing: border-box; }
+		body { margin: 0; min-height: 100vh; color: var(--navy); background: var(--paper); font-family: "Trebuchet MS", "Noto Sans KR", sans-serif; }
+		body::before { content: ""; position: fixed; inset: 0 0 auto; height: 310px; z-index: -1; background: var(--navy); clip-path: polygon(0 0, 100% 0, 100% 76%, 0 100%); }
+		.wrap { width: min(980px, calc(100% - 36px)); margin: auto; padding: 34px 0 70px; }
+		header { display: flex; justify-content: space-between; align-items: center; color: var(--white); }
+		.brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .08em; }
+		.brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: var(--navy); background: var(--yellow); font-size: 1.1rem; }
+		.round { color: #b9c7e4; font-size: .78rem; letter-spacing: .08em; }
+		.hero { margin: 88px 0 32px; color: var(--white); }
+		.eyebrow { color: var(--yellow); font-size: .78rem; font-weight: 800; letter-spacing: .15em; }
+		h1 { margin: 14px 0 12px; font-size: clamp(2.5rem, 7vw, 5rem); line-height: .98; letter-spacing: -.055em; }
+		.hero p { margin: 0; color: #bdc9df; font-size: 1rem; }
+		.board { display: grid; grid-template-columns: 1.3fr .7fr; gap: 22px; }
+		.panel { background: var(--white); border: 1px solid rgba(226, 232, 240, .9); box-shadow: var(--shadow); }
+		.draw-panel { padding: clamp(24px, 5vw, 46px); }
+		.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 36px; }
+		.panel-title { margin: 0; font-size: 1rem; }
+		.status { color: var(--muted); font-size: .78rem; }
+		.balls { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(9px, 2vw, 15px); min-height: 76px; }
+		.ball { display: grid; place-items: center; width: clamp(48px, 9vw, 68px); aspect-ratio: 1; border-radius: 50%; color: var(--white); background: #cbd5e1; font-size: clamp(1.1rem, 3vw, 1.55rem); font-weight: 800; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .12); animation: pop .35s both; }
+		.ball.yellow { color: var(--navy); background: #f3b91c; }
+		.ball.blue { background: #3e82e8; }
+		.ball.red { background: #ed625d; }
+		.ball.gray { background: #8795a7; }
+		.ball.green { background: #42ad72; }
+		.plus { display: grid; place-items: center; color: #a0aec0; font-size: 1.7rem; }
+		.draw-action { display: flex; justify-content: center; margin-top: 38px; }
+		button { border: 0; border-radius: 4px; padding: 15px 28px; color: var(--white); background: var(--blue); cursor: pointer; font: 800 .95rem "Trebuchet MS", sans-serif; transition: transform .2s, background .2s; }
+		button:hover { background: var(--blue-dark); transform: translateY(-2px); }
+		button:active { transform: translateY(0); }
+		.history { padding: 28px; }
+		.history h2 { margin: 0 0 22px; font-size: 1rem; }
+		.history-list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+		.history-item { display: flex; align-items: center; gap: 7px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+		.history-item:last-child { border-bottom: 0; padding-bottom: 0; }
+		.history-label { width: 42px; color: var(--muted); font-size: .72rem; }
+		.mini-ball { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; color: var(--white); background: var(--blue); font-size: .68rem; font-weight: 800; }
+		.empty { color: var(--muted); font-size: .82rem; line-height: 1.6; }
+		footer { display: flex; justify-content: space-between; margin-top: 30px; color: var(--muted); font-size: .74rem; }
+		@keyframes pop { from { opacity: 0; transform: scale(.55) translateY(12px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+		@media (max-width: 700px) { .wrap { width: min(100% - 24px, 520px); padding-top: 22px; } .hero { margin-top: 72px; } .board { grid-template-columns: 1fr; } .history { padding: 23px 24px; } footer { margin-bottom: 8px; } }
+	</style>
+</head>
+<body>
+	<div class="wrap">
+		<header>
+			<div class="brand"><span class="brand-mark">6</span> LUCKY 6</div>
+			<div class="round">LOTTO NUMBER DRAW</div>
+		</header>
+
+		<section class="hero">
+			<div class="eyebrow">YOUR LUCKY NUMBERS</div>
+			<h1>이번 주 행운을<br>뽑아보세요.</h1>
+			<p>1부터 45까지, 중복 없이 무작위로 6개의 번호를 추첨합니다.</p>
+		</section>
+
+		<main class="board">
+			<section class="panel draw-panel" aria-label="로또 추첨 결과">
+				<div class="panel-head">
+					<h2 class="panel-title">행운 번호</h2>
+					<span class="status" id="status">추첨을 시작해보세요</span>
+				</div>
+				<div class="balls" id="balls" aria-live="polite">
+					<span class="ball">?</span><span class="ball">?</span><span class="ball">?</span><span class="ball">?</span><span class="ball">?</span><span class="ball">?</span>
+				</div>
+				<div class="draw-action"><button type="button" id="drawButton">행운 번호 뽑기</button></div>
+			</section>
+
+			<aside class="panel history">
+				<h2>최근 추첨 기록</h2>
+				<ol class="history-list" id="historyList"><li class="empty">아직 추첨 기록이 없습니다.<br>첫 번호를 뽑아보세요.</li></ol>
+			</aside>
+		</main>
+
+		<footer><span>매 추첨은 완전히 무작위입니다.</span><span>LUCKY 6 / 2026</span></footer>
+	</div>
+
+	<script>
+		const balls = document.querySelector('#balls');
+		const drawButton = document.querySelector('#drawButton');
+		const status = document.querySelector('#status');
+		const historyList = document.querySelector('#historyList');
+		let drawCount = 0;
+
+		function getNumbers() {
+			const numbers = Array.from({ length: 45 }, (_, index) => index + 1);
+			for (let index = numbers.length - 1; index > 0; index -= 1) {
+				const randomIndex = Math.floor(Math.random() * (index + 1));
+				[numbers[index], numbers[randomIndex]] = [numbers[randomIndex], numbers[index]];
+			}
+			return numbers.slice(0, 6).sort((first, second) => first - second);
+		}
+
+		function colorFor(number) {
+			if (number <= 10) return 'yellow';
+			if (number <= 20) return 'blue';
+			if (number <= 30) return 'red';
+			if (number <= 40) return 'gray';
+			return 'green';
+		}
+
+		function draw() {
+			const numbers = getNumbers();
+			drawCount += 1;
+			balls.innerHTML = numbers.map((number, index) => `<span class="ball ${colorFor(number)}" style="animation-delay: ${index * 70}ms">${number}</span>`).join('');
+			status.textContent = `${drawCount}회 추첨 완료`;
+			if (drawCount === 1) historyList.innerHTML = '';
+			const item = document.createElement('li');
+			item.className = 'history-item';
+			item.innerHTML = `<span class="history-label">${String(drawCount).padStart(2, '0')}회</span>${numbers.map(number => `<span class="mini-ball">${number}</span>`).join('')}`;
+			historyList.prepend(item);
+			while (historyList.children.length > 4) historyList.lastElementChild.remove();
+		}
+
+		drawButton.addEventListener('click', draw);
+	</script>
+</body>
+</html>
