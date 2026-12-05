@@ -92,7 +92,100 @@ function renderBungeoppangSvg(couponTitle) {
 	`;
 }
 
-export function renderGiftHtml(gift) {
+function renderFlowerIconSvg(flower, size = 58) {
+	return `
+	<svg viewBox="0 0 80 86" width="${size}" height="${Math.round(size * 1.07)}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+		<path d="M40 42 L40 82" stroke="#2d6e4e" stroke-width="4" stroke-linecap="round"/>
+		<path d="M40 66 Q26 58 24 48 Q35 50 40 62Z" fill="#3a8b63"/>
+		<path d="M40 62 Q54 54 56 44 Q45 46 40 58Z" fill="#2d6e4e"/>
+		<g transform="translate(40,32)">
+			<ellipse cx="0" cy="-16" rx="9" ry="13" fill="${flower.petal}"/>
+			<ellipse cx="15" cy="-5" rx="9" ry="13" transform="rotate(72 15 -5)" fill="${flower.petalLight}"/>
+			<ellipse cx="9" cy="13" rx="9" ry="13" transform="rotate(144 9 13)" fill="${flower.petal}"/>
+			<ellipse cx="-9" cy="13" rx="9" ry="13" transform="rotate(216 -9 13)" fill="${flower.petalLight}"/>
+			<ellipse cx="-15" cy="-5" rx="9" ry="13" transform="rotate(288 -15 -5)" fill="${flower.petal}"/>
+			<circle cx="0" cy="0" r="8.5" fill="${flower.center}" stroke="rgba(60,35,10,0.25)" stroke-width="1.2"/>
+		</g>
+	</svg>
+	`;
+}
+
+function renderCustomBouquetSvg(selectedFlowers) {
+	const count = selectedFlowers.length;
+	const positions = [];
+	const spread = Math.min(115, Math.max(24, (count - 1) * 26));
+	for (let i = 0; i < count; i++) {
+		const ratio = count === 1 ? 0 : (i / (count - 1)) * 2 - 1; // -1 .. 1
+		const cx = 160 + ratio * (spread * 0.68);
+		const cy = 96 + Math.abs(ratio) * 22 + (i % 2 === 0 ? -8 : 8);
+		const scale = count <= 3 ? 1.08 : 0.92;
+		positions.push({ flower: selectedFlowers[i], cx, cy, scale });
+	}
+
+	const stemsSvg = positions
+		.map(
+			(p) =>
+				`<line x1="${p.cx}" y1="${p.cy + 10}" x2="160" y2="215" stroke="#2a6b4b" stroke-width="4.5" stroke-linecap="round"/>`
+		)
+		.join('');
+
+	const blossomsSvg = positions
+		.map(
+			(p) => `
+		<g transform="translate(${p.cx}, ${p.cy}) scale(${p.scale})">
+			<ellipse cx="0" cy="-16" rx="10" ry="14" fill="${p.flower.petal}" stroke="rgba(0,0,0,0.12)" stroke-width="0.8"/>
+			<ellipse cx="15" cy="-5" rx="10" ry="14" transform="rotate(72 15 -5)" fill="${p.flower.petalLight}" stroke="rgba(0,0,0,0.12)" stroke-width="0.8"/>
+			<ellipse cx="9" cy="13" rx="10" ry="14" transform="rotate(144 9 13)" fill="${p.flower.petal}" stroke="rgba(0,0,0,0.12)" stroke-width="0.8"/>
+			<ellipse cx="-9" cy="13" rx="10" ry="14" transform="rotate(216 -9 13)" fill="${p.flower.petalLight}" stroke="rgba(0,0,0,0.12)" stroke-width="0.8"/>
+			<ellipse cx="-15" cy="-5" rx="10" ry="14" transform="rotate(288 -15 -5)" fill="${p.flower.petal}" stroke="rgba(0,0,0,0.12)" stroke-width="0.8"/>
+			<circle cx="0" cy="0" r="8.5" fill="${p.flower.center}" stroke="rgba(60,35,10,0.28)" stroke-width="1.2"/>
+		</g>
+	`
+		)
+		.join('');
+
+	return `
+	<svg class="bouquet-svg" viewBox="0 0 320 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="초은이 선택한 꽃들로 만든 크리스마스 꽃다발">
+		<defs>
+			<linearGradient id="wrapKraft" x1="15%" y1="0%" x2="85%" y2="100%">
+				<stop offset="0%" stop-color="#ebd8b8"/>
+				<stop offset="55%" stop-color="#d4b483"/>
+				<stop offset="100%" stop-color="#b18a52"/>
+			</linearGradient>
+			<linearGradient id="wrapBack" x1="0%" y1="0%" x2="100%" y2="100%">
+				<stop offset="0%" stop-color="#c39f6b"/>
+				<stop offset="100%" stop-color="#96703c"/>
+			</linearGradient>
+		</defs>
+
+		<!-- Back Kraft Paper Cone -->
+		<polygon points="82,118 160,72 238,118 176,266 144,266" fill="url(#wrapBack)" stroke="#8b6332" stroke-width="2"/>
+
+		<!-- Greenery Leaves -->
+		<ellipse cx="105" cy="128" rx="28" ry="12" transform="rotate(-32 105 128)" fill="#2d7a56"/>
+		<ellipse cx="215" cy="128" rx="28" ry="12" transform="rotate(32 215 128)" fill="#1f6143"/>
+		<ellipse cx="160" cy="112" rx="16" ry="30" fill="#266e4c"/>
+
+		<!-- Stems & Blossoms -->
+		${stemsSvg}
+		${blossomsSvg}
+
+		<!-- Front Kraft Paper Wrap -->
+		<path d="M90 144 Q160 176 230 144 L178 268 Q160 274 142 268 Z" fill="url(#wrapKraft)" stroke="#8b6332" stroke-width="2"/>
+		<path d="M96 150 Q160 180 224 150" fill="none" stroke="#fff8e8" stroke-width="2" opacity="0.6"/>
+
+		<!-- Christmas Red & Gold Ribbon -->
+		<rect x="140" y="196" width="40" height="14" rx="4" fill="#B82025" stroke="#D6AD55" stroke-width="1.6"/>
+		<path d="M158 202 C136 184 118 198 128 214 C136 224 152 212 158 204Z" fill="#d93237" stroke="#D6AD55" stroke-width="1.5"/>
+		<path d="M162 202 C184 184 202 198 192 214 C184 224 168 212 162 204Z" fill="#d93237" stroke="#D6AD55" stroke-width="1.5"/>
+		<path d="M152 210 L138 248 L150 242 L158 212Z" fill="#B82025" stroke="#D6AD55" stroke-width="1.2"/>
+		<path d="M168 210 L182 248 L170 242 L162 212Z" fill="#B82025" stroke="#D6AD55" stroke-width="1.2"/>
+		<circle cx="160" cy="203" r="6" fill="#D6AD55" stroke="#FFFDF7" stroke-width="1.3"/>
+	</svg>
+	`;
+}
+
+export function renderGiftHtml(gift, customData = null) {
 	if (gift.type === 'letter' || gift.type === 'carol' || gift.type === 'placeholder') {
 		const stampLines = escapeHtml(gift.content.stampText || gift.dateLabel).replaceAll('\n', '<br>');
 		const ctaHtml =
@@ -225,6 +318,132 @@ export function renderGiftHtml(gift) {
 		`;
 	}
 
+	if (gift.type === 'gacha') {
+		return `
+		<article class="gift-card-frame gift-gacha-card" id="gacha-card-root">
+			<span class="letter-date-badge">${escapeHtml(gift.dateLabel)}</span>
+			<h2 id="gift-reveal-title" class="gift-heading" style="margin-top: 10px;">${escapeHtml(gift.title)}</h2>
+
+			<div class="gacha-question-banner" id="gacha-question-banner">
+				<div class="gacha-flash-overlay" id="gacha-flash-overlay" aria-hidden="true"></div>
+				<p class="gacha-question-text" id="gacha-question-text">${escapeHtml(gift.content.initialQuestion)}</p>
+			</div>
+
+			<div class="gacha-stage">
+				<div class="gacha-machine" id="gacha-machine">
+					<div class="gacha-dome" aria-hidden="true">
+						<span class="gacha-mini-cap gacha-mini-cap--1"></span>
+						<span class="gacha-mini-cap gacha-mini-cap--2"></span>
+						<span class="gacha-mini-cap gacha-mini-cap--3"></span>
+						<span class="gacha-mini-cap gacha-mini-cap--4"></span>
+						<span class="gacha-mini-cap gacha-mini-cap--5"></span>
+						<span class="gacha-mini-cap gacha-mini-cap--6"></span>
+					</div>
+					<div class="gacha-body">
+						<div class="gacha-plate">LUCKY CAPSULE</div>
+						<div class="gacha-chute" aria-hidden="true"></div>
+					</div>
+					<button type="button" class="gacha-lever" id="gacha-lever-btn" aria-label="캡슐 뽑기 레버 내리기">
+						<span class="gacha-lever__arm"></span>
+						<span class="gacha-lever__knob"></span>
+					</button>
+				</div>
+
+				<div class="gacha-tray" id="gacha-tray">
+					<button type="button" class="gacha-dispensed-capsule" id="gacha-capsule-btn" hidden aria-label="나온 캡슐 열어보기">
+						<span class="capsule-half capsule-half--top"></span>
+						<span class="capsule-half capsule-half--bottom"></span>
+						<span class="capsule-tap-hint">눌러서 열기!</span>
+					</button>
+					<div class="gacha-opened-msg" id="gacha-opened-msg" hidden aria-live="polite">
+						<span class="gacha-opened-badge">CAPSULE OPEN ✨</span>
+						<strong class="gacha-opened-text">${escapeHtml(gift.content.capsuleMessage)}</strong>
+					</div>
+				</div>
+			</div>
+
+			<div class="scratch-actions">
+				<button type="button" class="gift-cta-btn" id="gacha-pull-cta" style="padding: 11px 22px; font-size: 0.94rem;">레버 내리기</button>
+				<button type="button" class="scratch-helper-btn" id="gacha-reset-btn" hidden>다시 뽑기</button>
+			</div>
+		</article>
+		`;
+	}
+
+	if (gift.type === 'bouquet') {
+		const savedIds = customData && Array.isArray(customData.flowerIds) ? customData.flowerIds : [];
+		const savedFlowers = savedIds
+			.map((id) => gift.content.flowers.find((f) => f.id === id))
+			.filter(Boolean);
+
+		if (savedFlowers.length > 0) {
+			return `
+			<article class="gift-card-frame gift-bouquet-card" id="bouquet-card-root">
+				<span class="coupon-header-tag" style="background: var(--forest-green); border: 1px solid var(--xmas-gold);">
+					${escapeHtml(gift.dateLabel)} · MY BOUQUET
+				</span>
+				<h2 id="gift-reveal-title" class="gift-heading">${escapeHtml(gift.title)}</h2>
+				<p class="bouquet-sub">초은이가 직접 고른 ${savedFlowers.length}가지 꽃으로 완성한 크리스마스 꽃다발이에요</p>
+
+				<div class="bouquet-showcase">
+					${renderCustomBouquetSvg(savedFlowers)}
+				</div>
+
+				<div class="bouquet-chips">
+					${savedFlowers
+						.map(
+							(f) =>
+								`<span class="bouquet-chip"><span class="bouquet-chip__dot" style="background:${f.petal};"></span>${escapeHtml(f.name)}</span>`
+						)
+						.join('')}
+				</div>
+
+				<p class="bouquet-saved-note">✓ 선물 보관함에 안전하게 저장되어 있어요</p>
+				<div class="scratch-actions">
+					<button type="button" class="scratch-helper-btn" id="bouquet-remake-btn">꽃밭에서 다시 만들기</button>
+				</div>
+			</article>
+			`;
+		}
+
+		return `
+		<article class="gift-card-frame gift-bouquet-card" id="bouquet-card-root">
+			<span class="coupon-header-tag" style="background: var(--forest-green); border: 1px solid var(--xmas-gold);">
+				${escapeHtml(gift.dateLabel)} · FLOWER GARDEN
+			</span>
+			<h2 id="gift-reveal-title" class="gift-heading">${escapeHtml(gift.content.headline)}</h2>
+			<p class="bouquet-sub">${escapeHtml(gift.content.instruction)}</p>
+
+			<div class="flower-garden-grid" id="flower-garden-grid">
+				${gift.content.flowers
+					.map(
+						(flower) => `
+					<button
+						type="button"
+						class="flower-tile"
+						data-flower-id="${flower.id}"
+						aria-pressed="false"
+					>
+						<span class="flower-tile__art">${renderFlowerIconSvg(flower)}</span>
+						<span class="flower-tile__name">${escapeHtml(flower.name)}</span>
+					</button>
+				`
+					)
+					.join('')}
+			</div>
+
+			<p class="bouquet-selected-count" id="bouquet-selected-count">선택한 꽃: 0송이</p>
+
+			<div class="gift-action-row" style="margin-top: 14px;">
+				<button type="button" class="gift-cta-btn" id="make-bouquet-btn">
+					<span>💐</span>
+					<span>${escapeHtml(gift.content.buttonText)}</span>
+				</button>
+			</div>
+		</article>
+		`;
+	}
+
 	// Dec 25 Star Finale card
 	return `
 	<article class="gift-card-frame gift-finale-card">
@@ -237,13 +456,17 @@ export function renderGiftHtml(gift) {
 	`;
 }
 
-export function mountGiftInteractions(gift, container) {
+export function mountGiftInteractions(gift, container, hooks = {}) {
 	if (!gift || !container) return;
 
 	if (gift.type === 'scratch') {
 		setupScratchCard(container);
 	} else if (gift.type === 'quiz') {
 		setupQuizCard(gift, container);
+	} else if (gift.type === 'gacha') {
+		setupGachaCard(gift, container);
+	} else if (gift.type === 'bouquet') {
+		setupBouquetCard(gift, container, hooks);
 	}
 }
 
@@ -430,5 +653,141 @@ function setupQuizCard(gift, container) {
 			}
 			updateQuizFeedback();
 		});
+	});
+}
+
+function setupGachaCard(gift, container) {
+	const machine = container.querySelector('#gacha-machine');
+	const leverBtn = container.querySelector('#gacha-lever-btn');
+	const pullCta = container.querySelector('#gacha-pull-cta');
+	const capsuleBtn = container.querySelector('#gacha-capsule-btn');
+	const openedMsg = container.querySelector('#gacha-opened-msg');
+	const questionBanner = container.querySelector('#gacha-question-banner');
+	const questionText = container.querySelector('#gacha-question-text');
+	const flashOverlay = container.querySelector('#gacha-flash-overlay');
+	const resetBtn = container.querySelector('#gacha-reset-btn');
+	if (!machine || !leverBtn || !pullCta || !capsuleBtn || !openedMsg || !questionBanner || !questionText || !flashOverlay) {
+		return;
+	}
+
+	let phase = 'idle'; // idle -> dispensed -> opened
+
+	function pullLever() {
+		if (phase !== 'idle') return;
+		phase = 'dispensing';
+		pullCta.disabled = true;
+		leverBtn.disabled = true;
+
+		leverBtn.classList.add('is-pulled');
+		machine.classList.add('is-shaking');
+
+		window.setTimeout(() => {
+			machine.classList.remove('is-shaking');
+			capsuleBtn.hidden = false;
+			capsuleBtn.classList.add('is-rolling');
+			pullCta.hidden = true;
+			phase = 'dispensed';
+		}, 620);
+	}
+
+	function openCapsule() {
+		if (phase !== 'dispensed') return;
+		phase = 'opened';
+		capsuleBtn.classList.add('is-opened');
+
+		window.setTimeout(() => {
+			capsuleBtn.hidden = true;
+			openedMsg.hidden = false;
+
+			// 섬광과 함께 문장 교체
+			flashOverlay.classList.add('is-flashing');
+			window.setTimeout(() => {
+				questionText.textContent = gift.content.revealedTitle;
+				questionBanner.classList.add('is-perfected');
+			}, 220);
+
+			window.setTimeout(() => {
+				flashOverlay.classList.remove('is-flashing');
+				if (resetBtn) resetBtn.hidden = false;
+			}, 750);
+		}, 380);
+	}
+
+	function resetGacha() {
+		phase = 'idle';
+		leverBtn.classList.remove('is-pulled');
+		leverBtn.disabled = false;
+		pullCta.hidden = false;
+		pullCta.disabled = false;
+		capsuleBtn.hidden = true;
+		capsuleBtn.classList.remove('is-rolling', 'is-opened');
+		openedMsg.hidden = true;
+		questionBanner.classList.remove('is-perfected');
+		questionText.textContent = gift.content.initialQuestion;
+		if (resetBtn) resetBtn.hidden = true;
+	}
+
+	leverBtn.addEventListener('click', pullLever);
+	pullCta.addEventListener('click', pullLever);
+	capsuleBtn.addEventListener('click', openCapsule);
+	resetBtn?.addEventListener('click', resetGacha);
+}
+
+function setupBouquetCard(gift, container, hooks) {
+	const remakeBtn = container.querySelector('#bouquet-remake-btn');
+	if (remakeBtn) {
+		remakeBtn.addEventListener('click', () => {
+			container.innerHTML = renderGiftHtml(gift, null);
+			mountGiftInteractions(gift, container, { ...hooks, customData: null });
+		});
+		return;
+	}
+
+	const grid = container.querySelector('#flower-garden-grid');
+	const countEl = container.querySelector('#bouquet-selected-count');
+	const makeBtn = container.querySelector('#make-bouquet-btn');
+	if (!grid || !countEl || !makeBtn) return;
+
+	const selectedOrder = [];
+
+	function updateCountLabel() {
+		if (selectedOrder.length === 0) {
+			countEl.textContent = '선택한 꽃: 0송이';
+		} else {
+			const names = selectedOrder
+				.map((id) => gift.content.flowers.find((f) => f.id === id)?.name)
+				.filter(Boolean)
+				.join(', ');
+			countEl.textContent = `선택한 꽃 (${selectedOrder.length}송이): ${names}`;
+		}
+	}
+
+	grid.querySelectorAll('.flower-tile').forEach((tile) => {
+		tile.addEventListener('click', () => {
+			const id = tile.dataset.flowerId;
+			const idx = selectedOrder.indexOf(id);
+			if (idx >= 0) {
+				selectedOrder.splice(idx, 1);
+				tile.classList.remove('is-selected');
+				tile.setAttribute('aria-pressed', 'false');
+			} else {
+				selectedOrder.push(id);
+				tile.classList.add('is-selected');
+				tile.setAttribute('aria-pressed', 'true');
+			}
+			updateCountLabel();
+		});
+	});
+
+	makeBtn.addEventListener('click', () => {
+		if (selectedOrder.length === 0) {
+			hooks.onNotify?.('🌸 꽃밭에서 원하는 꽃을 1송이 이상 골라주세요!');
+			return;
+		}
+		const payload = { flowerIds: [...selectedOrder], createdAt: new Date().toISOString() };
+		hooks.onSaveCustomData?.(gift.date, payload);
+		container.innerHTML = renderGiftHtml(gift, payload);
+		mountGiftInteractions(gift, container, { ...hooks, customData: payload });
+		hooks.onNotify?.('💐 나만의 꽃다발을 만들어 선물 보관함에 저장했어요!');
 	});
 }

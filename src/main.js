@@ -36,12 +36,6 @@ function showToast(message) {
 	}, 2700);
 }
 
-function openGiftReveal(gift) {
-	giftRevealContent.innerHTML = renderGiftHtml(gift);
-	giftRevealModal.hidden = false;
-	mountGiftInteractions(gift, giftRevealContent);
-}
-
 function closeGiftReveal() {
 	giftRevealModal.hidden = true;
 }
@@ -56,6 +50,22 @@ async function bootstrap() {
 	await timeService.syncWithServer();
 
 	let lastRenderedDate = null;
+
+	function openGiftReveal(gift) {
+		const state = storageService.load();
+		const customData = state.customGiftData[gift.date] || null;
+		giftRevealContent.innerHTML = renderGiftHtml(gift, customData);
+		giftRevealModal.hidden = false;
+		mountGiftInteractions(gift, giftRevealContent, {
+			customData,
+			onNotify: showToast,
+			onSaveCustomData: (date, payload) => {
+				storageService.setCustomGiftData(date, payload);
+				storageService.completeGiftOpen(date);
+				refreshAll();
+			}
+		});
+	}
 
 	const envelopeModal = createEnvelopeModal({
 		onCompleteGift: (gift) => {
@@ -98,7 +108,7 @@ async function bootstrap() {
 		},
 		onOpenGiftBox: () => {
 			const state = storageService.load();
-			giftBoxModal.open(state.giftBox);
+			giftBoxModal.open(state.giftBox, state.customGiftData);
 		},
 		onNotify: showToast
 	});
@@ -179,7 +189,7 @@ async function bootstrap() {
 		if (status === 'EXPIRED') {
 			if (state.openedDates[gift.date]) {
 				showToast(`${gift.dateLabel}의 기억이 담긴 오너먼트예요. 보관함에서 다시 열어볼 수 있어요!`);
-				giftBoxModal.open(state.giftBox);
+				giftBoxModal.open(state.giftBox, state.customGiftData);
 			} else {
 				showToast(`${gift.dateLabel}은 날짜가 지나 새로운 오너먼트로 변했어요.`);
 			}
@@ -211,7 +221,7 @@ async function bootstrap() {
 
 	giftBoxBtn.addEventListener('click', () => {
 		const state = storageService.load();
-		giftBoxModal.open(state.giftBox);
+		giftBoxModal.open(state.giftBox, state.customGiftData);
 	});
 
 	window.addEventListener('keydown', (e) => {

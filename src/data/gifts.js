@@ -171,8 +171,52 @@ export const GIFTS = [
 			celebrationSub: '세 가지 전부 초은이의 사랑스러운 장점이니까요 ✨'
 		}
 	},
-	...Array.from({ length: 12 }, (_, idx) => {
-		const day = 13 + idx;
+	{
+		id: '2026-12-13',
+		date: '2026-12-13',
+		day: 13,
+		dateLabel: '12월 13일',
+		title: '행운의 캡슐 뽑기',
+		type: 'gacha',
+		isStarFinale: false,
+		isImplemented: true,
+		previewIcon: '💊',
+		summary: '레버를 내려 열어보는 초은이 맞춤 캡슐 머신',
+		content: {
+			initialQuestion: '초은이의 단점은 무엇일까요?',
+			capsuleMessage: '단점? 그게 뭐죠?',
+			revealedTitle: '초은 이즈 완벽'
+		}
+	},
+	{
+		id: '2026-12-14',
+		date: '2026-12-14',
+		day: 14,
+		dateLabel: '12월 14일',
+		title: '나만의 꽃다발 선물',
+		type: 'bouquet',
+		isStarFinale: false,
+		isImplemented: true,
+		previewIcon: '💐',
+		summary: '꽃밭에서 직접 고른 꽃으로 만드는 크리스마스 꽃다발',
+		content: {
+			headline: '초은이만을 위한 겨울 꽃밭',
+			instruction: '마음에 드는 꽃을 원하는 만큼 골라 꽃다발을 만들어 보세요!',
+			buttonText: '꽃다발 만들기',
+			flowers: [
+				{ id: 'red-rose', name: '레드 로즈', petal: '#B82025', petalLight: '#e64d52', center: '#f3dc9b' },
+				{ id: 'snow-lily', name: '스노우 데이지', petal: '#FFFDF7', petalLight: '#f3efe2', center: '#e5b343' },
+				{ id: 'gold-mimosa', name: '골드 해바라기', petal: '#D6AD55', petalLight: '#f7df94', center: '#6b3e14' },
+				{ id: 'pink-tulip', name: '로맨틱 핑크', petal: '#eb7b99', petalLight: '#ffc6d5', center: '#fff4c2' },
+				{ id: 'lavender', name: '라벤더 블룸', petal: '#9373cc', petalLight: '#ccb9f0', center: '#fff0ad' },
+				{ id: 'sky-forget', name: '스카이 물망초', petal: '#5e9fd6', petalLight: '#b3daf7', center: '#f7dc79' },
+				{ id: 'peach-peony', name: '피치 작약', petal: '#ef8f6a', petalLight: '#ffcbb5', center: '#ffe999' },
+				{ id: 'poinsettia', name: '포인세티아', petal: '#c92329', petalLight: '#ef5b60', center: '#f3dc9b' }
+			]
+		}
+	},
+	...Array.from({ length: 10 }, (_, idx) => {
+		const day = 15 + idx;
 		const date = `2026-12-${String(day).padStart(2, '0')}`;
 		return {
 			id: date,

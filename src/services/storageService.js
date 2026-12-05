@@ -16,7 +16,8 @@ function createEmptyState() {
 		openedDates: {},
 		clickProgress: {},
 		giftBox: [],
-		activeUnboxingDate: null
+		activeUnboxingDate: null,
+		customGiftData: {}
 	};
 }
 
@@ -63,6 +64,14 @@ function sanitizeState(raw) {
 		typeof raw.activeUnboxingDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.activeUnboxingDate)
 			? raw.activeUnboxingDate
 			: null;
+
+	if (raw.customGiftData && typeof raw.customGiftData === 'object' && !Array.isArray(raw.customGiftData)) {
+		for (const [date, payload] of Object.entries(raw.customGiftData)) {
+			if (/^\d{4}-\d{2}-\d{2}$/.test(date) && payload && typeof payload === 'object') {
+				base.customGiftData[date] = payload;
+			}
+		}
+	}
 
 	return base;
 }
@@ -142,6 +151,12 @@ class StorageService {
 		return this.save(state);
 	}
 
+	setCustomGiftData(date, payload) {
+		const state = this.load();
+		state.customGiftData[date] = payload;
+		return this.save(state);
+	}
+
 	resetAdminTestData() {
 		if (!this.isAdminMode) return this.load();
 		const empty = createEmptyState();
@@ -159,6 +174,7 @@ class StorageService {
 		const state = this.load();
 		delete state.openedDates[date];
 		delete state.clickProgress[date];
+		delete state.customGiftData[date];
 		state.giftBox = state.giftBox.filter((d) => d !== date);
 		if (state.activeUnboxingDate === date) {
 			state.activeUnboxingDate = null;

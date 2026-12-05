@@ -11,7 +11,7 @@ export function createGiftBoxModal({ onSelectGift }) {
 	const body = document.getElementById('gift-box-body');
 	const closeBtn = document.getElementById('close-gift-box');
 
-	function open(openedGiftDates) {
+	function open(openedGiftDates, customGiftData = {}) {
 		const sortedDates = [...openedGiftDates].sort();
 		const gifts = sortedDates.map((d) => GIFT_BY_DATE[d]).filter(Boolean);
 
@@ -27,18 +27,23 @@ export function createGiftBoxModal({ onSelectGift }) {
 			body.innerHTML = `
 				<div class="gift-box-grid">
 					${gifts
-						.map(
-							(gift) => `
+						.map((gift) => {
+							const custom = customGiftData[gift.date];
+							const summaryText =
+								gift.type === 'bouquet' && custom && Array.isArray(custom.flowerIds) && custom.flowerIds.length > 0
+									? `초은이가 고른 ${custom.flowerIds.length}송이의 꽃으로 만든 나만의 꽃다발 💐`
+									: gift.summary;
+							return `
 						<button type="button" class="box-item-card" data-gift-date="${gift.date}">
 							<div class="box-item-top">
 								<span class="box-item-date">${gift.dateLabel}</span>
 								<span class="box-item-preview" aria-hidden="true">${gift.previewIcon}</span>
 							</div>
 							<h3 class="box-item-title">${gift.title}</h3>
-							<p class="box-item-summary">${gift.summary}</p>
+							<p class="box-item-summary">${summaryText}</p>
 						</button>
-					`
-						)
+					`;
+						})
 						.join('')}
 				</div>
 			`;
