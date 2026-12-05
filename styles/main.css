@@ -4,12 +4,16 @@
 	box-sizing: border-box;
 }
 
+html {
+	overscroll-behavior-y: contain;
+}
+
 html,
 body {
 	margin: 0;
 	padding: 0;
 	min-height: 100%;
-	background-color: var(--forest-green-deep);
+	background: radial-gradient(circle at 50% 25%, #0e2e20 0%, #05140d 100%);
 	color: var(--snow-white);
 	font-family: var(--font-body);
 	-webkit-font-smoothing: antialiased;
@@ -19,6 +23,7 @@ body {
 button {
 	font-family: inherit;
 	cursor: pointer;
+	touch-action: manipulation;
 	-webkit-tap-highlight-color: transparent;
 }
 
@@ -148,11 +153,29 @@ input:focus-visible {
 	50% { opacity: 0.45; transform: scale(0.86); }
 }
 
-/* Hidden Admin Trigger (Invisible to regular users) */
+/* Mobile-Dedicated App Frame */
+.entrance-stage,
+.tree-stage {
+	width: 100%;
+	max-width: 440px;
+	margin: 0 auto;
+	position: relative;
+}
+
+@media (min-width: 480px) {
+	.entrance-stage,
+	.tree-stage {
+		border-left: 1px solid rgba(214, 173, 85, 0.2);
+		border-right: 1px solid rgba(214, 173, 85, 0.2);
+		box-shadow: 0 0 80px rgba(0, 0, 0, 0.72);
+	}
+}
+
+/* Hidden Admin Trigger (Invisible to regular users, aligned to mobile shell top-right) */
 .admin-secret-zone {
 	position: fixed;
-	top: 0;
-	right: 0;
+	top: env(safe-area-inset-top, 0px);
+	right: max(0px, calc(50% - 220px));
 	width: 72px;
 	height: 72px;
 	z-index: 95;
@@ -166,20 +189,21 @@ input:focus-visible {
 
 .admin-banner {
 	position: fixed;
-	top: 10px;
+	top: calc(8px + env(safe-area-inset-top, 0px));
 	left: 50%;
 	transform: translateX(-50%);
 	z-index: 96;
 	display: flex;
 	align-items: center;
-	gap: 10px;
-	padding: 6px 12px;
+	gap: 8px;
+	max-width: min(94vw, 420px);
+	padding: 6px 10px;
 	border-radius: 999px;
-	background: rgba(20, 12, 6, 0.88);
+	background: rgba(20, 12, 6, 0.9);
 	border: 1.5px solid var(--xmas-gold);
 	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 	backdrop-filter: blur(8px);
-	font-size: 0.78rem;
+	font-size: 0.74rem;
 }
 
 .admin-banner__badge {
@@ -210,7 +234,7 @@ input:focus-visible {
 /* Toast Notifications */
 .toast-container {
 	position: fixed;
-	bottom: 24px;
+	bottom: calc(20px + env(safe-area-inset-bottom, 0px));
 	left: 50%;
 	transform: translateX(-50%);
 	z-index: 120;
@@ -218,7 +242,7 @@ input:focus-visible {
 	flex-direction: column;
 	gap: 8px;
 	pointer-events: none;
-	width: min(92vw, 420px);
+	width: min(92vw, 408px);
 	align-items: center;
 }
 

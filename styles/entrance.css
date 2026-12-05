@@ -5,7 +5,7 @@
 	min-height: 100dvh;
 	display: grid;
 	place-items: center;
-	padding: 48px 20px;
+	padding: calc(36px + env(safe-area-inset-top, 0px)) 16px calc(32px + env(safe-area-inset-bottom, 0px));
 	overflow: hidden;
 }
 
@@ -105,8 +105,8 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	min-width: min(82vw, 350px);
-	padding: 22px 42px;
+	min-width: min(84vw, 330px);
+	padding: 19px 28px;
 	border-radius: 999px;
 	border: 2px solid var(--xmas-gold);
 	background:
@@ -197,8 +197,8 @@
 
 .doors-stage {
 	position: relative;
-	width: min(92vw, 660px);
-	height: min(82vh, 720px);
+	width: min(92vw, 400px);
+	height: min(76dvh, 620px);
 	display: flex;
 	transform-style: preserve-3d;
 	transform: scale(0.92);
