@@ -494,6 +494,114 @@ export function renderGiftHtml(gift, customData = null) {
 		`;
 	}
 
+	if (gift.type === 'santa') {
+		const savedWish = customData && typeof customData.wish === 'string' ? customData.wish.trim() : '';
+		if (savedWish) {
+			return `
+			<article class="gift-card-frame gift-santa-card" id="santa-card-root">
+				<span class="coupon-header-tag">${escapeHtml(gift.dateLabel)} · SANTA'S CHECK</span>
+				<h2 id="gift-reveal-title" class="gift-heading" style="color: var(--xmas-gold-light);">${escapeHtml(gift.title)}</h2>
+				<div class="santa-result-badge">${escapeHtml(gift.content.passedText)}</div>
+				<div class="santa-wish-saved-box">
+					<p class="santa-final-msg">${escapeHtml(gift.content.finalMessage)}</p>
+					<div class="santa-wish-quote">“${escapeHtml(savedWish)}”</div>
+					<p class="santa-saved-note">✓ 초은이의 소원이 선물 보관함에 저장되었어요</p>
+				</div>
+				<div class="scratch-actions">
+					<button type="button" class="scratch-helper-btn" id="santa-retry-btn">소원 다시 적기</button>
+				</div>
+			</article>
+			`;
+		}
+
+		return `
+		<article class="gift-card-frame gift-santa-card" id="santa-card-root">
+			<span class="coupon-header-tag">${escapeHtml(gift.dateLabel)} · SANTA'S CHECK</span>
+			<h2 id="gift-reveal-title" class="gift-heading" style="color: var(--xmas-gold-light);">${escapeHtml(gift.title)}</h2>
+
+			<div id="santa-hold-phase">
+				<p class="santa-prompt" id="santa-prompt">${escapeHtml(gift.content.holdPrompt)}</p>
+
+				<div class="santa-palm-arena">
+					<button type="button" class="santa-palm-btn" id="santa-palm-btn" aria-label="산타 손바닥 3초간 누르기">
+						<svg class="santa-progress-ring" viewBox="0 0 160 160" aria-hidden="true">
+							<circle class="santa-ring-track" cx="80" cy="80" r="70"/>
+							<circle class="santa-ring-fill" id="santa-ring-fill" cx="80" cy="80" r="70"/>
+						</svg>
+						<svg class="santa-palm-svg" viewBox="0 0 120 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+							<!-- Santa White Cuff & Red Sleeve -->
+							<rect x="34" y="96" width="52" height="26" rx="8" fill="#B82025" stroke="#D6AD55" stroke-width="2"/>
+							<rect x="28" y="88" width="64" height="16" rx="8" fill="#FFFDF7" stroke="#d8cfc0" stroke-width="1.5"/>
+							<!-- Warm Glove / Palm -->
+							<path d="M36 90 C30 78 24 66 24 54 C24 47 32 46 36 53 L38 60 L38 30 C38 23 47 23 47 30 L47 54 L51 22 C51 15 61 15 61 22 L61 52 L65 24 C65 17 75 18 75 25 L74 54 L80 34 C82 28 91 30 89 37 L82 72 C80 82 74 90 66 90 Z" fill="#ffe1c6" stroke="#c9936d" stroke-width="2.2" stroke-linejoin="round"/>
+							<circle cx="58" cy="70" r="10" fill="#f7c8a6" opacity="0.55"/>
+						</svg>
+					</button>
+				</div>
+
+				<div class="santa-eval-box">
+					<p class="santa-eval-text" id="santa-eval-text" aria-live="polite"></p>
+				</div>
+			</div>
+
+			<div id="santa-wish-phase" hidden>
+				<div class="santa-result-badge santa-pop">${escapeHtml(gift.content.passedText)}</div>
+				<form id="santa-wish-form" class="santa-wish-form">
+					<textarea
+						id="santa-wish-input"
+						class="santa-wish-input"
+						rows="3"
+						maxlength="200"
+						placeholder="${escapeHtml(gift.content.wishPlaceholder)}"
+					></textarea>
+					<button type="submit" class="gift-cta-btn" id="santa-wish-submit">
+						<span>✨</span>
+						<span>${escapeHtml(gift.content.submitLabel)}</span>
+					</button>
+				</form>
+			</div>
+		</article>
+		`;
+	}
+
+	if (gift.type === 'hotchoco') {
+		return `
+		<article class="gift-card-frame gift-hotchoco-ticket">
+			<span class="coupon-header-tag" style="background: var(--forest-green); border: 1px solid var(--xmas-gold);">
+				${escapeHtml(gift.content.badge)}
+			</span>
+			<div class="hotchoco-art">
+				<svg viewBox="0 0 220 170" width="190" height="146" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="따뜻한 핫초코 머그컵 일러스트">
+					<!-- Rising Steam -->
+					<path d="M84 42 Q76 28 86 16" fill="none" stroke="#fffdf7" stroke-width="3" stroke-linecap="round" opacity="0.68"/>
+					<path d="M108 38 Q116 24 106 12" fill="none" stroke="#fffdf7" stroke-width="3" stroke-linecap="round" opacity="0.82"/>
+					<path d="M132 42 Q124 28 134 16" fill="none" stroke="#fffdf7" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+					<!-- Mug Handle -->
+					<path d="M156 80 C184 80 186 126 152 126" fill="none" stroke="#FFFDF7" stroke-width="11" stroke-linecap="round"/>
+					<path d="M156 80 C184 80 186 126 152 126" fill="none" stroke="#B82025" stroke-width="6" stroke-linecap="round"/>
+					<!-- Mug Body -->
+					<path d="M56 64 L158 64 L150 138 C148 150 136 156 107 156 C78 156 66 150 64 138 Z" fill="#B82025" stroke="#D6AD55" stroke-width="3"/>
+					<path d="M62 104 Q107 116 152 104" fill="none" stroke="#D6AD55" stroke-width="2.5" stroke-dasharray="4 4"/>
+					<!-- Hot Cocoa Surface & Marshmallows -->
+					<ellipse cx="107" cy="64" rx="51" ry="13" fill="#592e14" stroke="#FFFDF7" stroke-width="3"/>
+					<rect x="82" y="52" width="16" height="12" rx="4" transform="rotate(-10 82 52)" fill="#FFFDF7" stroke="#e4d6c3" stroke-width="1"/>
+					<rect x="102" y="48" width="17" height="13" rx="4" transform="rotate(8 102 48)" fill="#FFFDF7" stroke="#e4d6c3" stroke-width="1"/>
+					<rect x="120" y="54" width="15" height="11" rx="4" transform="rotate(-6 120 54)" fill="#FFFDF7" stroke="#e4d6c3" stroke-width="1"/>
+					<!-- Snowflake on Mug -->
+					<circle cx="107" cy="126" r="10" fill="rgba(255,253,247,0.18)" stroke="#f3dc9b" stroke-width="1.4"/>
+					<text x="107" y="131" text-anchor="middle" fill="#FFFDF7" font-size="13">❄</text>
+				</svg>
+			</div>
+			<h2 id="gift-reveal-title" class="hotchoco-title">${escapeHtml(gift.content.ticketTitle)}</h2>
+			<div class="coupon-notice">
+				<strong style="display:block; margin-bottom:4px; color:#B82025;">${escapeHtml(gift.content.howToUseLabel)}</strong>
+				${escapeHtml(gift.content.howToUse)}
+			</div>
+			<p class="coupon-meta">${escapeHtml(gift.dateLabel)} · ${escapeHtml(gift.content.footer)}</p>
+		</article>
+		`;
+	}
+
 	// Dec 25 Star Finale card
 	return `
 	<article class="gift-card-frame gift-finale-card">
@@ -517,6 +625,8 @@ export function mountGiftInteractions(gift, container, hooks = {}) {
 		setupGachaCard(gift, container);
 	} else if (gift.type === 'bouquet') {
 		setupBouquetCard(gift, container, hooks);
+	} else if (gift.type === 'santa') {
+		setupSantaCard(gift, container, hooks);
 	}
 }
 
@@ -839,5 +949,109 @@ function setupBouquetCard(gift, container, hooks) {
 		container.innerHTML = renderGiftHtml(gift, payload);
 		mountGiftInteractions(gift, container, { ...hooks, customData: payload });
 		hooks.onNotify?.('💐 나만의 꽃다발을 만들어 선물 보관함에 저장했어요!');
+	});
+}
+
+function setupSantaCard(gift, container, hooks) {
+	const retryBtn = container.querySelector('#santa-retry-btn');
+	if (retryBtn) {
+		retryBtn.addEventListener('click', () => {
+			container.innerHTML = renderGiftHtml(gift, null);
+			mountGiftInteractions(gift, container, { ...hooks, customData: null });
+		});
+		return;
+	}
+
+	const holdPhase = container.querySelector('#santa-hold-phase');
+	const wishPhase = container.querySelector('#santa-wish-phase');
+	const palmBtn = container.querySelector('#santa-palm-btn');
+	const ringFill = container.querySelector('#santa-ring-fill');
+	const evalText = container.querySelector('#santa-eval-text');
+	const promptEl = container.querySelector('#santa-prompt');
+	const wishForm = container.querySelector('#santa-wish-form');
+	const wishInput = container.querySelector('#santa-wish-input');
+	if (!holdPhase || !wishPhase || !palmBtn || !ringFill || !evalText || !promptEl || !wishForm || !wishInput) {
+		return;
+	}
+
+	const HOLD_DURATION_MS = 3000;
+	const CIRCUMFERENCE = 2 * Math.PI * 70;
+	ringFill.style.strokeDasharray = String(CIRCUMFERENCE);
+	ringFill.style.strokeDashoffset = String(CIRCUMFERENCE);
+
+	let holding = false;
+	let completedHold = false;
+	let startMs = 0;
+	let rafId = null;
+
+	function resetVisualHold(releasedEarly) {
+		holding = false;
+		if (rafId) window.cancelAnimationFrame(rafId);
+		rafId = null;
+		palmBtn.classList.remove('is-holding');
+		ringFill.style.strokeDashoffset = String(CIRCUMFERENCE);
+		evalText.textContent = '';
+		evalText.style.transform = 'scale(0.85)';
+		if (releasedEarly) {
+			promptEl.textContent = '3초가 되기 전에 손을 뗐어요! 다시 3초 동안 꾹 올려주세요 🎅';
+		}
+	}
+
+	function tickHold() {
+		if (!holding || completedHold) return;
+		const elapsed = performance.now() - startMs;
+		const ratio = Math.min(1, elapsed / HOLD_DURATION_MS);
+
+		ringFill.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - ratio));
+		const scale = 0.85 + ratio * 0.85; // 0.85 -> 1.70 (3초간 점점 커짐)
+		evalText.style.transform = `scale(${scale.toFixed(3)})`;
+		evalText.style.opacity = String(0.45 + ratio * 0.55);
+
+		if (ratio >= 1) {
+			completedHold = true;
+			holding = false;
+			holdPhase.hidden = true;
+			wishPhase.hidden = false;
+			wishInput.focus();
+			return;
+		}
+
+		rafId = window.requestAnimationFrame(tickHold);
+	}
+
+	palmBtn.addEventListener('pointerdown', (e) => {
+		if (completedHold) return;
+		e.preventDefault();
+		holding = true;
+		startMs = performance.now();
+		palmBtn.setPointerCapture?.(e.pointerId);
+		palmBtn.classList.add('is-holding');
+		promptEl.textContent = gift.content.holdPrompt;
+		evalText.textContent = gift.content.evaluatingText;
+		rafId = window.requestAnimationFrame(tickHold);
+	});
+
+	const handleRelease = () => {
+		if (!holding || completedHold) return;
+		resetVisualHold(true);
+	};
+
+	palmBtn.addEventListener('pointerup', handleRelease);
+	palmBtn.addEventListener('pointercancel', handleRelease);
+	palmBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+
+	wishForm.addEventListener('submit', (e) => {
+		e.preventDefault();
+		const wish = wishInput.value.trim();
+		if (!wish) {
+			hooks.onNotify?.('✨ 산타에게 빌고 싶은 소원을 한 줄이라도 적어주세요!');
+			wishInput.focus();
+			return;
+		}
+		const payload = { wish, savedAt: new Date().toISOString() };
+		hooks.onSaveCustomData?.(gift.date, payload);
+		container.innerHTML = renderGiftHtml(gift, payload);
+		mountGiftInteractions(gift, container, { ...hooks, customData: payload });
+		hooks.onNotify?.('🎅 소원이 저장되었어요! 좋은 일이 있기를!');
 	});
 }

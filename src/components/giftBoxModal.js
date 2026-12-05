@@ -6,6 +6,15 @@ import { GIFT_BY_DATE } from '../data/gifts.js';
  * - 보관함에서 다시 확인해도 개봉 횟수나 날짜 제한에 영향을 주지 않습니다.
  */
 
+function escapeHtml(text) {
+	return String(text)
+		.replaceAll('&', '&amp;')
+		.replaceAll('<', '&lt;')
+		.replaceAll('>', '&gt;')
+		.replaceAll('"', '&quot;')
+		.replaceAll("'", '&#39;');
+}
+
 export function createGiftBoxModal({ onSelectGift }) {
 	const modal = document.getElementById('gift-box-modal');
 	const body = document.getElementById('gift-box-body');
@@ -29,18 +38,20 @@ export function createGiftBoxModal({ onSelectGift }) {
 					${gifts
 						.map((gift) => {
 							const custom = customGiftData[gift.date];
-							const summaryText =
-								gift.type === 'bouquet' && custom && Array.isArray(custom.flowerIds) && custom.flowerIds.length > 0
-									? `초은이가 고른 ${custom.flowerIds.length}송이의 꽃으로 만든 나만의 꽃다발 💐`
-									: gift.summary;
+							let summaryText = gift.summary;
+							if (gift.type === 'bouquet' && custom && Array.isArray(custom.flowerIds) && custom.flowerIds.length > 0) {
+								summaryText = `초은이가 고른 ${custom.flowerIds.length}송이의 꽃으로 만든 나만의 꽃다발 💐`;
+							} else if (gift.type === 'santa' && custom && typeof custom.wish === 'string' && custom.wish.trim()) {
+								summaryText = `저장된 소원: “${custom.wish.trim()}” ✨`;
+							}
 							return `
 						<button type="button" class="box-item-card" data-gift-date="${gift.date}">
 							<div class="box-item-top">
-								<span class="box-item-date">${gift.dateLabel}</span>
+								<span class="box-item-date">${escapeHtml(gift.dateLabel)}</span>
 								<span class="box-item-preview" aria-hidden="true">${gift.previewIcon}</span>
 							</div>
-							<h3 class="box-item-title">${gift.title}</h3>
-							<p class="box-item-summary">${summaryText}</p>
+							<h3 class="box-item-title">${escapeHtml(gift.title)}</h3>
+							<p class="box-item-summary">${escapeHtml(summaryText)}</p>
 						</button>
 					`;
 						})

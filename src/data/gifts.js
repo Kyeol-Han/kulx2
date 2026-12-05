@@ -273,8 +273,66 @@ export const GIFTS = [
 			guest: 'VIP GUEST · 초은'
 		}
 	},
-	...Array.from({ length: 7 }, (_, idx) => {
-		const day = 18 + idx;
+	{
+		id: '2026-12-18',
+		date: '2026-12-18',
+		day: 18,
+		dateLabel: '12월 18일',
+		title: '산타의 착한 아이 심사',
+		type: 'santa',
+		isStarFinale: false,
+		isImplemented: true,
+		previewIcon: '🎅',
+		summary: '산타 손바닥 위에 손을 올려두고 소원을 비는 특별 심사',
+		content: {
+			holdPrompt: '산타의 손바닥 위에 손가락(마우스)을 3초간 올려주세요',
+			evaluatingText: '허허허 초은이는...',
+			passedText: '착한 아이구나!',
+			wishPlaceholder: '산타에게 빌고 싶은 소원을 적어보세요 ✨',
+			submitLabel: '입력 완료',
+			finalMessage: '좋은 일이 있기를!'
+		}
+	},
+	{
+		id: '2026-12-19',
+		date: '2026-12-19',
+		day: 19,
+		dateLabel: '12월 19일',
+		title: '핫초코 교환권',
+		type: 'hotchoco',
+		isStarFinale: false,
+		isImplemented: true,
+		previewIcon: '☕',
+		summary: '달콤하고 따뜻한 크리스마스 핫초코 교환 티켓',
+		content: {
+			badge: 'CHRISTMAS HOT COCOA TICKET · NO. 1219',
+			ticketTitle: '핫초코 교환권',
+			howToUseLabel: '사용방법',
+			howToUse: '디엠으로 보내서 사용가능, 수령까지 최대 3일',
+			footer: 'FOR 초은 · WARM WINTER TREAT'
+		}
+	},
+	{
+		id: '2026-12-20',
+		date: '2026-12-20',
+		day: 20,
+		dateLabel: '12월 20일',
+		title: '크리스마스 캐롤',
+		type: 'carol',
+		isStarFinale: false,
+		isImplemented: true,
+		previewIcon: '🎵',
+		summary: '이제 진짜 이 노래를 들을 때! 크리스마스 캐롤 선물',
+		content: {
+			stampText: 'DEC 20\nCAROL',
+			message: '이제 이 노래 들을 때야!',
+			buttonText: 'Listen to Christmas Carol',
+			youtubeUrl: 'https://www.youtube.com/watch?v=3mQ8zjP84W0&list=RD3mQ8zjP84W0&start_radio=1',
+			signature: 'Merry December'
+		}
+	},
+	...Array.from({ length: 4 }, (_, idx) => {
+		const day = 21 + idx;
 		const date = `2026-12-${String(day).padStart(2, '0')}`;
 		return {
 			id: date,
