@@ -7,7 +7,7 @@ import { renderTree } from './components/tree.js';
 import { createEnvelopeModal } from './components/envelopeModal.js';
 import { createStarFinale } from './components/starFinale.js';
 import { createGiftBoxModal } from './components/giftBoxModal.js';
-import { renderGiftHtml } from './components/giftRenderer.js';
+import { renderGiftHtml, mountGiftInteractions } from './components/giftRenderer.js';
 import { createAdminPanel } from './components/adminPanel.js';
 
 /**
@@ -39,6 +39,7 @@ function showToast(message) {
 function openGiftReveal(gift) {
 	giftRevealContent.innerHTML = renderGiftHtml(gift);
 	giftRevealModal.hidden = false;
+	mountGiftInteractions(gift, giftRevealContent);
 }
 
 function closeGiftReveal() {

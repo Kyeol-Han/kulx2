@@ -126,8 +126,53 @@ export const GIFTS = [
 			signature: 'Merry December'
 		}
 	},
-	...Array.from({ length: 14 }, (_, idx) => {
-		const day = 11 + idx;
+	{
+		id: '2026-12-11',
+		date: '2026-12-11',
+		day: 11,
+		dateLabel: '12월 11일',
+		title: '크리스마스 스크래치 복권',
+		type: 'scratch',
+		isStarFinale: false,
+		isImplemented: true,
+		previewIcon: '🎟️',
+		summary: '직접 긁어서 확인하는 초은이만의 행운 복권',
+		content: {
+			ticketLabel: 'LUCKY WINTER LOTTERY · NO. 1211',
+			instruction: '아래 금박을 마우스나 손가락으로 긁어보세요!',
+			revealText: '행복 당첨!',
+			subText: '올겨울 초은이에게 반짝이는 행복이 가득 찾아올 거예요 ✨'
+		}
+	},
+	{
+		id: '2026-12-12',
+		date: '2026-12-12',
+		day: 12,
+		dateLabel: '12월 12일',
+		title: '초은 탐구 퀴즈',
+		type: 'quiz',
+		isStarFinale: false,
+		isImplemented: true,
+		previewIcon: '💡',
+		summary: '초은이의 매력을 맞혀보는 크리스마스 퀴즈',
+		content: {
+			question: '초은이의 장점은 무엇일까요?',
+			options: [
+				{ id: 1, label: '잘 웃어서 주변을 행복하게 해준다!' },
+				{ id: 2, label: '일을 멋있게 한다!' },
+				{ id: 3, label: '잘 먹는다!' }
+			],
+			feedback: {
+				empty: '보기를 원하는 만큼 선택해 보세요! (여러 개 선택 가능)',
+				one: '하나 더 있는 거 같은데..',
+				two: '하나 더!',
+				all: '정답!'
+			},
+			celebrationSub: '세 가지 전부 초은이의 사랑스러운 장점이니까요 ✨'
+		}
+	},
+	...Array.from({ length: 12 }, (_, idx) => {
+		const day = 13 + idx;
 		const date = `2026-12-${String(day).padStart(2, '0')}`;
 		return {
 			id: date,

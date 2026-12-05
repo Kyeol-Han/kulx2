@@ -165,6 +165,66 @@ export function renderGiftHtml(gift) {
 		`;
 	}
 
+	if (gift.type === 'scratch') {
+		return `
+		<article class="gift-card-frame gift-scratch-card" id="scratch-card-root">
+			<span class="coupon-header-tag">${escapeHtml(gift.content.ticketLabel)}</span>
+			<h2 id="gift-reveal-title" class="gift-heading">${escapeHtml(gift.title)}</h2>
+			<p class="scratch-instruction">${escapeHtml(gift.content.instruction)}</p>
+
+			<div class="scratch-pad" id="scratch-pad">
+				<div class="scratch-underlay" aria-live="polite">
+					<span class="scratch-result-sparkle" aria-hidden="true">🎊</span>
+					<strong class="scratch-result-text">${escapeHtml(gift.content.revealText)}</strong>
+					<span class="scratch-result-sub">${escapeHtml(gift.content.subText)}</span>
+				</div>
+				<canvas id="scratch-canvas" class="scratch-canvas" aria-label="스크래치 복권 긁기 영역"></canvas>
+			</div>
+
+			<div class="scratch-actions">
+				<button type="button" class="scratch-helper-btn" id="scratch-reveal-all-btn">한 번에 긁기</button>
+				<button type="button" class="scratch-helper-btn" id="scratch-reset-btn" hidden>다시 긁기</button>
+			</div>
+		</article>
+		`;
+	}
+
+	if (gift.type === 'quiz') {
+		const optionsHtml = gift.content.options
+			.map(
+				(opt) => `
+			<button
+				type="button"
+				class="quiz-option-btn"
+				data-option-id="${opt.id}"
+				aria-pressed="false"
+			>
+				<span class="quiz-option-check" aria-hidden="true"></span>
+				<span class="quiz-option-num">${opt.id}번</span>
+				<span class="quiz-option-label">${escapeHtml(opt.label)}</span>
+			</button>
+		`
+			)
+			.join('');
+
+		return `
+		<article class="gift-card-frame gift-quiz-card">
+			<span class="letter-date-badge">${escapeHtml(gift.dateLabel)}</span>
+			<h2 id="gift-reveal-title" class="gift-heading" style="margin-top: 10px;">${escapeHtml(gift.title)}</h2>
+			<p class="quiz-question">${escapeHtml(gift.content.question)}</p>
+
+			<div class="quiz-options" id="quiz-options">
+				${optionsHtml}
+			</div>
+
+			<div class="quiz-feedback" id="quiz-feedback" aria-live="polite">
+				<strong class="quiz-feedback__title" id="quiz-feedback-title">${escapeHtml(gift.content.feedback.empty)}</strong>
+				<p class="quiz-feedback__sub" id="quiz-feedback-sub" hidden>${escapeHtml(gift.content.celebrationSub)}</p>
+			</div>
+		</article>
+		`;
+	}
+
 	// Dec 25 Star Finale card
 	return `
 	<article class="gift-card-frame gift-finale-card">
@@ -175,4 +235,200 @@ export function renderGiftHtml(gift) {
 		<p class="letter-signature" style="color: var(--xmas-gold-light);">${escapeHtml(gift.content.signature || '')}</p>
 	</article>
 	`;
+}
+
+export function mountGiftInteractions(gift, container) {
+	if (!gift || !container) return;
+
+	if (gift.type === 'scratch') {
+		setupScratchCard(container);
+	} else if (gift.type === 'quiz') {
+		setupQuizCard(gift, container);
+	}
+}
+
+function setupScratchCard(container) {
+	const root = container.querySelector('#scratch-card-root');
+	const pad = container.querySelector('#scratch-pad');
+	const canvas = container.querySelector('#scratch-canvas');
+	const revealAllBtn = container.querySelector('#scratch-reveal-all-btn');
+	const resetBtn = container.querySelector('#scratch-reset-btn');
+	if (!root || !pad || !canvas) return;
+
+	const ctx = canvas.getContext('2d', { willReadFrequently: true });
+	if (!ctx) return;
+
+	let isDrawing = false;
+	let isCompleted = false;
+	let lastPoint = null;
+	let strokeCount = 0;
+
+	function paintFoil() {
+		const width = Math.max(240, Math.round(pad.clientWidth || 340));
+		const height = Math.max(150, Math.round(pad.clientHeight || 175));
+		const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+		canvas.width = width * dpr;
+		canvas.height = height * dpr;
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		ctx.globalCompositeOperation = 'source-over';
+
+		// Brushed gold-foil surface
+		const grad = ctx.createLinearGradient(0, 0, width, height);
+		grad.addColorStop(0, '#e9c97b');
+		grad.addColorStop(0.35, '#f7e5ab');
+		grad.addColorStop(0.65, '#cfa045');
+		grad.addColorStop(1, '#e8c46e');
+		ctx.fillStyle = grad;
+		ctx.fillRect(0, 0, width, height);
+
+		// Subtle metallic diagonal sheen
+		ctx.strokeStyle = 'rgba(255, 253, 247, 0.28)';
+		ctx.lineWidth = 10;
+		for (let x = -height; x < width + height; x += 28) {
+			ctx.beginPath();
+			ctx.moveTo(x, 0);
+			ctx.lineTo(x + height * 0.6, height);
+			ctx.stroke();
+		}
+
+		// Embossed scratch prompt
+		ctx.fillStyle = 'rgba(92, 58, 12, 0.72)';
+		ctx.font = '700 20px "Fredoka", "Jua", sans-serif';
+		ctx.textAlign = 'center';
+		ctx.textBaseline = 'middle';
+		ctx.fillText('✦ 여기를 긁어보세요 ✦', width / 2, height / 2);
+
+		isCompleted = false;
+		canvas.classList.remove('is-cleared');
+		root.classList.remove('is-scratched');
+		if (revealAllBtn) revealAllBtn.hidden = false;
+		if (resetBtn) resetBtn.hidden = true;
+	}
+
+	function getLocalCoords(e) {
+		const rect = canvas.getBoundingClientRect();
+		return {
+			x: e.clientX - rect.left,
+			y: e.clientY - rect.top
+		};
+	}
+
+	function scratchAt(pt) {
+		ctx.globalCompositeOperation = 'destination-out';
+		ctx.lineCap = 'round';
+		ctx.lineJoin = 'round';
+		ctx.lineWidth = 36;
+
+		ctx.beginPath();
+		if (lastPoint) {
+			ctx.moveTo(lastPoint.x, lastPoint.y);
+			ctx.lineTo(pt.x, pt.y);
+		} else {
+			ctx.arc(pt.x, pt.y, 18, 0, Math.PI * 2);
+		}
+		ctx.stroke();
+		if (!lastPoint) ctx.fill();
+		lastPoint = pt;
+	}
+
+	function checkProgress() {
+		if (isCompleted) return;
+		const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+		let transparent = 0;
+		let total = 0;
+		for (let i = 3; i < pixels.length; i += 32) {
+			total += 1;
+			if (pixels[i] < 40) transparent += 1;
+		}
+		if (total > 0 && transparent / total >= 0.42) {
+			completeScratch();
+		}
+	}
+
+	function completeScratch() {
+		if (isCompleted) return;
+		isCompleted = true;
+		canvas.classList.add('is-cleared');
+		root.classList.add('is-scratched');
+		if (revealAllBtn) revealAllBtn.hidden = true;
+		if (resetBtn) resetBtn.hidden = false;
+	}
+
+	canvas.addEventListener('pointerdown', (e) => {
+		if (isCompleted) return;
+		isDrawing = true;
+		lastPoint = null;
+		canvas.setPointerCapture?.(e.pointerId);
+		scratchAt(getLocalCoords(e));
+	});
+
+	canvas.addEventListener('pointermove', (e) => {
+		if (!isDrawing || isCompleted) return;
+		scratchAt(getLocalCoords(e));
+		strokeCount += 1;
+		if (strokeCount % 6 === 0) checkProgress();
+	});
+
+	const stopDrawing = () => {
+		if (!isDrawing) return;
+		isDrawing = false;
+		lastPoint = null;
+		checkProgress();
+	};
+
+	canvas.addEventListener('pointerup', stopDrawing);
+	canvas.addEventListener('pointercancel', stopDrawing);
+
+	revealAllBtn?.addEventListener('click', completeScratch);
+	resetBtn?.addEventListener('click', paintFoil);
+
+	window.requestAnimationFrame(paintFoil);
+}
+
+function setupQuizCard(gift, container) {
+	const optionsWrap = container.querySelector('#quiz-options');
+	const feedbackBox = container.querySelector('#quiz-feedback');
+	const feedbackTitle = container.querySelector('#quiz-feedback-title');
+	const feedbackSub = container.querySelector('#quiz-feedback-sub');
+	if (!optionsWrap || !feedbackBox || !feedbackTitle || !feedbackSub) return;
+
+	const selectedIds = new Set();
+	const totalOptions = gift.content.options.length;
+
+	function updateQuizFeedback() {
+		const count = selectedIds.size;
+		feedbackBox.classList.remove('is-correct', 'is-partial');
+		feedbackSub.hidden = true;
+
+		if (count === 0) {
+			feedbackTitle.textContent = gift.content.feedback.empty;
+		} else if (count === 1) {
+			feedbackTitle.textContent = gift.content.feedback.one;
+			feedbackBox.classList.add('is-partial');
+		} else if (count === 2) {
+			feedbackTitle.textContent = gift.content.feedback.two;
+			feedbackBox.classList.add('is-partial');
+		} else if (count >= totalOptions) {
+			feedbackTitle.textContent = gift.content.feedback.all;
+			feedbackBox.classList.add('is-correct');
+			feedbackSub.hidden = false;
+		}
+	}
+
+	optionsWrap.querySelectorAll('.quiz-option-btn').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			const id = btn.dataset.optionId;
+			if (selectedIds.has(id)) {
+				selectedIds.delete(id);
+				btn.classList.remove('is-selected');
+				btn.setAttribute('aria-pressed', 'false');
+			} else {
+				selectedIds.add(id);
+				btn.classList.add('is-selected');
+				btn.setAttribute('aria-pressed', 'true');
+			}
+			updateQuizFeedback();
+		});
+	});
 }
