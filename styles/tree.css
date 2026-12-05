@@ -397,6 +397,28 @@
 	color: #3a2305;
 }
 
+.tree-ornament--candy .tree-ornament__body {
+	background: repeating-linear-gradient(
+		135deg,
+		#B82025 0 7px,
+		#FFFDF7 7px 14px
+	);
+	color: #3a1112;
+	text-shadow: 0 0 6px #fff, 0 0 6px #fff;
+}
+
+.tree-ornament--wreath .tree-ornament__body {
+	background: radial-gradient(circle, rgba(11, 38, 27, 0.92) 32%, #247852 34%, #174B35 66%, #0d2e20 100%);
+	border: 2.5px dashed #d94146;
+	color: var(--xmas-gold-light);
+}
+
+.tree-ornament--snowflake .tree-ornament__body {
+	background: radial-gradient(circle at 32% 28%, #ffffff, #cde8f6 52%, #5e97bf 100%);
+	border-color: #fffdf7;
+	color: #12364d;
+}
+
 @keyframes ornament-sway {
 	0%, 100% { transform: rotate(-2deg); }
 	50% { transform: rotate(2deg); }

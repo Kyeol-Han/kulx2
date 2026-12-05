@@ -47,7 +47,7 @@ giftRevealModal.addEventListener('click', (e) => {
 
 async function bootstrap() {
 	initAmbientEffects();
-	await timeService.syncWithServer();
+	await Promise.all([timeService.syncWithServer(), storageService.syncUserFromServer()]);
 
 	let lastRenderedDate = null;
 
@@ -252,6 +252,9 @@ async function bootstrap() {
 	document.addEventListener('visibilitychange', async () => {
 		if (document.visibilityState === 'visible') {
 			await timeService.syncWithServer();
+			if (!adminPanel.isActive()) {
+				await storageService.syncUserFromServer();
+			}
 			refreshAll();
 		}
 	});

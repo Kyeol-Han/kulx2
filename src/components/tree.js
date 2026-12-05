@@ -168,11 +168,14 @@ export function renderTree({ todayKst, openedDates, isAdminMode, onGiftClick }) 
 		btn.dataset.date = gift.date;
 		btn.dataset.status = status;
 
-		if (status === 'EXPIRED') {
-			// 날짜가 지난 봉투는 새로운 크리스마스 오너먼트로 변신!
-			btn.setAttribute('aria-label', `12월 ${gift.day}일 오너먼트 (${isOpened ? '보관함에서 다시 보기 가능' : '기한 만료'})`);
+		if (status === 'EXPIRED' || status === 'OPENED') {
+			// 오픈 완료된 선물 및 날짜가 지난 봉투는 랜덤 크리스마스 오너먼트로 변신!
+			const ornamentMeta = openedDates[gift.date];
+			const ornamentStyle = (ornamentMeta && ornamentMeta.ornamentStyle) || pos.ornamentStyle || 'red';
+			const ariaState = isOpened ? '열어본 선물 오너먼트 (다시 보기 가능)' : '지나간 날의 크리스마스 오너먼트';
+			btn.setAttribute('aria-label', `12월 ${gift.day}일 ${ariaState}`);
 			btn.innerHTML = `
-				<span class="tree-ornament tree-ornament--${pos.ornamentStyle}" style="animation-delay: -${(gift.day % 5) * 0.6}s">
+				<span class="tree-ornament tree-ornament--${ornamentStyle}" style="animation-delay: -${(gift.day % 5) * 0.6}s">
 					<span class="tree-ornament__body">${gift.day}</span>
 				</span>
 				${isOpened ? '<span class="node-check-pip" title="보관함에 저장됨">✓</span>' : ''}
@@ -181,9 +184,7 @@ export function renderTree({ todayKst, openedDates, isAdminMode, onGiftClick }) 
 			const statusLabel =
 				status === 'AVAILABLE'
 					? '오늘 열 수 있는 선물 봉투'
-					: status === 'OPENED'
-						? '이미 열어본 오늘의 선물 봉투'
-						: '아직 열 수 없는 잠긴 봉투';
+					: '아직 열 수 없는 잠긴 봉투';
 			btn.setAttribute('aria-label', `12월 ${gift.day}일 ${statusLabel}`);
 
 			btn.innerHTML = `
@@ -192,7 +193,6 @@ export function renderTree({ todayKst, openedDates, isAdminMode, onGiftClick }) 
 				</span>
 				${status === 'LOCKED' && !isAdminMode ? '<span class="node-lock-pip" aria-hidden="true">🔒</span>' : ''}
 				${status === 'AVAILABLE' ? '<span class="node-sparkle" aria-hidden="true">✦</span>' : ''}
-				${status === 'OPENED' ? '<span class="node-check-pip" aria-hidden="true">✓</span>' : ''}
 			`;
 		}
 
