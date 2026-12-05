@@ -43,6 +43,8 @@ export function createGiftBoxModal({ onSelectGift }) {
 								summaryText = `초은이가 고른 ${custom.flowerIds.length}송이의 꽃으로 만든 나만의 꽃다발 💐`;
 							} else if (gift.type === 'santa' && custom && typeof custom.wish === 'string' && custom.wish.trim()) {
 								summaryText = `저장된 소원: “${custom.wish.trim()}” ✨`;
+							} else if (gift.type === 'replyLetter' && custom && typeof custom.message === 'string' && custom.message.trim()) {
+								summaryText = `산타에게 쓴 편지: “${custom.message.trim()}” 💌`;
 							}
 							return `
 						<button type="button" class="box-item-card" data-gift-date="${gift.date}">

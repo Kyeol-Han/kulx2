@@ -358,43 +358,80 @@ export const GIFTS = [
 			footerNote: 'THANK YOU FOR BEING WITH US IN 2026 🎄'
 		}
 	},
-	...Array.from({ length: 3 }, (_, idx) => {
-		const day = 22 + idx;
-		const date = `2026-12-${String(day).padStart(2, '0')}`;
-		return {
-			id: date,
-			date,
-			day,
-			dateLabel: `12월 ${day}일`,
-			title: `${day}일의 선물`,
-			type: 'placeholder',
-			isStarFinale: false,
-			isImplemented: false,
-			previewIcon: '🎁',
-			summary: `12월 ${day}일에 공개될 선물을 정성껏 준비하고 있어요.`,
-			content: {
-				stampText: `DEC ${day}\nSOON`,
-				message: `12월 ${day}일의 선물은 곧 채워질 예정이에요!\n조금만 기다려줘 초은아 🎄`,
-				signature: 'Coming Soon'
-			}
-		};
-	}),
+	{
+		id: '2026-12-22',
+		date: '2026-12-22',
+		day: 22,
+		dateLabel: '12월 22일',
+		title: '크리스마스 캐롤',
+		type: 'carol',
+		isStarFinale: false,
+		isImplemented: true,
+		previewIcon: '🎵',
+		summary: '크리스마스가 코앞으로 다가온 22일의 캐롤 선물',
+		content: {
+			stampText: 'DEC 22\nCAROL',
+			message: '아이디어 고갈난거 아님! ㅎㅎ',
+			buttonText: 'Listen to Christmas Carol',
+			youtubeUrl: 'https://www.youtube.com/watch?v=odkJwr5ld7w&list=RDodkJwr5ld7w&start_radio=1',
+			signature: 'Merry December'
+		}
+	},
+	{
+		id: '2026-12-23',
+		date: '2026-12-23',
+		day: 23,
+		dateLabel: '12월 23일',
+		title: '마법 지팡이',
+		type: 'wand',
+		isStarFinale: false,
+		isImplemented: true,
+		previewIcon: '🪄',
+		summary: '평생 변하지 않는 마법을 걸 수 있는 신비한 지팡이',
+		content: {
+			badge: 'MYSTIC WINTER WAND · NO. 1223',
+			magicDesc: '이 지팡이로는 ‘평생 변하지 않는 마법’을 사용할 수 있어요.',
+			howToUseLabel: '사용방법',
+			howToUse: '변하지 않길 바라는 것을 생각하고 지팡이 클릭하기',
+			castMessage: '✨ 평생 변하지 않는 마법이 빛을 발하며 이루어졌어요 ✨'
+		}
+	},
+	{
+		id: '2026-12-24',
+		date: '2026-12-24',
+		day: 24,
+		dateLabel: '12월 24일',
+		title: '산타에게 보내는 편지',
+		type: 'replyLetter',
+		isStarFinale: false,
+		isImplemented: true,
+		previewIcon: '💌',
+		summary: '크리스마스 이브, 산타에게 전하는 초은이의 편지',
+		content: {
+			stampText: 'DEC 24\nTO SANTA',
+			prompt: '열심히 준비한 산타에게 하고 싶은 말',
+			placeholder: '산타에게 전하고 싶은 마음을 자유롭게 적어보세요 🎄',
+			submitLabel: '편지 저장하기'
+		}
+	},
 	{
 		id: '2026-12-25',
 		date: '2026-12-25',
 		day: 25,
 		dateLabel: '12월 25일',
-		title: '크리스마스의 별',
+		title: '선물 교환권',
 		type: 'finale',
 		isStarFinale: true,
-		isImplemented: false,
+		isImplemented: true,
 		previewIcon: '⭐',
-		summary: '20일간의 여정을 완성하는 12월 25일의 마지막 별 선물',
+		summary: '20일간의 여정을 완성하는 화려한 크리스마스 선물 교환권',
 		content: {
+			badge: 'GRAND FINALE · ROYAL CHRISTMAS TICKET',
+			ticketTitle: '선물 교환권',
 			headline: 'Merry Christmas, 초은!',
-			message:
-				'20일 동안 매일 찾아와 줘서 고마워.\n12월 25일 마지막 별의 선물은 곧 가장 특별한 내용으로 채워질 예정이야! ✨',
-			signature: 'Merry Christmas 2026'
+			howToUseLabel: '사용방법',
+			howToUse: '산타에게 전달해주세요',
+			footer: 'DEC 25 · SPECIAL EDITION FOR 초은'
 		}
 	}
 ];

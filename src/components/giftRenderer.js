@@ -692,14 +692,133 @@ export function renderGiftHtml(gift, customData = null) {
 		`;
 	}
 
-	// Dec 25 Star Finale card
+	if (gift.type === 'wand') {
+		return `
+		<article class="gift-card-frame gift-wand-card" id="wand-card-root">
+			<span class="coupon-header-tag" style="background: #23160b; border: 1px solid var(--xmas-gold); color: var(--xmas-gold-light);">
+				${escapeHtml(gift.content.badge)}
+			</span>
+			<h2 id="gift-reveal-title" class="gift-heading" style="color: var(--xmas-gold-light); margin-top: 10px;">
+				${escapeHtml(gift.title)}
+			</h2>
+			<p class="wand-desc">${escapeHtml(gift.content.magicDesc)}</p>
+
+			<div class="wand-stage" id="wand-stage">
+				<canvas id="wand-magic-canvas" class="wand-magic-canvas" aria-hidden="true"></canvas>
+				<button type="button" class="wand-btn" id="wand-cast-btn" aria-label="마법 지팡이 클릭하기">
+					<span class="wand-tip-glow" id="wand-tip-glow" aria-hidden="true"></span>
+					<svg class="wand-svg" viewBox="0 0 340 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+						<defs>
+							<linearGradient id="wandWood" x1="0%" y1="0%" x2="100%" y2="0%">
+								<stop offset="0%" stop-color="#3e2010"/>
+								<stop offset="28%" stop-color="#6b3b1e"/>
+								<stop offset="70%" stop-color="#4d2813"/>
+								<stop offset="100%" stop-color="#2c1509"/>
+							</linearGradient>
+							<linearGradient id="wandGold" x1="0%" y1="0%" x2="100%" y2="100%">
+								<stop offset="0%" stop-color="#fff4c4"/>
+								<stop offset="50%" stop-color="#D6AD55"/>
+								<stop offset="100%" stop-color="#8a6016"/>
+							</linearGradient>
+						</defs>
+						<!-- Ornate Carved Handle (Harry Potter elder/holly feel) -->
+						<path d="M22 64 C16 64 14 50 22 50 L108 52 L108 62 Z" fill="url(#wandWood)" stroke="#1d0d05" stroke-width="1.5"/>
+						<circle cx="38" cy="57" r="7" fill="#522c16" stroke="url(#wandGold)" stroke-width="1.5"/>
+						<circle cx="58" cy="57" r="6.2" fill="#522c16" stroke="url(#wandGold)" stroke-width="1.5"/>
+						<circle cx="77" cy="57" r="5.5" fill="#522c16" stroke="url(#wandGold)" stroke-width="1.5"/>
+						<rect x="103" y="49" width="8" height="16" rx="3" fill="url(#wandGold)"/>
+						<!-- Tapered Shaft -->
+						<path d="M111 52.5 L292 55.5 C295 55.5 295 58.5 292 58.5 L111 61.5 Z" fill="url(#wandWood)" stroke="#1d0d05" stroke-width="1.2"/>
+						<!-- Glowing Tip Core -->
+						<circle cx="294" cy="57" r="4.5" fill="#fffbe6"/>
+					</svg>
+				</button>
+			</div>
+
+			<div class="wand-usage-box">
+				<span class="ticket-usage-label">${escapeHtml(gift.content.howToUseLabel)}</span>
+				<p class="wand-usage-text">${escapeHtml(gift.content.howToUse)}</p>
+			</div>
+
+			<p class="wand-cast-msg" id="wand-cast-msg" hidden aria-live="polite">${escapeHtml(gift.content.castMessage)}</p>
+		</article>
+		`;
+	}
+
+	if (gift.type === 'replyLetter') {
+		const stampLines = escapeHtml(gift.content.stampText || gift.dateLabel).replaceAll('\n', '<br>');
+		const savedMsg = customData && typeof customData.message === 'string' ? customData.message.trim() : '';
+
+		if (savedMsg) {
+			return `
+			<article class="gift-card-frame gift-letter" id="reply-letter-root">
+				<div class="letter-top-meta">
+					<span class="letter-date-badge">${escapeHtml(gift.dateLabel)}</span>
+					<div class="letter-stamp" aria-hidden="true">
+						<span>💌</span>
+						<span>${stampLines}</span>
+					</div>
+				</div>
+				<h2 id="gift-reveal-title" class="gift-heading">${escapeHtml(gift.content.prompt)}</h2>
+				<p class="letter-body">${escapeHtml(savedMsg)}</p>
+				<p class="letter-signature">From. 초은 · 선물 보관함에 저장됨 ✓</p>
+				<div class="scratch-actions">
+					<button type="button" class="scratch-helper-btn" id="reply-edit-btn">편지 수정하기</button>
+				</div>
+			</article>
+			`;
+		}
+
+		return `
+		<article class="gift-card-frame gift-letter" id="reply-letter-root">
+			<div class="letter-top-meta">
+				<span class="letter-date-badge">${escapeHtml(gift.dateLabel)}</span>
+				<div class="letter-stamp" aria-hidden="true">
+					<span>💌</span>
+					<span>${stampLines}</span>
+				</div>
+			</div>
+			<h2 id="gift-reveal-title" class="gift-heading">${escapeHtml(gift.content.prompt)}</h2>
+			<form id="reply-letter-form" class="reply-letter-form">
+				<textarea
+					id="reply-letter-input"
+					class="reply-letter-input"
+					rows="5"
+					maxlength="500"
+					placeholder="${escapeHtml(gift.content.placeholder)}"
+				></textarea>
+				<div class="gift-action-row" style="margin-top: 14px;">
+					<button type="submit" class="gift-cta-btn">
+						<span>💌</span>
+						<span>${escapeHtml(gift.content.submitLabel)}</span>
+					</button>
+				</div>
+			</form>
+		</article>
+		`;
+	}
+
+	// Dec 25 Star Finale: 화려한 선물 교환권 티켓
 	return `
-	<article class="gift-card-frame gift-finale-card">
-		<span class="coupon-header-tag" style="background: var(--xmas-gold); color: #3c2404;">DECEMBER 25 · FINALE</span>
-		<h2 id="gift-reveal-title" class="gift-heading" style="margin-top: 12px;">${escapeHtml(gift.content.headline || gift.title)}</h2>
-		<div style="font-size: 3rem; margin: 8px 0;" aria-hidden="true">🌟</div>
-		<p class="letter-body" style="color: #FFFDF7; font-size: 1.55rem;">${escapeHtml(gift.content.message)}</p>
-		<p class="letter-signature" style="color: var(--xmas-gold-light);">${escapeHtml(gift.content.signature || '')}</p>
+	<article class="gift-card-frame gift-finale-ticket">
+		<div class="finale-ticket-shimmer" aria-hidden="true"></div>
+		<div class="finale-ticket-sparkles" aria-hidden="true">
+			<span>✦</span><span>★</span><span>✦</span><span>★</span>
+		</div>
+		<div class="finale-ticket-border">
+			<span class="finale-ticket-badge">${escapeHtml(gift.content.badge || 'DECEMBER 25 · FINALE')}</span>
+			<p class="finale-ticket-greeting">${escapeHtml(gift.content.headline || '')}</p>
+			<div class="finale-ticket-emblem" aria-hidden="true">
+				<span>👑</span>
+			</div>
+			<h2 id="gift-reveal-title" class="finale-ticket-title">${escapeHtml(gift.content.ticketTitle || gift.title)}</h2>
+			<div class="finale-ticket-divider" aria-hidden="true"><span>★</span></div>
+			<div class="finale-ticket-usage">
+				<span class="finale-ticket-usage-label">${escapeHtml(gift.content.howToUseLabel || '사용방법')}</span>
+				<p class="finale-ticket-usage-text">${escapeHtml(gift.content.howToUse || '')}</p>
+			</div>
+			<p class="finale-ticket-footer">${escapeHtml(gift.content.footer || '')}</p>
+		</div>
 	</article>
 	`;
 }
@@ -717,6 +836,10 @@ export function mountGiftInteractions(gift, container, hooks = {}) {
 		setupBouquetCard(gift, container, hooks);
 	} else if (gift.type === 'santa') {
 		setupSantaCard(gift, container, hooks);
+	} else if (gift.type === 'wand') {
+		setupWandCard(container);
+	} else if (gift.type === 'replyLetter') {
+		setupReplyLetterCard(gift, container, hooks);
 	}
 }
 
@@ -1143,5 +1266,134 @@ function setupSantaCard(gift, container, hooks) {
 		container.innerHTML = renderGiftHtml(gift, payload);
 		mountGiftInteractions(gift, container, { ...hooks, customData: payload });
 		hooks.onNotify?.('🎅 소원이 저장되었어요! 좋은 일이 있기를!');
+	});
+}
+
+function setupWandCard(container) {
+	const root = container.querySelector('#wand-card-root');
+	const stage = container.querySelector('#wand-stage');
+	const canvas = container.querySelector('#wand-magic-canvas');
+	const wandBtn = container.querySelector('#wand-cast-btn');
+	const tipGlow = container.querySelector('#wand-tip-glow');
+	const castMsg = container.querySelector('#wand-cast-msg');
+	if (!root || !stage || !canvas || !wandBtn || !tipGlow || !castMsg) return;
+
+	const ctx = canvas.getContext('2d');
+	const particles = [];
+	let rafId = null;
+
+	function resizeCanvas() {
+		const dpr = Math.min(window.devicePixelRatio || 1, 2);
+		const w = Math.max(260, stage.clientWidth || 340);
+		const h = Math.max(150, stage.clientHeight || 165);
+		canvas.width = w * dpr;
+		canvas.height = h * dpr;
+		ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+		return { w, h };
+	}
+
+	function spawnMagicBurst() {
+		if (!ctx) return;
+		const { w, h } = resizeCanvas();
+		const stageRect = stage.getBoundingClientRect();
+		const tipRect = tipGlow.getBoundingClientRect();
+		const originX = tipRect.width ? tipRect.left - stageRect.left + tipRect.width / 2 : w * 0.82;
+		const originY = tipRect.height ? tipRect.top - stageRect.top + tipRect.height / 2 : h * 0.5;
+
+		const colors = ['#ffffff', '#fff3b8', '#D6AD55', '#9ee6ff', '#ffd0ea'];
+		for (let i = 0; i < 64; i++) {
+			const angle = Math.random() * Math.PI * 2;
+			const speed = 1.2 + Math.random() * 4.4;
+			particles.push({
+				x: originX,
+				y: originY,
+				vx: Math.cos(angle) * speed,
+				vy: Math.sin(angle) * speed - 0.5,
+				radius: 1.4 + Math.random() * 2.8,
+				alpha: 1,
+				decay: 0.015 + Math.random() * 0.016,
+				color: colors[i % colors.length]
+			});
+		}
+
+		if (!rafId) {
+			const animate = () => {
+				const rectW = stage.clientWidth || 340;
+				const rectH = stage.clientHeight || 165;
+				ctx.clearRect(0, 0, rectW, rectH);
+
+				for (let i = particles.length - 1; i >= 0; i--) {
+					const p = particles[i];
+					p.x += p.vx;
+					p.y += p.vy;
+					p.vx *= 0.97;
+					p.vy *= 0.97;
+					p.alpha -= p.decay;
+					if (p.alpha <= 0) {
+						particles.splice(i, 1);
+						continue;
+					}
+					ctx.save();
+					ctx.globalAlpha = Math.max(0, p.alpha);
+					ctx.fillStyle = p.color;
+					ctx.shadowColor = p.color;
+					ctx.shadowBlur = 10;
+					ctx.beginPath();
+					ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+					ctx.fill();
+					ctx.restore();
+				}
+
+				if (particles.length > 0) {
+					rafId = window.requestAnimationFrame(animate);
+				} else {
+					rafId = null;
+				}
+			};
+			rafId = window.requestAnimationFrame(animate);
+		}
+	}
+
+	wandBtn.addEventListener('click', () => {
+		root.classList.remove('is-casting');
+		void root.offsetWidth;
+		root.classList.add('is-casting');
+		castMsg.hidden = false;
+		spawnMagicBurst();
+	});
+
+	resizeCanvas();
+}
+
+function setupReplyLetterCard(gift, container, hooks) {
+	const editBtn = container.querySelector('#reply-edit-btn');
+	if (editBtn) {
+		editBtn.addEventListener('click', () => {
+			const currentText = hooks.customData?.message || '';
+			container.innerHTML = renderGiftHtml(gift, null);
+			const input = container.querySelector('#reply-letter-input');
+			if (input) input.value = currentText;
+			setupReplyLetterCard(gift, container, { ...hooks, customData: null });
+		});
+		return;
+	}
+
+	const form = container.querySelector('#reply-letter-form');
+	const input = container.querySelector('#reply-letter-input');
+	if (!form || !input) return;
+
+	form.addEventListener('submit', (e) => {
+		e.preventDefault();
+		const message = input.value.trim();
+		if (!message) {
+			hooks.onNotify?.('💌 산타에게 전할 말을 한 줄이라도 적어주세요!');
+			input.focus();
+			return;
+		}
+		const payload = { message, savedAt: new Date().toISOString() };
+		hooks.onSaveCustomData?.(gift.date, payload);
+		container.innerHTML = renderGiftHtml(gift, payload);
+		mountGiftInteractions(gift, container, { ...hooks, customData: payload });
+		hooks.onNotify?.('💌 산타에게 보내는 편지가 선물 보관함에 저장되었어요!');
 	});
 }
