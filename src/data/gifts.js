@@ -120,7 +120,7 @@ export const GIFTS = [
 		summary: '하루를 포근하게 감싸주는 크리스마스 캐롤 선물',
 		content: {
 			stampText: 'DEC 10\nCAROL',
-			message: '오늘도 따뜻한 캐롤과 함께 기분 좋은 하루 보내!',
+			message: '내 사심 약간 넣었어 ㅎㅎ',
 			buttonText: 'Listen to Christmas Carol',
 			youtubeUrl: 'https://www.youtube.com/watch?v=5ZB9JLfIw_Q&list=RD5ZB9JLfIw_Q&start_radio=1',
 			signature: 'Merry December'
