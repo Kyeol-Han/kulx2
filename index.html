@@ -2,160 +2,197 @@
 <html lang="ko">
 <head>
 	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Personal Risk Manager | PRM</title>
-	<meta name="description" content="학교생활의 Risk를 살펴보고 더 안전한 하루를 만들어가는 PRM입니다.">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>Cho's Advent Calendar</title>
+	<meta name="description" content="초은이를 위해 준비한 20일간의 크리스마스 어드벤트 캘린더">
 	<meta property="og:type" content="website">
-	<meta property="og:url" content="https://kyeol-han.github.io/kulx2/">
-	<meta property="og:title" content="PRM | Personal Risk Manager">
-	<meta property="og:description" content="학교생활의 Risk를 살펴보고 더 안전한 하루를 만들어가요.">
-	<meta property="og:image" content="https://kyeol-han.github.io/kulx2/social-preview.png">
-	<meta property="og:image:type" content="image/png">
-	<meta property="og:image:width" content="1200">
-	<meta property="og:image:height" content="630">
-	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="PRM | Personal Risk Manager">
-	<meta name="twitter:description" content="학교생활의 Risk를 살펴보고 더 안전한 하루를 만들어가요.">
-	<meta name="twitter:image" content="https://kyeol-han.github.io/kulx2/social-preview.png">
-	<style>
-		:root {
-			--navy: #14213d;
-			--blue: #2864d7;
-			--blue-dark: #1b46a0;
-			--yellow: #ffc857;
-			--paper: #f4f7fb;
-			--white: #fff;
-			--muted: #718096;
-			--line: #e2e8f0;
-			--mint: #d9f3ec;
-			--peach: #ffe1c7;
-			--ink-soft: #40536f;
-			--shadow: 0 22px 55px rgba(20, 33, 61, .12);
-		}
+	<meta property="og:title" content="Cho's Advent Calendar">
+	<meta property="og:description" content="12월 6일부터 25일까지, 매일 밤 하나씩 열리는 초은이만을 위한 크리스마스 선물">
+	<meta name="theme-color" content="#174B35">
 
-		* { box-sizing: border-box; }
-		body { margin: 0; min-height: 100vh; color: var(--navy); background: linear-gradient(135deg, #f7f4ef 0%, #e8f2f4 52%, #e3edf8 100%); font-family: "Trebuchet MS", "Noto Sans KR", sans-serif; }
-		body::before { content: ""; position: fixed; width: 540px; height: 540px; right: -180px; top: -210px; z-index: -1; border-radius: 50%; background: rgba(174, 221, 216, .6); }
-		body::after { content: ""; position: fixed; width: 260px; height: 260px; left: -120px; bottom: -110px; z-index: -1; border-radius: 50%; background: rgba(255, 207, 150, .36); }
-		.wrap { width: min(980px, calc(100% - 36px)); margin: auto; padding: 34px 0 70px; }
-		header { display: flex; justify-content: space-between; align-items: center; color: var(--white); }
-		.brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .08em; }
-		.brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: #14213d; background: var(--yellow); font-size: 1.1rem; }
-		.round { color: #b9c7e4; font-size: .78rem; letter-spacing: .08em; }
-		.welcome { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 60px; min-height: 590px; padding: 58px 0 50px; }
-		.welcome-copy { position: relative; z-index: 1; }
-		.welcome-kicker { display: inline-flex; align-items: center; gap: 8px; color: var(--blue); font-size: .78rem; font-weight: 800; letter-spacing: .13em; }
-		.welcome-kicker::before { content: ""; width: 24px; height: 3px; border-radius: 3px; background: var(--yellow); }
-		h1 { max-width: 560px; margin: 18px 0 4px; color: var(--navy); font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 700; line-height: .98; letter-spacing: -.055em; }
-		.creator { display: block; color: var(--blue); font: 700 .9rem "Trebuchet MS", sans-serif; letter-spacing: .02em; }
-		.welcome-text { max-width: 440px; margin: 0; color: var(--ink-soft); font-size: 1rem; line-height: 1.7; }
-		.name-form { max-width: 440px; margin-top: 34px; }
-		.name-form label { display: block; margin-bottom: 10px; color: var(--navy); font-size: 1rem; font-weight: 800; }
-		.name-row { display: flex; gap: 10px; }
-		.name-input { width: 100%; min-width: 0; padding: 15px 17px; border: 2px solid var(--line); border-radius: 5px; outline: none; color: var(--navy); background: var(--white); font: 1rem "Trebuchet MS", sans-serif; }
-		.name-input::placeholder { color: var(--muted); }
-		.name-input:focus { border-color: var(--blue); }
-		.name-form button { white-space: nowrap; }
-		.name-message { min-height: 20px; margin: 9px 0 0; color: #c84d48; font-size: .78rem; }
-		button { border: 0; border-radius: 4px; padding: 15px 28px; color: var(--white); background: var(--blue); cursor: pointer; font: 800 .95rem "Trebuchet MS", sans-serif; transition: transform .2s, background .2s; }
-		button:hover { background: var(--blue-dark); transform: translateY(-2px); }
-		button:active { transform: translateY(0); }
-		.school-art { position: relative; min-height: 310px; border: 3px solid var(--navy); border-radius: 42% 42% 8px 8px; background: var(--mint); box-shadow: 14px 14px 0 var(--peach); }
-		.school-art::before { content: ""; position: absolute; left: 13%; right: 13%; top: 16%; height: 43%; border: 10px solid var(--white); background: #b9e4f0; box-shadow: inset 0 0 0 3px var(--navy); }
-		.school-art::after { content: "PRM"; position: absolute; left: 27%; top: 28%; color: #f4b84f; font: 800 2.4rem "Trebuchet MS", sans-serif; letter-spacing: .14em; }
-		.art-desk { position: absolute; left: 12%; right: 12%; bottom: 18%; height: 48px; border: 3px solid var(--navy); border-radius: 8px; background: var(--peach); }
-		.art-desk::before, .art-desk::after { content: ""; position: absolute; top: 45px; width: 8px; height: 45px; background: var(--navy); }
-		.art-desk::before { left: 14%; transform: rotate(10deg); }
-		.art-desk::after { right: 14%; transform: rotate(-10deg); }
-		footer { display: flex; justify-content: space-between; margin-top: 30px; color: var(--muted); font-size: .74rem; }
-		@media (max-width: 700px) {
-			.wrap { width: min(100% - 24px, 520px); padding-top: 22px; }
-			.welcome { grid-template-columns: 1fr; gap: 38px; min-height: auto; padding: 70px 0 42px; }
-			.welcome h1 { margin-top: 16px; }
-			.name-row { display: grid; grid-template-columns: 1fr; }
-			.school-art { min-height: 240px; }
-			.round { display: none; }
-			footer { margin-bottom: 8px; }
-		}
-		/* Shared social-feed visual language */
-		:root { --navy: #262626; --blue: #0095f6; --blue-dark: #1877c9; --yellow: #ffdc80; --paper: #fafafa; --white: #fff; --muted: #737373; --line: #dbdbdb; --mint: #fdf0f6; --peach: #ffeadf; --ink-soft: #525252; --shadow: 0 8px 24px rgba(0,0,0,.06); }
-		body { color: var(--navy); background: #fafafa; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif; }
-		body::before { width: 280px; height: 280px; right: -110px; top: 70px; background: linear-gradient(135deg, #feda75, #d62976 48%, #4f5bd5); opacity: .13; filter: blur(4px); }
-		body::after { width: 180px; height: 180px; left: -90px; bottom: 60px; background: #0095f6; opacity: .08; }
-		.wrap { width: min(935px, calc(100% - 32px)); padding: 18px 0 54px; }
-		header { min-height: 60px; padding: 0 4px 12px; color: var(--navy); border-bottom: 1px solid var(--line); }
-		.brand { color: var(--navy); font-size: 1.05rem; letter-spacing: 0; }
-		.brand-mark { width: 34px; height: 34px; color: var(--white); background: linear-gradient(135deg, #feda75, #d62976 52%, #4f5bd5); font-size: 1rem; }
-		.round { color: var(--muted); font-size: .68rem; letter-spacing: .08em; }
-		.welcome { grid-template-columns: .95fr 1.05fr; gap: 74px; min-height: 590px; padding: 74px 30px 50px; }
-		.welcome-kicker { color: var(--blue); letter-spacing: .08em; }
-		.welcome-kicker::before { background: linear-gradient(90deg, #feda75, #d62976); }
-		h1 { color: var(--navy); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif; font-size: clamp(3.4rem, 8vw, 5.6rem); font-weight: 800; letter-spacing: -.07em; }
-		.creator { color: #d62976; font-family: inherit; }
-		.welcome-text { color: var(--ink-soft); }
-		.name-form label { color: var(--navy); }
-		.name-input { border: 1px solid var(--line); border-radius: 8px; font-family: inherit; }
-		.name-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,149,246,.12); }
-		button { border-radius: 8px; padding: 13px 22px; background: var(--blue); font-family: inherit; }
-		button:hover { background: var(--blue-dark); }
-		.school-art { min-height: 330px; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(145deg, #fff, #fdf0f6); box-shadow: var(--shadow); transform: rotate(2deg); }
-		.school-art::before { border: 8px solid var(--white); background: #f7d5e4; box-shadow: inset 0 0 0 1px var(--line); }
-		.school-art::after { color: #d62976; }
-		.art-desk { border: 1px solid var(--line); background: #ffe0d1; }
-		.art-desk::before, .art-desk::after { background: #8b5e5e; }
-		footer { color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; }
-		@media (max-width: 700px) { .wrap { width: min(100% - 22px, 520px); } .welcome { gap: 42px; padding: 62px 8px 42px; } .school-art { transform: none; } }
-		@media (min-width: 701px) { .wrap { width: min(1020px, calc(100% - 64px)); padding-top: 24px; } .welcome { min-height: 650px; padding-inline: 50px; } .name-form { margin-top: 38px; } }
-		@media (max-width: 700px) { .wrap { width: calc(100% - 28px); padding-top: 14px; } header { min-height: 52px; } .round { display: none; } .welcome { display: flex; flex-direction: column; gap: 30px; min-height: auto; padding: 54px 4px 34px; } h1 { font-size: clamp(3.3rem, 18vw, 5rem); } .welcome-text { font-size: .95rem; } .name-form { margin-top: 28px; } .name-row { gap: 8px; } .name-input, .name-form button { min-height: 48px; } .school-art { width: 88%; min-height: 220px; margin: 0 auto; } footer { gap: 12px; flex-wrap: wrap; line-height: 1.5; } }
-	</style>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Fredoka:wght@500;600;700&family=Gaegu:wght@400;700&family=Jua&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 
+	<link rel="stylesheet" href="./styles/tokens.css">
+	<link rel="stylesheet" href="./styles/main.css">
+	<link rel="stylesheet" href="./styles/entrance.css">
+	<link rel="stylesheet" href="./styles/tree.css">
+	<link rel="stylesheet" href="./styles/modals.css">
 </head>
-<body>
-	<div class="wrap">
-		<header>
-			<div class="brand"><span class="brand-mark">P</span> PRM</div>
-			<div class="round">SCHOOL RISK MANAGER</div>
-		</header>
+<body class="state-entrance">
+	<!-- Ambient snow & gold particles canvas -->
+	<canvas id="ambient-canvas" aria-hidden="true"></canvas>
 
-		<main class="welcome">
-			<section class="welcome-copy" aria-labelledby="pageTitle">
-				<div class="welcome-kicker">PERSONAL RISK MANAGER</div>
-				<h1 id="pageTitle">PRM</h1>
-				<div class="creator">by Han&amp;Kim</div>
-				<p class="welcome-text">학교에서 마주치는 다양한 상황을 함께 살펴보고, 더 안전하고 편안한 하루를 만들어가요.</p>
-				<form class="name-form" id="nameForm">
-					<label for="nameInput">어떻게 불러드리면 될까요?</label>
-					<div class="name-row">
-						<input class="name-input" id="nameInput" name="name" type="text" placeholder="이름이나 별명을 입력해 주세요" autocomplete="name" maxlength="30">
-						<button type="submit">Let's go →</button>
-					</div>
-					<p class="name-message" id="nameMessage" aria-live="polite"></p>
-				</form>
-			</section>
-			<div class="school-art" aria-hidden="true"><div class="art-desk"></div></div>
-		</main>
-
-		<footer><span>함께 만드는 더 안전한 학교</span><span>PRM / Han&amp;Kim</span></footer>
+	<!-- Warm bokeh & vignette backdrop -->
+	<div class="ambient-backdrop" aria-hidden="true">
+		<div class="glow-orb glow-orb--top"></div>
+		<div class="glow-orb glow-orb--left"></div>
+		<div class="glow-orb glow-orb--right"></div>
+		<div class="garland-lights" id="top-lights"></div>
 	</div>
 
-	<script>
-		const nameForm = document.querySelector('#nameForm');
-		const nameInput = document.querySelector('#nameInput');
-		const nameMessage = document.querySelector('#nameMessage');
+	<!-- Hidden Admin Mode Trigger (Top-Right 5 consecutive taps within 1s each) -->
+	<button
+		type="button"
+		id="admin-secret-zone"
+		class="admin-secret-zone"
+		aria-label="숨겨진 영역"
+		tabindex="-1"
+	></button>
 
-		nameForm.addEventListener('submit', (event) => {
-			event.preventDefault();
-			const name = nameInput.value.trim();
-			if (!name) {
-				nameMessage.textContent = '이름이나 별명을 먼저 알려주세요!';
-				nameInput.focus();
-				return;
-			}
-			sessionStorage.removeItem('prm-risk-data');
-			sessionStorage.removeItem('prm-solutions');
-			localStorage.setItem('prm-user-name', name);
-			window.location.href = 'risk.html';
-		});
-	</script>
+	<!-- Admin Active Indicator Banner (visible only in admin mode) -->
+	<div id="admin-banner" class="admin-banner" hidden>
+		<span class="admin-banner__badge">ADMIN TEST MODE</span>
+		<span class="admin-banner__date" id="admin-banner-date">KST</span>
+		<button type="button" class="admin-banner__btn" id="open-admin-drawer-btn">테스트 패널</button>
+		<button type="button" class="admin-banner__btn admin-banner__btn--exit" id="exit-admin-btn">종료</button>
+	</div>
+
+	<!-- STAGE 1: ENTRANCE SCREEN -->
+	<main id="entrance-stage" class="entrance-stage" aria-label="입장 화면">
+		<div class="entrance-content" id="entrance-content">
+			<div class="entrance-crest" aria-hidden="true">
+				<span class="crest-holly crest-holly--left"></span>
+				<span class="crest-year">DEC 06 — DEC 25 · 2026</span>
+				<span class="crest-holly crest-holly--right"></span>
+			</div>
+
+			<p class="entrance-subtitle">A Special Winter Story Prepared Only For Cho-eun</p>
+
+			<div class="entrance-btn-wrap">
+				<button type="button" id="enter-calendar-btn" class="entrance-btn">
+					<span class="entrance-btn__shine" aria-hidden="true"></span>
+					<span class="entrance-btn__frame" aria-hidden="true"></span>
+					<span class="entrance-btn__text">cho's advent calendar</span>
+				</button>
+			</div>
+
+			<p class="entrance-note" id="entrance-note">
+				초은을 위한 스무 개의 겨울 선물 상자가 문 너머에서 기다리고 있어요
+			</p>
+		</div>
+	</main>
+
+	<!-- Cinematic Double Doors Overlay -->
+	<div id="doors-overlay" class="doors-overlay" hidden aria-hidden="true">
+		<div class="doors-stage" id="doors-stage">
+			<div class="door-glow-core" id="door-glow-core"></div>
+			<div class="door door--left" id="door-left">
+				<div class="door__panel door__panel--top"></div>
+				<div class="door__panel door__panel--bottom"></div>
+				<div class="door__wreath"></div>
+				<div class="door__handle"></div>
+			</div>
+			<div class="door door--right" id="door-right">
+				<div class="door__panel door__panel--top"></div>
+				<div class="door__panel door__panel--bottom"></div>
+				<div class="door__wreath"></div>
+				<div class="door__handle"></div>
+			</div>
+		</div>
+		<div class="flash-curtain" id="flash-curtain"></div>
+	</div>
+
+	<!-- STAGE 2: MAIN CHRISTMAS TREE -->
+	<section id="tree-stage" class="tree-stage" hidden aria-label="크리스마스 어드벤트 트리">
+		<header class="main-header">
+			<div class="main-header__left">
+				<button type="button" id="gift-box-btn" class="gift-box-btn" aria-label="선물 보관함 열기">
+					<span class="gift-box-btn__icon" aria-hidden="true">
+						<svg viewBox="0 0 40 40" width="28" height="28" fill="none">
+							<rect x="6" y="16" width="28" height="18" rx="3" fill="#B82025" stroke="#D6AD55" stroke-width="2"/>
+							<rect x="4" y="11" width="32" height="7" rx="2" fill="#9c191d" stroke="#D6AD55" stroke-width="2"/>
+							<rect x="17.5" y="11" width="5" height="23" fill="#D6AD55"/>
+							<path d="M20 11C16 11 12 8.5 13 6C14 3.8 18 5.5 20 11Z" fill="#D6AD55"/>
+							<path d="M20 11C24 11 28 8.5 27 6C26 3.8 22 5.5 20 11Z" fill="#D6AD55"/>
+						</svg>
+					</span>
+					<span class="gift-box-btn__label">선물 보관함</span>
+					<span class="gift-box-btn__count" id="gift-box-count">0</span>
+				</button>
+			</div>
+
+			<div class="main-header__center">
+				<h1 class="site-title">Cho's Advent Calendar</h1>
+				<p class="kst-clock" id="kst-clock" aria-live="polite">2026년 12월 · KST</p>
+			</div>
+
+			<div class="main-header__right">
+				<div class="status-legend" aria-label="선물 상태 안내">
+					<span class="legend-chip legend-chip--available">오늘 열기</span>
+					<span class="legend-chip legend-chip--expired">지난 장식</span>
+				</div>
+			</div>
+		</header>
+
+		<div class="tree-viewport">
+			<div class="tree-wrapper" id="tree-wrapper">
+				<!-- Rich layered evergreen SVG + ornaments rendered dynamically by tree.js -->
+			</div>
+		</div>
+
+		<footer class="main-footer">
+			<p id="footer-hint">오늘 날짜의 반짝이는 선물 봉투를 8번 두드려 열어보세요 · 지난 선물은 오너먼트로 변해 트리를 밝혀줍니다</p>
+		</footer>
+	</section>
+
+	<!-- TOAST FEEDBACK -->
+	<div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+	<!-- MODAL: 8-CLICK ENVELOPE UNBOXING -->
+	<div id="envelope-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="envelope-modal-title">
+		<div class="modal-surface modal-surface--envelope" id="envelope-modal-surface">
+			<button type="button" class="modal-close-btn" id="close-envelope-modal" aria-label="봉투 닫기">✕</button>
+			<div class="envelope-stage" id="envelope-stage">
+				<!-- Dynamic envelope unboxing UI -->
+			</div>
+		</div>
+	</div>
+
+	<!-- MODAL: DEC 25 STAR FINALE -->
+	<div id="star-finale-overlay" class="star-finale-overlay" hidden aria-hidden="true">
+		<canvas id="fireworks-canvas"></canvas>
+		<div class="star-ascend-stage" id="star-ascend-stage"></div>
+		<div class="star-flash" id="star-flash"></div>
+	</div>
+
+	<!-- MODAL: GIFT REVEAL -->
+	<div id="gift-reveal-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="gift-reveal-title">
+		<div class="modal-surface modal-surface--gift" id="gift-reveal-surface">
+			<button type="button" class="modal-close-btn" id="close-gift-reveal" aria-label="선물 창 닫기">✕</button>
+			<div id="gift-reveal-content"></div>
+		</div>
+	</div>
+
+	<!-- MODAL: GIFT BOX (보관함) -->
+	<div id="gift-box-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="gift-box-title">
+		<div class="modal-surface modal-surface--box">
+			<div class="gift-box-header">
+				<div>
+					<p class="gift-box-kicker">CHO'S COLLECTION</p>
+					<h2 id="gift-box-title" class="gift-box-title">선물 보관함</h2>
+				</div>
+				<button type="button" class="modal-close-btn modal-close-btn--inline" id="close-gift-box" aria-label="선물 보관함 닫기">✕</button>
+			</div>
+			<div id="gift-box-body" class="gift-box-body"></div>
+		</div>
+	</div>
+
+	<!-- MODAL: ADMIN TEST PANEL -->
+	<div id="admin-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+		<div class="modal-surface modal-surface--admin">
+			<div class="admin-modal-header">
+				<div>
+					<p class="admin-kicker">HIDDEN DEVELOPER TOOLS</p>
+					<h2 id="admin-modal-title">관리자 테스트 모드</h2>
+				</div>
+				<button type="button" class="modal-close-btn modal-close-btn--inline" id="close-admin-modal" aria-label="관리자 창 닫기">✕</button>
+			</div>
+			<div id="admin-modal-body" class="admin-modal-body"></div>
+		</div>
+	</div>
+
+	<script type="module" src="./src/main.js"></script>
 </body>
 </html>
