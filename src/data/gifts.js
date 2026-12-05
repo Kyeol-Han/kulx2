@@ -331,8 +331,35 @@ export const GIFTS = [
 			signature: 'Merry December'
 		}
 	},
-	...Array.from({ length: 4 }, (_, idx) => {
-		const day = 21 + idx;
+	{
+		id: '2026-12-21',
+		date: '2026-12-21',
+		day: 21,
+		dateLabel: '12월 21일',
+		title: '연말결산 초은이의 영수증',
+		type: 'receipt',
+		isStarFinale: false,
+		isImplemented: true,
+		previewIcon: '🧾',
+		summary: '2026년 초은이의 소중한 순간들을 정산한 연말 영수증',
+		content: {
+			storeName: "CHO'S YEAR-END SETTLEMENT",
+			receiptNo: 'NO. 2026-1221 · CUSTOMER: 초은',
+			items: [
+				{ name: '행복', qty: '999개', price: '측정불가', refunded: false },
+				{ name: '속상함', qty: '17개', price: '전부 환불처리', refunded: true },
+				{ name: '감사함', qty: '365개', price: '측정불가', refunded: false },
+				{ name: '배고픔', qty: '무한', price: '측정불가', refunded: false },
+				{ name: '겨울의 낭만', qty: '180개', price: '1억', refunded: false },
+				{ name: '한결', qty: '1개', price: '측정불가', refunded: false }
+			],
+			totalLabel: 'TOTAL',
+			totalValue: '측정불가 (속상함 전액 환불 완료)',
+			footerNote: 'THANK YOU FOR BEING WITH US IN 2026 🎄'
+		}
+	},
+	...Array.from({ length: 3 }, (_, idx) => {
+		const day = 22 + idx;
 		const date = `2026-12-${String(day).padStart(2, '0')}`;
 		return {
 			id: date,

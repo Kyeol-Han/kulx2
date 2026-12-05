@@ -1857,9 +1857,184 @@
 	color: #7c1518;
 }
 
+/* Dec 21 Year-End Receipt */
+.gift-receipt-card {
+	padding: 0;
+	border-radius: 6px;
+	background: transparent;
+	box-shadow: none;
+	max-width: 440px;
+	margin: 0 auto;
+}
+
+.receipt-zigzag {
+	height: 12px;
+	background-size: 16px 12px;
+	background-repeat: repeat-x;
+}
+
+.receipt-zigzag--top {
+	background-image:
+		linear-gradient(135deg, transparent 50%, #fbf7ec 50%),
+		linear-gradient(225deg, transparent 50%, #fbf7ec 50%);
+	background-position: 0 0, 8px 0;
+}
+
+.receipt-zigzag--bottom {
+	background-image:
+		linear-gradient(315deg, transparent 50%, #fbf7ec 50%),
+		linear-gradient(45deg, transparent 50%, #fbf7ec 50%);
+	background-position: 0 0, 8px 0;
+}
+
+.receipt-paper {
+	padding: 22px 22px 20px;
+	background:
+		repeating-linear-gradient(0deg, rgba(60, 42, 20, 0.025) 0 1px, transparent 1px 28px),
+		linear-gradient(180deg, #fffdf7 0%, #fbf7ec 65%, #f5eedc 100%);
+	color: #2b2118;
+	box-shadow: 0 22px 50px rgba(4, 14, 10, 0.55);
+	text-align: center;
+}
+
+.receipt-store {
+	margin: 0;
+	font-family: var(--font-serif);
+	font-size: 0.72rem;
+	letter-spacing: 0.16em;
+	color: #7c6244;
+	font-weight: 700;
+}
+
+.receipt-title {
+	margin: 6px 0 4px;
+	font-family: var(--font-serif);
+	font-size: clamp(1.32rem, 3.6vw, 1.6rem);
+	color: #231911;
+}
+
+.receipt-meta {
+	margin: 0;
+	font-size: 0.78rem;
+	color: #6b563f;
+	font-variant-numeric: tabular-nums;
+}
+
+.receipt-rule {
+	margin: 14px 0;
+	border-top: 1.5px dashed rgba(68, 50, 30, 0.42);
+}
+
+.receipt-table {
+	width: 100%;
+	border-collapse: collapse;
+	text-align: left;
+	font-size: 0.92rem;
+}
+
+.receipt-table thead th {
+	padding: 0 4px 8px;
+	font-size: 0.78rem;
+	color: #7a6144;
+	border-bottom: 1px dashed rgba(68, 50, 30, 0.25);
+}
+
+.receipt-row td {
+	position: relative;
+	padding: 9px 4px;
+	vertical-align: middle;
+}
+
+.receipt-col-name {
+	font-weight: 700;
+	color: #231911;
+}
+
+.receipt-col-qty {
+	text-align: center;
+	color: #4f3e2c;
+	font-variant-numeric: tabular-nums;
+}
+
+.receipt-col-price {
+	text-align: right;
+	font-weight: 600;
+	color: #231911;
+}
+
+/* 속상함 빨간줄 환불 표시 */
+.receipt-row.is-refunded td {
+	color: #B82025;
+}
+
+.receipt-row.is-refunded td::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 50%;
+	height: 2.5px;
+	background: #B82025;
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+
+.receipt-refund-stamp {
+	position: relative;
+	z-index: 2;
+	display: inline-block;
+	margin-left: 5px;
+	padding: 1px 6px;
+	border-radius: 4px;
+	border: 1.5px solid #B82025;
+	background: #fffdf7;
+	color: #B82025;
+	font-size: 0.68rem;
+	font-weight: 700;
+	transform: rotate(-4deg);
+}
+
+.receipt-total-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+	font-size: 0.9rem;
+	color: #231911;
+}
+
+.receipt-total-row strong {
+	color: #851317;
+	font-size: 0.88rem;
+	text-align: right;
+}
+
+.receipt-barcode {
+	margin: 16px auto 8px;
+	display: grid;
+	place-items: center;
+	opacity: 0.88;
+}
+
+.receipt-footer {
+	margin: 0;
+	font-family: var(--font-serif);
+	font-size: 0.72rem;
+	letter-spacing: 0.08em;
+	color: #7c6244;
+}
+
 @media (max-width: 520px) {
 	.gift-card-frame {
 		padding: 22px 16px;
+	}
+
+	.gift-receipt-card {
+		padding: 0;
+	}
+
+	.receipt-paper {
+		padding: 18px 14px 16px;
 	}
 
 	.flower-garden-grid {

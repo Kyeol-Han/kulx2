@@ -602,6 +602,96 @@ export function renderGiftHtml(gift, customData = null) {
 		`;
 	}
 
+	if (gift.type === 'receipt') {
+		const rowsHtml = gift.content.items
+			.map(
+				(item) => `
+			<tr class="receipt-row ${item.refunded ? 'is-refunded' : ''}">
+				<td class="receipt-col-name">
+					<span>${escapeHtml(item.name)}</span>
+					${item.refunded ? '<span class="receipt-refund-stamp">환불</span>' : ''}
+				</td>
+				<td class="receipt-col-qty">${escapeHtml(item.qty)}</td>
+				<td class="receipt-col-price">${escapeHtml(item.price)}</td>
+			</tr>
+		`
+			)
+			.join('');
+
+		return `
+		<article class="gift-card-frame gift-receipt-card">
+			<div class="receipt-zigzag receipt-zigzag--top" aria-hidden="true"></div>
+			<div class="receipt-paper">
+				<p class="receipt-store">${escapeHtml(gift.content.storeName)}</p>
+				<h2 id="gift-reveal-title" class="receipt-title">${escapeHtml(gift.title)}</h2>
+				<p class="receipt-meta">${escapeHtml(gift.dateLabel)} · ${escapeHtml(gift.content.receiptNo)}</p>
+
+				<div class="receipt-rule"></div>
+
+				<table class="receipt-table" aria-label="연말결산 영수증 내역">
+					<thead>
+						<tr>
+							<th class="receipt-col-name">품목</th>
+							<th class="receipt-col-qty">수량</th>
+							<th class="receipt-col-price">가격</th>
+						</tr>
+					</thead>
+					<tbody>
+						${rowsHtml}
+					</tbody>
+				</table>
+
+				<div class="receipt-rule"></div>
+
+				<div class="receipt-total-row">
+					<span>${escapeHtml(gift.content.totalLabel)}</span>
+					<strong>${escapeHtml(gift.content.totalValue)}</strong>
+				</div>
+
+				<div class="receipt-barcode" aria-hidden="true">
+					<svg viewBox="0 0 220 38" width="200" height="34" xmlns="http://www.w3.org/2000/svg">
+						<g fill="#2b2118">
+							<rect x="4" y="2" width="3" height="32"/>
+							<rect x="10" y="2" width="1.5" height="32"/>
+							<rect x="15" y="2" width="4" height="32"/>
+							<rect x="23" y="2" width="2" height="32"/>
+							<rect x="29" y="2" width="5" height="32"/>
+							<rect x="38" y="2" width="1.5" height="32"/>
+							<rect x="43" y="2" width="3" height="32"/>
+							<rect x="50" y="2" width="2" height="32"/>
+							<rect x="56" y="2" width="4.5" height="32"/>
+							<rect x="65" y="2" width="1.5" height="32"/>
+							<rect x="70" y="2" width="3.5" height="32"/>
+							<rect x="78" y="2" width="2" height="32"/>
+							<rect x="84" y="2" width="5" height="32"/>
+							<rect x="93" y="2" width="2" height="32"/>
+							<rect x="99" y="2" width="3.5" height="32"/>
+							<rect x="106" y="2" width="1.5" height="32"/>
+							<rect x="112" y="2" width="4" height="32"/>
+							<rect x="120" y="2" width="2.5" height="32"/>
+							<rect x="127" y="2" width="5" height="32"/>
+							<rect x="136" y="2" width="1.5" height="32"/>
+							<rect x="142" y="2" width="3" height="32"/>
+							<rect x="149" y="2" width="4.5" height="32"/>
+							<rect x="158" y="2" width="2" height="32"/>
+							<rect x="164" y="2" width="3.5" height="32"/>
+							<rect x="172" y="2" width="1.5" height="32"/>
+							<rect x="178" y="2" width="5" height="32"/>
+							<rect x="187" y="2" width="2" height="32"/>
+							<rect x="193" y="2" width="4" height="32"/>
+							<rect x="201" y="2" width="1.5" height="32"/>
+							<rect x="206" y="2" width="3.5" height="32"/>
+							<rect x="213" y="2" width="3" height="32"/>
+						</g>
+					</svg>
+				</div>
+				<p class="receipt-footer">${escapeHtml(gift.content.footerNote)}</p>
+			</div>
+			<div class="receipt-zigzag receipt-zigzag--bottom" aria-hidden="true"></div>
+		</article>
+		`;
+	}
+
 	// Dec 25 Star Finale card
 	return `
 	<article class="gift-card-frame gift-finale-card">
