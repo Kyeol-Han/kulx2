@@ -107,8 +107,27 @@ export const GIFTS = [
 			youtubeUrl: 'https://youtu.be/WOL7wky1BeQ?si=MD8A8pd2G_kk759p'
 		}
 	},
-	...Array.from({ length: 15 }, (_, idx) => {
-		const day = 10 + idx;
+	{
+		id: '2026-12-10',
+		date: '2026-12-10',
+		day: 10,
+		dateLabel: '12월 10일',
+		title: '크리스마스 캐롤',
+		type: 'carol',
+		isStarFinale: false,
+		isImplemented: true,
+		previewIcon: '🎵',
+		summary: '하루를 포근하게 감싸주는 크리스마스 캐롤 선물',
+		content: {
+			stampText: 'DEC 10\nCAROL',
+			message: '오늘도 따뜻한 캐롤과 함께 기분 좋은 하루 보내!',
+			buttonText: 'Listen to Christmas Carol',
+			youtubeUrl: 'https://www.youtube.com/watch?v=5ZB9JLfIw_Q&list=RD5ZB9JLfIw_Q&start_radio=1',
+			signature: 'Merry December'
+		}
+	},
+	...Array.from({ length: 14 }, (_, idx) => {
+		const day = 11 + idx;
 		const date = `2026-12-${String(day).padStart(2, '0')}`;
 		return {
 			id: date,
