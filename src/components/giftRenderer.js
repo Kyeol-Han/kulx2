@@ -444,6 +444,56 @@ export function renderGiftHtml(gift, customData = null) {
 		`;
 	}
 
+	if (gift.type === 'acrostic') {
+		const stampLines = escapeHtml(gift.content.stampText || gift.dateLabel).replaceAll('\n', '<br>');
+		const linesHtml = gift.content.lines
+			.map(
+				(row) => `
+			<div class="acrostic-row">
+				<span class="acrostic-syllable">${escapeHtml(row.syllable)}</span>
+				<span class="acrostic-line">${escapeHtml(row.text)}</span>
+			</div>
+		`
+			)
+			.join('');
+
+		return `
+		<article class="gift-card-frame gift-letter gift-acrostic-card">
+			<div class="letter-top-meta">
+				<span class="letter-date-badge">${escapeHtml(gift.dateLabel)}</span>
+				<div class="letter-stamp" aria-hidden="true">
+					<span>🎄</span>
+					<span>${stampLines}</span>
+				</div>
+			</div>
+			<h2 id="gift-reveal-title" class="gift-heading">${escapeHtml(gift.title)}</h2>
+			<div class="acrostic-list">
+				${linesHtml}
+			</div>
+			<p class="letter-signature">${escapeHtml(gift.content.signature || '')}</p>
+		</article>
+		`;
+	}
+
+	if (gift.type === 'ticket') {
+		return `
+		<article class="gift-card-frame gift-gold-ticket">
+			<div class="ticket-shimmer" aria-hidden="true"></div>
+			<div class="ticket-inner">
+				<span class="ticket-badge">${escapeHtml(gift.content.badge)}</span>
+				<h2 id="gift-reveal-title" class="ticket-title">${escapeHtml(gift.title)}</h2>
+				<div class="ticket-divider" aria-hidden="true"><span>✦</span></div>
+				<p class="ticket-headline">${escapeHtml(gift.content.headline)}</p>
+				<div class="ticket-usage-box">
+					<span class="ticket-usage-label">${escapeHtml(gift.content.howToUseLabel)}</span>
+					<p class="ticket-usage-text">${escapeHtml(gift.content.howToUse)}</p>
+				</div>
+				<p class="ticket-guest">${escapeHtml(gift.dateLabel)} · ${escapeHtml(gift.content.guest)}</p>
+			</div>
+		</article>
+		`;
+	}
+
 	// Dec 25 Star Finale card
 	return `
 	<article class="gift-card-frame gift-finale-card">

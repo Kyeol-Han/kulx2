@@ -215,8 +215,66 @@ export const GIFTS = [
 			]
 		}
 	},
-	...Array.from({ length: 10 }, (_, idx) => {
-		const day = 15 + idx;
+	{
+		id: '2026-12-15',
+		date: '2026-12-15',
+		day: 15,
+		dateLabel: '12월 15일',
+		title: '초은 이행시',
+		type: 'acrostic',
+		isStarFinale: false,
+		isImplemented: true,
+		previewIcon: '✍️',
+		summary: '초은 두 글자에 담은 따뜻한 이행시',
+		content: {
+			stampText: 'DEC 15\nPOEM',
+			lines: [
+				{ syllable: '초', text: '초은의 꽃말이 뭔지 아니?' },
+				{ syllable: '은', text: '은근한 행복' }
+			],
+			signature: '오늘도 은근한 행복 가득하길 ✨'
+		}
+	},
+	{
+		id: '2026-12-16',
+		date: '2026-12-16',
+		day: 16,
+		dateLabel: '12월 16일',
+		title: '크리스마스 캐롤',
+		type: 'carol',
+		isStarFinale: false,
+		isImplemented: true,
+		previewIcon: '🎵',
+		summary: '겨울 감성을 채워주는 크리스마스 캐롤 선물',
+		content: {
+			stampText: 'DEC 16\nCAROL',
+			message: '포근한 캐롤 들으면서 행복한 하루 보내!',
+			buttonText: 'Listen to Christmas Carol',
+			youtubeUrl: 'https://www.youtube.com/watch?v=6VMvQS77QoU&list=RD6VMvQS77QoU&start_radio=1',
+			signature: 'Merry December'
+		}
+	},
+	{
+		id: '2026-12-17',
+		date: '2026-12-17',
+		day: 17,
+		dateLabel: '12월 17일',
+		title: '식사 초대권',
+		type: 'ticket',
+		isStarFinale: false,
+		isImplemented: true,
+		previewIcon: '🎫',
+		summary: "결's하우스 점심식사 황금 초대 티켓",
+		content: {
+			badge: 'GOLDEN INVITATION · NO. 1217',
+			headline: "결's하우스 점심식사에 초대합니다!",
+			howToUseLabel: '사용방법',
+			howToUse: '입장시 초인종 누르고 카메라에 보여주기',
+			guest: 'VIP GUEST · 초은'
+		}
+	},
+	...Array.from({ length: 7 }, (_, idx) => {
+		const day = 18 + idx;
 		const date = `2026-12-${String(day).padStart(2, '0')}`;
 		return {
 			id: date,
